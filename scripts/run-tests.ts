@@ -68,6 +68,7 @@ import { computeAnalytics, type AnalyticsOrder } from "../lib/analytics";
 import { mapLiveRowToProduct } from "../lib/storefront-products";
 import { readCart, clampQty, MAX_CART_QTY, CART_KEY } from "../lib/cart";
 import { discountPercent, saveAmount } from "../lib/product-display";
+import { siteMetadata, siteUrl, SITE_URL } from "../lib/site";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -901,6 +902,38 @@ test("readCart drops corrupt, array, string and negative cart data", () => {
   set("null");
   assert.deepStrictEqual(readCart(), {});
   delete (globalThis as Record<string, unknown>).localStorage;
+});
+
+console.log("\nSite SEO (canonical URLs, Open Graph, sitemap inputs)");
+test("siteMetadata points every page at the canonical production URL", () => {
+  const meta = siteMetadata({
+    title: "Trunk Command Kit",
+    description: "A trunk organizer kit.",
+    path: "/product/trunk-command-kit",
+  });
+  assert.strictEqual(meta.alternates?.canonical, `${SITE_URL}/product/trunk-command-kit`);
+  assert.strictEqual(meta.openGraph?.url, `${SITE_URL}/product/trunk-command-kit`);
+  assert.strictEqual(meta.openGraph?.siteName, "NED SPEND");
+  assert.strictEqual(meta.openGraph?.title, "Trunk Command Kit | NED SPEND");
+  assert.strictEqual(
+    (meta.twitter as { card?: string } | null | undefined)?.card,
+    "summary_large_image",
+  );
+});
+test("siteUrl builds absolute canonical URLs for the sitemap", () => {
+  assert.strictEqual(siteUrl("/"), `${SITE_URL}/`);
+  assert.strictEqual(siteUrl("/category/car-accessories"), `${SITE_URL}/category/car-accessories`);
+  assert.strictEqual(siteUrl("/sitemap.xml"), `${SITE_URL}/sitemap.xml`);
+});
+test("sitemap inputs cover the homepage, all 8 categories and all 6 products", () => {
+  assert.strictEqual(CATEGORIES.length, 8);
+  assert.strictEqual(SEED_PRODUCTS.length, 6);
+  const urls = new Set([
+    "/",
+    ...CATEGORIES.map((c) => `/category/${c.slug}`),
+    ...SEED_PRODUCTS.map((p) => `/product/${p.slug}`),
+  ]);
+  assert.strictEqual(urls.size, 15);
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

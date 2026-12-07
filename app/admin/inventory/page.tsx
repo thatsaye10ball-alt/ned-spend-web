@@ -29,6 +29,7 @@ import {
   availableStock,
   selectBestSupplier,
 } from "../../../lib/supplier-selection";
+import { computeAnalytics } from "../../../lib/analytics";
 import { Card, CardContent } from "../../../components/ui/card";
 import {
   Table,
@@ -43,11 +44,15 @@ import {
   PageNote,
   FlagNote,
 } from "../../../components/ui/page-shell";
+import { siteMetadata } from "../../../lib/site";
 
-export const metadata = {
-  title: "Inventory — NED SPEND Admin",
-  description: "Seed-data inventory dashboard for NED SPEND.",
-};
+export function generateMetadata() {
+  return siteMetadata({
+    title: "Inventory control",
+    description: "NED SPEND admin inventory dashboard — products monitored, stock, sync status and the best eligible supplier per product.",
+    path: "/admin/inventory",
+  });
+}
 
 function fmtDate(value: string | Date | null): string {
   if (!value) return "never";
@@ -147,6 +152,15 @@ export default async function InventoryAdminPage() {
   const outOfStock = rows.filter((r) => r.status === "out_of_stock").length;
   const syncErrors = rows.reduce((s, r) => s + r.syncProblems, 0);
 
+  // Sales & profit — from the analytics engine (lib/analytics.ts), fed
+  // only by real orders. There are no orders yet (checkout is not
+  // connected), so the report is honestly empty: zeros and no groups,
+  // never invented sales. When the first paid order lands, this same
+  // card shows revenue, supplier cost, shipping, fees, refunds and
+  // gross profit from that order data.
+  const sales = computeAnalytics([]);
+  const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+
   return (
     <PageShell backHref="/" eyebrow="NED SPEND · ADMIN" title="Inventory control">
       <PageNote>
@@ -170,6 +184,29 @@ export default async function InventoryAdminPage() {
         <StatCard value={outOfStock} label="Out of stock" tone={outOfStock > 0 ? "bad" : undefined} />
         <StatCard value={syncErrors} label="Sync errors" tone={syncErrors > 0 ? "warn" : undefined} />
       </div>
+
+      <section className="mb-6">
+        <h2 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Sales &amp; profit</h2>
+        {sales.totals.orders === 0 ? (
+          <PageNote>
+            No orders yet — revenue, supplier cost, shipping, fees, refunds
+            and gross profit will show here once orders exist. Nothing is
+            estimated or filled in: this card stays empty until a real paid
+            order is recorded.
+          </PageNote>
+        ) : (
+          <PageNote>
+            {sales.totals.orders} order{sales.totals.orders === 1 ? "" : "s"} · revenue{" "}
+            {money(sales.totals.revenueCents)} · supplier cost{" "}
+            {money(sales.totals.supplierCostCents)} · shipping{" "}
+            {money(sales.totals.shippingCents)} · fees{" "}
+            {money(sales.totals.paymentFeeCents)} · refunds{" "}
+            {money(sales.totals.refundCents)} · gross profit{" "}
+            <strong>{money(sales.totals.grossProfitCents)}</strong> (
+            {sales.totals.marginPercent.toFixed(1)}% margin).
+          </PageNote>
+        )}
+      </section>
 
       {rows.map(({ product, supplierData, selection, offers, totalAvailable, syncProblems, status }) => (
         <section key={product.slug} className="mb-6">

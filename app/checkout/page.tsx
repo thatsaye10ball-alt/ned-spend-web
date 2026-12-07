@@ -19,6 +19,15 @@ export const dynamic = "force-dynamic";
 import CheckoutClient, { type CheckoutProduct } from "./CheckoutClient";
 import { fetchActiveProducts } from "../../lib/supabase";
 import { SEED_PRODUCTS } from "../../lib/seed-products";
+import { siteMetadata } from "../../lib/site";
+
+export function generateMetadata() {
+  return siteMetadata({
+    title: "Checkout",
+    description: "Review your NED SPEND cart and check out. Payment is verified before any supplier is contacted.",
+    path: "/checkout",
+  });
+}
 
 const seedAsCheckout: CheckoutProduct[] = SEED_PRODUCTS.map((p) => ({
   slug: p.slug,

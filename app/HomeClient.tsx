@@ -251,9 +251,37 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           ))}
         </section>
 
+        {/* How it works — the supplier-direct model, stated honestly:
+            you order, payment is verified first, then the supplier
+            ships direct to you, and tracking follows the order. No
+            promise the business cannot keep: no supplier is contacted
+            until payment is verified, and delivery times are the
+            supplier's own estimates shown on each product. */}
+        <section className="mb-12 rounded-[16px] border border-brand-line bg-white p-6 shadow-[0_1px_3px_rgba(26,63,112,0.05)]" aria-label="How NED SPEND works">
+          <h2 className="m-0 text-center font-display text-[22px] font-extrabold text-[#142a4c]">How NED SPEND works</h2>
+          <p className="mx-auto mt-1 max-w-[560px] text-center text-xs leading-relaxed text-muted">
+            A supplier-direct marketplace — NED SPEND takes your order, the supplier handles the product, packing and shipping.
+          </p>
+          <div className="mt-5 grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1">
+            {[
+              { step: "1", icon: <ShoppingCart size={22} />, title: "You order", sub: "Pick a bundle and check out — your cart is a shopping list until payments are connected." },
+              { step: "2", icon: <ShieldCheck size={22} />, title: "Payment is verified", sub: "No supplier is contacted until your payment is confirmed. No charge, no supplier order before then." },
+              { step: "3", icon: <Truck size={22} />, title: "Supplier ships direct", sub: "The best eligible supplier packs and ships your order straight to your door." },
+              { step: "4", icon: <Package size={22} />, title: "Tracking to you", sub: "Follow your order from your account page, with delivery updates as the carrier reports them." },
+            ].map((s) => (
+              <div key={s.step} className="relative rounded-[12px] border border-brand-line bg-brand-pale p-4">
+                <span className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] font-extrabold text-white">{s.step}</span>
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-brand shadow-[0_1px_3px_rgba(26,63,112,0.08)]">{s.icon}</span>
+                <b className="mt-3 block text-[13px] text-[#142a4c]">{s.title}</b>
+                <p className="m-0 mt-1 text-[11px] leading-relaxed text-muted">{s.sub}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <section className="mb-12" id="deals">
           <SectionHeader eyebrow="Deals & Offers" title="Deals & Offers" sub="Discounted products — compare-at price above the selling price." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
-          {deals.length > 0 ? <div className="mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <p className="py-11 text-center text-[#7c899c]">No deals right now. Deals appear when a product has a compare-at price above its selling price.</p>}
+          {deals.length > 0 ? <div className="scroll-row mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <p className="py-11 text-center text-[#7c899c]">No deals right now. Deals appear when a product has a compare-at price above its selling price.</p>}
         </section>
 
         <section className="mb-12" id="departments">
@@ -270,13 +298,13 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <section className="mb-12" id="new-arrivals">
           <SectionHeader eyebrow="New Arrivals" title="New Arrivals" sub="Recently imported supplier products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${newArrivals.length} products`} />
           <p className="mb-[18px] rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">Seed ordering — no arrival dates exist yet, so this lists the catalog in reverse order. Real recency needs an import date per product.</p>
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{newArrivals.map(productCard)}</div>
+          <div className="scroll-row grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{newArrivals.map(productCard)}</div>
         </section>
 
         <section className="mb-12" id="best-sellers">
           <SectionHeader eyebrow="Best Sellers" title="Best Sellers" sub="Highest-selling products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${bestSellers.length} products`} />
           <p className="mb-[18px] rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">Seed ordering — no sales data exists yet, so this is sorted by available stock, highest first, not by sales. Real best-seller ranking needs order data.</p>
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{bestSellers.map(productCard)}</div>
+          <div className="scroll-row grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{bestSellers.map(productCard)}</div>
         </section>
 
         <section className="mb-12" id="collections">

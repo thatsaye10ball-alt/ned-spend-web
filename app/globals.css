@@ -122,3 +122,19 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 .heart{position:absolute;right:12px;top:12px;border:0;background:#ffffffd9;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#68758a;box-shadow:0 2px 8px #1e36501f;transition:color .15s,transform .15s;z-index:1}
 .heart:hover{color:#247DE8;transform:scale(1.06)}
+
+/* App-like mobile shell (Temu/Amazon-app style, 2026-12-07): a fixed
+   bottom tab bar on phones only. Body padding keeps the footer and
+   page content from sliding underneath it. The bar itself is rendered
+   by components/mobile-tab-bar.tsx and hidden on desktop (md:hidden). */
+@media(max-width:767px){body{padding-bottom:62px}}
+
+/* App-like discovery rows: on phones the Deals / New Arrivals / Best
+   Sellers grids become horizontal swipe rows (scroll-snap, one card
+   ~72% wide) instead of a cramped 2-column grid — the Temu/Amazon
+   app pattern. On tablet/desktop the same sections stay grids. */
+@media(max-width:640px){
+  .scroll-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .scroll-row::-webkit-scrollbar{display:none}
+  .scroll-row>*{flex:0 0 72%;scroll-snap-align:start}
+}

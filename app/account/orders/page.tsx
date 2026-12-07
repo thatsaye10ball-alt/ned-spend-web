@@ -25,6 +25,15 @@ import {
   PageNote,
   InfoNote,
 } from "../../../components/ui/page-shell";
+import { siteMetadata } from "../../../lib/site";
+
+export function generateMetadata() {
+  return siteMetadata({
+    title: "Your orders",
+    description: "Track your NED SPEND orders and request returns from your account.",
+    path: "/account/orders",
+  });
+}
 
 export default async function AccountOrdersPage() {
   const user = await getSessionUser();

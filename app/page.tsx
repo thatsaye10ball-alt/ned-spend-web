@@ -24,6 +24,15 @@ import {
   mapLiveRowToProduct,
   seedProducts,
 } from "../lib/storefront-products";
+import { SITE_DESCRIPTION, siteMetadata } from "../lib/site";
+
+export function generateMetadata() {
+  return siteMetadata({
+    title: "Shop More. Spend Less.",
+    description: SITE_DESCRIPTION,
+    path: "/",
+  });
+}
 
 export default async function HomePage() {
   const rows = await fetchActiveProductsWithStock();

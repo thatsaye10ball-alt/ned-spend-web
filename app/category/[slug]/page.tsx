@@ -18,6 +18,7 @@ import { SEED_PRODUCTS } from "../../../lib/seed-products";
 import { CATEGORIES, getCategoryBySlug, categorySlugForProduct } from "../../../lib/catalog";
 import CategoryClient from "./CategoryClient";
 import { SeedBanner } from "../../../components/ui/page-shell";
+import { siteMetadata } from "../../../lib/site";
 
 export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ slug: c.slug }));
@@ -25,11 +26,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const category = getCategoryBySlug(params.slug);
-  if (!category) return { title: "Category not found — NED SPEND" };
-  return {
-    title: `${category.name} — NED SPEND`,
-    description: `Shop ${category.name} at NED SPEND. Discover more, spend less.`,
-  };
+  if (!category) return siteMetadata({ title: "Category not found", description: "That category does not exist on NED SPEND.", path: "/#departments" });
+  return siteMetadata({
+    title: category.name,
+    description: `Shop ${category.name} at NED SPEND. Discover more, spend less — everyday essentials shipped direct from trusted suppliers.`,
+    path: `/category/${category.slug}`,
+  });
 }
 
 export default function CategoryPage({ params }: { params: { slug: string } }) {

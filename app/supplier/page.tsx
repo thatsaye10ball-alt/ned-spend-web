@@ -11,12 +11,14 @@
 
 import { getSupplierSummaries } from "../../lib/catalog";
 import SupplierDashboard from "./SupplierDashboard";
+import { siteMetadata } from "../../lib/site";
 
 export function generateMetadata() {
-  return {
-    title: "Supplier dashboard — NED SPEND",
+  return siteMetadata({
+    title: "Supplier dashboard",
     description: "Register as a NED SPEND supplier, check connection status, and manage your catalog.",
-  };
+    path: "/supplier",
+  });
 }
 
 export default function SupplierPage() {

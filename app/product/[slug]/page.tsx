@@ -23,6 +23,7 @@ import { Button } from "../../../components/ui/button";
 import { StockBadge } from "../../../components/ui/stock-badge";
 import { ProductCard, type ProductCardData } from "../../../components/product-card";
 import { FlagNote, SeedBanner } from "../../../components/ui/page-shell";
+import { siteMetadata } from "../../../lib/site";
 
 export function generateStaticParams() {
   return SEED_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -30,11 +31,12 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const product = getSeedProduct(params.slug);
-  if (!product) return { title: "Product not found — NED SPEND" };
-  return {
-    title: `${product.name} — NED SPEND`,
-    description: product.blurb,
-  };
+  if (!product) return siteMetadata({ title: "Product not found", description: "That product does not exist on NED SPEND.", path: "/" });
+  return siteMetadata({
+    title: product.name,
+    description: `${product.blurb} $${product.price.toFixed(2)} at NED SPEND — shipped direct from the supplier.`,
+    path: `/product/${product.slug}`,
+  });
 }
 
 export default function ProductDetailPage({ params }: { params: { slug: string } }) {

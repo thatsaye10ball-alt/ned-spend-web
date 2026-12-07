@@ -27,6 +27,15 @@ import {
   PageNote,
   InfoNote,
 } from "../../../components/ui/page-shell";
+import { siteMetadata } from "../../../lib/site";
+
+export function generateMetadata({ params }: { params: { id: string } }) {
+  return siteMetadata({
+    title: `Order ${params.id}`,
+    description: `Track NED SPEND order ${params.id} — items, shipments and delivery updates.`,
+    path: `/orders/${params.id}`,
+  });
+}
 
 const EVENT_LABELS: Record<string, string> = {
   order_placed: "Order placed",

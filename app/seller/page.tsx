@@ -12,11 +12,15 @@ import { getSessionUser } from "../../lib/supabase-server";
 import { SEED_PRODUCTS } from "../../lib/seed-products";
 import SellerDashboard from "./SellerDashboard";
 import { PageShell, PageNote } from "../../components/ui/page-shell";
+import { siteMetadata } from "../../lib/site";
 
-export const metadata = {
-  title: "Seller Center — NED SPEND",
-  description: "Manage your products and orders as a NED SPEND seller.",
-};
+export function generateMetadata() {
+  return siteMetadata({
+    title: "Seller Center",
+    description: "Manage your products and orders as a NED SPEND seller.",
+    path: "/seller",
+  });
+}
 
 export default async function SellerPage() {
   const user = await getSessionUser();
