@@ -25,6 +25,8 @@ export interface LiveProductRow {
   price_cents: number;
   compare_at_price_cents: number | null;
   categories?: { name: string } | null;
+  /** Units available across eligible suppliers (from product_availability). */
+  available_stock?: number;
 }
 
 /**
@@ -44,4 +46,29 @@ export async function fetchActiveProducts(): Promise<LiveProductRow[] | null> {
   }
   if (!data || data.length === 0) return null;
   return data as unknown as LiveProductRow[];
+}
+
+/**
+ * Same as fetchActiveProducts, but also merges in available stock from
+ * the public product_availability view, so stock badges and stock-based
+ * sorting are correct on the first render. This is the fetch the server
+ * components use: the page is rendered with the final catalog instead
+ * of rendering seed products and swapping them in after mount (which
+ * flickered — products, badges and sort order visibly changed).
+ * Returns null on any failure, same as fetchActiveProducts.
+ */
+export async function fetchActiveProductsWithStock(): Promise<LiveProductRow[] | null> {
+  const rows = await fetchActiveProducts();
+  if (!rows || !supabase) return rows;
+  const { data, error } = await supabase
+    .from("product_availability")
+    .select("product_id, available_stock");
+  if (error || !data) {
+    console.warn("[NED SPEND] Availability fetch failed, using products without stock:", error?.message);
+    return rows;
+  }
+  const stockById = new Map<string, number>(
+    (data as { product_id: string; available_stock: number }[]).map((r) => [r.product_id, r.available_stock]),
+  );
+  return rows.map((r) => ({ ...r, available_stock: stockById.get(r.id) }));
 }

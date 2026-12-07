@@ -1,66 +1,24 @@
-// NED SPEND — checkout page (client component).
+// NED SPEND — checkout page (server component).
 //
-// Cart summary + shipping address + order summary, with the payment
-// step VISIBLY DISABLED until Stripe is connected (milestone 9).
+// The live catalog is fetched HERE, on the server, before first render,
+// and handed to CheckoutClient as props. Same flicker fix as the
+// homepage: prices used to render from the seed catalog, then swap to
+// live prices after mount. Now the first render already shows the
+// final prices and nothing swaps.
 //
-// What this page does NOT do:
-//   * No Stripe call, no charge, no payment data collected or stored —
-//     there is no card form at all, only a disabled payment panel.
-//   * No order is created, no order is sent to any supplier, and the
-//     cart is not cleared. Submitting stops at a clear
-//     "Stripe not connected yet" state, never a fake success.
-//   * Shipping is a flat $5.99 estimate and tax is $0 until a carrier
-//     quote / tax provider lands — the page says so (see
-//     lib/checkout-summary.ts).
-//
-// The cart is the same localStorage cart ("ned-spend-cart") the homepage
-// and product pages share. Prices resolve from the live catalog when
-// Supabase is configured, otherwise the seed catalog.
-//
-// Styling: Tailwind utilities + shared ui components (PageShell, Input,
-// Button, Table). No behaviour changed.
+// When Supabase is not configured, returns no rows, or errors, the
+// seed catalog is used — same fallback as before, decided server-side.
+// Payment stays disabled until Stripe is connected: no charge, no
+// order, no supplier call.
 
-"use client";
+// The catalog must be fresh on every visit (prices change when
+// supplier costs change), not frozen from build time: the Supabase
+// fetch is cached by Next.js by default, so force a per-request render.
+export const dynamic = "force-dynamic";
 
-import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
-import { CreditCard, Lock, Package, ShieldAlert } from "lucide-react";
+import CheckoutClient, { type CheckoutProduct } from "./CheckoutClient";
+import { fetchActiveProducts } from "../../lib/supabase";
 import { SEED_PRODUCTS } from "../../lib/seed-products";
-import {
-  fetchActiveProducts,
-  isSupabaseConfigured,
-} from "../../lib/supabase";
-import { readCart } from "../../lib/cart";
-import {
-  buildCheckoutSummary,
-  formatCents,
-} from "../../lib/checkout-summary";
-import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
-import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "../../components/ui/table";
-import {
-  PageShell,
-  PageNote,
-  FlagNote,
-  Field,
-  FormGrid,
-} from "../../components/ui/page-shell";
-
-interface CheckoutProduct {
-  slug: string;
-  name: string;
-  priceCents: number;
-  emoji: string;
-  tone: string;
-  category: string;
-}
 
 const seedAsCheckout: CheckoutProduct[] = SEED_PRODUCTS.map((p) => ({
   slug: p.slug,
@@ -71,227 +29,18 @@ const seedAsCheckout: CheckoutProduct[] = SEED_PRODUCTS.map((p) => ({
   category: p.category,
 }));
 
-export default function CheckoutPage() {
-  const [cart, setCart] = useState<Record<string, number>>({});
-  const [products, setProducts] = useState<CheckoutProduct[]>(seedAsCheckout);
-  const [liveCatalog, setLiveCatalog] = useState(false);
-  const [address, setAddress] = useState({
-    name: "",
-    line1: "",
-    line2: "",
-    city: "",
-    state: "",
-    postalCode: "",
-    country: "US",
-  });
-  const [addressErrors, setAddressErrors] = useState<string[]>([]);
-  const [blocked, setBlocked] = useState(false);
-
-  useEffect(() => {
-    setCart(readCart());
-  }, []);
-
-  useEffect(() => {
-    if (!isSupabaseConfigured) return;
-    fetchActiveProducts().then((rows) => {
-      if (!rows) return;
-      setProducts(
-        rows.map((r) => ({
-          slug: r.slug,
-          name: r.name,
-          priceCents: r.price_cents,
-          emoji: "🛍️",
-          tone: "blue",
-          category: r.categories?.name ?? "Home & Kitchen",
-        })),
-      );
-      setLiveCatalog(true);
-    });
-  }, []);
-
-  const lines = useMemo(() => {
-    const bySlug = new Map(products.map((p) => [p.slug, p]));
-    return Object.entries(cart)
-      .filter(([, qty]) => qty > 0)
-      .map(([slug, qty]) => ({ product: bySlug.get(slug), qty }))
-      .filter(
-        (l): l is { product: CheckoutProduct; qty: number } =>
-          Boolean(l.product),
-      );
-  }, [cart, products]);
-
-  const summary = useMemo(
-    () =>
-      buildCheckoutSummary(
-        lines.map((l) => ({
-          priceCents: l.product.priceCents,
-          quantity: l.qty,
-        })),
-      ),
-    [lines],
-  );
-
-  const submit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const errors: string[] = [];
-    if (!address.name.trim()) errors.push("Full name is required.");
-    if (!address.line1.trim()) errors.push("Street address is required.");
-    if (!address.city.trim()) errors.push("City is required.");
-    if (!address.state.trim()) errors.push("State is required.");
-    if (!address.postalCode.trim()) errors.push("ZIP / postal code is required.");
-    setAddressErrors(errors);
-    // Payments are not connected. This is the hard stop: no charge, no
-    // order, no supplier call, no fake success — the shopper sees
-    // exactly why checkout cannot complete yet.
-    setBlocked(true);
-  };
-
-  const set = (key: keyof typeof address) => (e: React.ChangeEvent<HTMLInputElement>) =>
-    setAddress((a) => ({ ...a, [key]: e.target.value }));
-
-  return (
-    <PageShell backHref="/" backLabel="← Back to storefront" eyebrow="NED SPEND · CHECKOUT" title="Checkout">
-      <PageNote>
-        {liveCatalog
-          ? "Prices from the live catalog."
-          : "Prices from the seed catalog — the live catalog loads when Supabase products are available."}{" "}
-        Shipping is a flat $5.99 estimate and tax is $0 until a carrier
-        quote and a tax provider are connected.
-      </PageNote>
-
-      {summary.isEmpty ? (
-        <div className="py-11 text-center text-[#7c899c]">
-          <p>Your cart is empty — there is nothing to check out.</p>
-          <Link href="/" className="mt-4 inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-bold text-white no-underline shadow-primary hover:bg-brand-deep">
-            Continue shopping
-          </Link>
-        </div>
-      ) : (
-        <form onSubmit={submit}>
-          <div className="mt-4 grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
-            <section>
-              <h3 className="my-4 flex items-center gap-2 font-display text-base font-extrabold text-[#142a4c]">
-                <Package size={16} /> Your items ({summary.itemCount})
-              </h3>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Item</TableHead>
-                    <TableHead>Qty</TableHead>
-                    <TableHead>Price</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {lines.map(({ product, qty }) => (
-                    <TableRow key={product.slug}>
-                      <TableCell>
-                        {product.emoji} {product.name}
-                        <br />
-                        <small className="text-muted">{product.category}</small>
-                      </TableCell>
-                      <TableCell>{qty}</TableCell>
-                      <TableCell>{formatCents(product.priceCents * qty)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-
-              <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Shipping address</h3>
-              <FormGrid>
-                <Field label="Full name">
-                  <Input value={address.name} onChange={set("name")} placeholder="Your full name" autoComplete="name" />
-                </Field>
-                <Field label="Street address">
-                  <Input value={address.line1} onChange={set("line1")} placeholder="Street address" autoComplete="street-address" />
-                </Field>
-                <Field label="Apt / suite (optional)">
-                  <Input value={address.line2} onChange={set("line2")} placeholder="Apt / suite" />
-                </Field>
-                <Field label="City">
-                  <Input value={address.city} onChange={set("city")} placeholder="City" autoComplete="address-level2" />
-                </Field>
-                <Field label="State">
-                  <Input value={address.state} onChange={set("state")} placeholder="State" autoComplete="address-level1" />
-                </Field>
-                <Field label="ZIP / postal code">
-                  <Input value={address.postalCode} onChange={set("postalCode")} placeholder="ZIP / postal code" autoComplete="postal-code" />
-                </Field>
-              </FormGrid>
-              {addressErrors.length > 0 && (
-                <FlagNote>⚠ {addressErrors.join(" ")}</FlagNote>
-              )}
-              <PageNote>
-                Your address is only used to show this summary. It is not
-                sent anywhere — no order is created until payments are
-                connected.
-              </PageNote>
-            </section>
-
-            <aside className="rounded-[10px] border border-brand-line bg-[#fbfdff] p-5 lg:sticky lg:top-4">
-              <h3 className="font-display text-base font-extrabold text-[#142a4c]">Order summary</h3>
-              <div className="flex justify-between py-[7px] text-[13px] text-[#33445d]">
-                <span>Subtotal ({summary.itemCount} items)</span>
-                <b>{formatCents(summary.subtotalCents)}</b>
-              </div>
-              <div className="flex justify-between py-[7px] text-[13px] text-[#33445d]">
-                <span>Shipping (flat estimate)</span>
-                <b>{formatCents(summary.shippingCents)}</b>
-              </div>
-              <div className="flex justify-between py-[7px] text-[13px] text-[#33445d]">
-                <span>Tax</span>
-                <b>{formatCents(summary.taxCents)}</b>
-              </div>
-              <div className="mt-2 flex justify-between border-t border-brand-line pt-3 text-[15px] text-[#172b4a]">
-                <span>Total</span>
-                <b>{formatCents(summary.totalCents)}</b>
-              </div>
-              <p className="my-3 text-[11px] leading-relaxed text-muted">
-                Smart-pricing check: at this total the store would pay an
-                estimated {formatCents(summary.paymentFeeEstimateCents)} in
-                payment processing (2.9%) and hold a{" "}
-                {formatCents(summary.expectedRefundEstimateCents)} refund
-                reserve (2%). Those are store costs, not charges to you —
-                the price already covers them and never drops below the
-                minimum-profit floor.
-              </p>
-
-              <div className="my-4 rounded-lg border border-dashed border-[#d6e2f3] bg-brand-pale p-3.5 text-[#456184]">
-                <CreditCard size={18} />
-                <b className="my-1.5 block text-[13px] text-[#263d5c]">Payment — disabled</b>
-                <p className="m-0 text-xs leading-relaxed">
-                  Stripe is not connected yet, so no payment method can be
-                  taken and no card details are collected or stored on this
-                  page.
-                </p>
-              </div>
-
-              <Button className="w-full" type="submit">
-                <Lock size={15} /> Place order — {formatCents(summary.totalCents)}
-              </Button>
-              <p className="my-3 text-[11px] leading-relaxed text-muted">
-                Placing the order is blocked until Stripe is connected.
-                Nothing will be charged and no order will be sent to a
-                supplier.
-              </p>
-            </aside>
-          </div>
-
-          {blocked && (
-            <div className="mt-[22px] flex gap-3 rounded-lg border border-[#f5d98a] bg-[#fff8e6] p-4 text-[#7a5b12]" role="alert">
-              <ShieldAlert size={18} className="shrink-0" />
-              <div>
-                <b className="text-[13px]">Stripe not connected yet — checkout cannot complete.</b>
-                <p className="mt-1.5 text-xs leading-relaxed">
-                  No payment was taken, no order was created, and nothing
-                  was sent to a supplier. Your cart is unchanged. Checkout
-                  opens once a Stripe account is connected (milestone 9) —
-                  that step needs the account owner.
-                </p>
-              </div>
-            </div>
-          )}
-        </form>
-      )}
-    </PageShell>
-  );
+export default async function CheckoutPage() {
+  const rows = await fetchActiveProducts();
+  const liveCatalog = rows !== null;
+  const products: CheckoutProduct[] = rows
+    ? rows.map((r) => ({
+        slug: r.slug,
+        name: r.name,
+        priceCents: r.price_cents,
+        emoji: "🛍️",
+        tone: "blue",
+        category: r.categories?.name ?? "Home & Kitchen",
+      }))
+    : seedAsCheckout;
+  return <CheckoutClient initialProducts={products} liveCatalog={liveCatalog} />;
 }

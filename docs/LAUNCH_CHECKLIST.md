@@ -95,6 +95,23 @@ Legend: ✅ Ready · 🟡 Built in code, needs an account / approval ·
 | 7 — Fulfillment automation | `lib/fulfillment.ts`: supplier purchase orders from paid order drafts, deterministic idempotency keys (`ful-<order>-<supplier>-<hash>`), duplicate submissions skipped, unverified payments refused, rejection → approved backup or exception queue, attempt trail. `lib/tracking.ts`: UPS/FedEx/USPS/DHL format validation, carrier-status → order-status mapping, object + CSV parsing with per-row reasons. `scripts/test-fulfillment.ts` (`npm run fulfill:test`): 8-scenario dry-run walkthrough. | ✅ Built in code, 57 tests passing | Live supplier API call (needs a supplier agreement + feed credentials), automatic purchasing (stays disabled until test orders, reconciliation and refunds work), carrier APIs (need carrier accounts). |
 | 9 — Communications and analytics | `lib/notifications.ts`: typed events (order confirmed/shipped/delivered, return requested, refund issued, order exception), email + SMS templates, disabled provider that queues to an in-memory outbox — no message leaves the server. `lib/analytics.ts`: revenue, supplier cost, shipping, fees, refunds, gross profit and margin % overall and by day/product/supplier, from passed-in orders only; empty data returns zeros. | ✅ Built in code, 57 tests passing | Resend account (email), Twilio account (SMS), Sentry account (error monitoring), PostHog account (usage analytics), Meilisearch (search — client-side search works for 6 products). |
 
+## 12. Final QA + flicker fix — verified ready for real products (2026-12-07)
+
+Design work is STOPPED at the user's request — he does not like the current UI and will supply his own design. No styling, layout or colour changes were made in this pass; only functional fixes. All design decisions are his from here.
+
+| Check | Result |
+|---|---|
+| Build / lint / tests | ✅ Clean. `npm run build` clean, `npm run lint` clean, `npm test` **61/61 passing** (was 57; +4 for the live-row mapping and cart hardening). |
+| Routes | ✅ Production server 200 on `/`, `/category/car-accessories`, `/category/pet-supplies`, `/category/home-kitchen`, `/product/trunk-command-kit`, `/product/closet-refresh-kit`, `/checkout`, `/seller`, `/supplier`, `/admin/inventory`, `/account/orders`, `/auth/sign-in`. Unknown slugs correctly 404. |
+| Dead links / dead buttons | ✅ None found. No `href="#"`, no `javascript:` links, no external links on any page; every homepage link is an internal route that exists. No button without an action. |
+| Supplier-cost leak | ✅ None. 0 `supplierCostCents` strings in served homepage HTML; anon `supplier_products` read denied (42501). |
+| Live catalog | ✅ Verified via anon client: 6 active products with live prices, 6 availability rows (stock 324 / 120 / 376 / 95 / 304 / 8). |
+| Product-add paths | ✅ All three work in code: manual add — seller draft form validates (name ≥3 chars, price >$0 and ≤$10,000, whole-number stock ≥0) and saves as `pending_review`; bulk CSV — sample feed imports 3, rejects 2 with reasons; supplier feed sync — sample feed dry-run syncs 3, rejects 1 with a reason. |
+| Auth gating | ✅ Visitors to `/admin/inventory`, `/seller`, `/account/orders`, `/orders/[id]` get the sign-in prompt; middleware refreshes sessions on every request; RLS is the real enforcement. |
+| Flicker | ✅ FIXED. Homepage and checkout used to render seed products, then swap the whole list after mount (prices, stock badges, sort order and the seed/live note visibly changed). Both pages now fetch the live catalog on the server before first render (`app/page.tsx`, `app/checkout/page.tsx` → `HomeClient` / `CheckoutClient`), with `force-dynamic` so data is fresh per visit, not frozen from build time. Served HTML now contains the live products and the "Live catalog" note on first load — verified by curl, no JS needed. Cart badge is hidden until the cart loads from localStorage, so it never pops from 0 to the real count. |
+| Cart edge cases | ✅ FIXED. `readCart` now drops corrupt/array/string/negative quantities instead of passing them through; quantities cap at 99 per line on the homepage, product page and cart drawer; empty cart shows an empty state on checkout and in the drawer; out-of-stock products cannot be added (disabled button on homepage and detail page). |
+| Still needs the user | Stripe (checkout payment disabled until connected), domain (not bought), real supplier feeds + agreements (no live supplier yet), RLS account tests with separate customer/seller/admin accounts (migration 0004 untested live), and the user's own UI design. |
+
 ## 10. Gradual launch
 
 1. All of §1–§5 green, §8 test orders passing.

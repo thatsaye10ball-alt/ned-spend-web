@@ -113,6 +113,12 @@ This is a working frontend prototype, not a live marketplace yet. The 6 bundles 
 - **No product detail pages, no sync worker, no .gitignore (FIXED).** All three built — see Current implementation.
 - **Cart was per-page only (FIXED).** Homepage and detail pages now share one cart through localStorage (`ned-spend-cart`).
 
+## QA + flicker fix 2026-12-07 (functional only — no design changes)
+- **Site flicker (FIXED).** The homepage and checkout rendered seed products, then swapped the whole list after mount when the client fetch resolved — prices, stock badges, sort order and the seed/live note visibly changed. Both pages now fetch the live catalog on the server before first render (`app/page.tsx` → `HomeClient`, `app/checkout/page.tsx` → `CheckoutClient`, `lib/storefront-products.ts` for the shared mapping), with `force-dynamic` so data is fresh per visit. Verified in served HTML: live products and the "Live catalog" note on first load, no JS needed.
+- **Cart edge cases (FIXED).** `readCart` drops corrupt/array/string/negative quantities; quantities cap at 99 per line everywhere; empty-cart and out-of-stock states already worked and were verified.
+- **Full QA pass (2026-12-07).** Build clean, lint clean, **61 tests passing**. Production server 200 on all 12 main routes, unknown slugs 404, no dead links or dead buttons, no supplier-cost leak, live catalog verified (6 products, 6 availability rows), all three product-add paths verified in code. Live site: https://ned-spend-web.vercel.app/ (Vercel, deployed from GitHub `thatsaye10ball-alt/ned-spend-web`).
+- **Design is now the user's.** He does not like the current UI and will supply his own design. No styling, layout or colour work was done in this pass, and none should be started without his design.
+
 ## Development roadmap — 12 milestones (user-locked sequence)
 
 1. ~~Project inspection and setup~~ — DONE. Existing code, dependencies and structure checked; local build verified.

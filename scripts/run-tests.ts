@@ -65,6 +65,8 @@ import {
   NotificationOutbox,
 } from "../lib/notifications";
 import { computeAnalytics, type AnalyticsOrder } from "../lib/analytics";
+import { mapLiveRowToProduct } from "../lib/storefront-products";
+import { readCart, clampQty, MAX_CART_QTY, CART_KEY } from "../lib/cart";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -826,6 +828,68 @@ test("date filter and grouping: two days, two products, sorted by revenue", () =
   assert.strictEqual(report.byDay.length, 1);
   assert.strictEqual(report.byDay[0].day, "2026-12-07");
   assert.strictEqual(report.byProduct[0].productSlug, "fur-free-home-kit");
+});
+
+test("live row maps to storefront product (server render, no client swap)", () => {
+  const p = mapLiveRowToProduct({
+    id: "prod-1",
+    name: "Trunk Command Kit",
+    slug: "trunk-command-kit",
+    price_cents: 4499,
+    compare_at_price_cents: 5999,
+    categories: { name: "Car Accessories" },
+    available_stock: 324,
+  });
+  assert.strictEqual(p.id, "trunk-command-kit");
+  assert.strictEqual(p.price, 44.99);
+  assert.strictEqual(p.oldPrice, 59.99);
+  assert.strictEqual(p.category, "Car Accessories");
+  assert.strictEqual(p.availableStock, 324);
+  assert.strictEqual(p.emoji, "🚗");
+});
+
+test("live row without compare-at or stock still maps (no crash)", () => {
+  const p = mapLiveRowToProduct({
+    id: "prod-2",
+    name: "New Item",
+    slug: "new-item",
+    price_cents: 1000,
+    compare_at_price_cents: null,
+    categories: null,
+  });
+  assert.strictEqual(p.oldPrice, 10);
+  assert.strictEqual(p.availableStock, undefined);
+});
+
+test("cart quantities clamp at 99 and reject bad values", () => {
+  assert.strictEqual(clampQty(150), MAX_CART_QTY);
+  assert.strictEqual(clampQty(99), 99);
+  assert.strictEqual(clampQty(-3), 0);
+  assert.strictEqual(clampQty(2.7), 2);
+  assert.strictEqual(clampQty(NaN), 0);
+  assert.strictEqual(MAX_CART_QTY, 99);
+});
+
+test("readCart drops corrupt, array, string and negative cart data", () => {
+  const store: Record<string, string> = {};
+  (globalThis as Record<string, unknown>).localStorage = {
+    getItem: (k: string) => store[k] ?? null,
+    setItem: (k: string, v: string) => {
+      store[k] = v;
+    },
+  };
+  const set = (raw: string) => {
+    store[CART_KEY] = raw;
+  };
+  set('{"trunk-command-kit":2,"bad":"x","neg":-1,"float":1.9}');
+  assert.deepStrictEqual(readCart(), { "trunk-command-kit": 2, float: 1 });
+  set('["trunk-command-kit"]');
+  assert.deepStrictEqual(readCart(), {});
+  set("{not json");
+  assert.deepStrictEqual(readCart(), {});
+  set("null");
+  assert.deepStrictEqual(readCart(), {});
+  delete (globalThis as Record<string, unknown>).localStorage;
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

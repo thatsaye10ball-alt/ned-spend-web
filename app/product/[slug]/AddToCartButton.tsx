@@ -11,7 +11,7 @@
 import { useState } from "react";
 import { Plus, Minus, ShoppingCart } from "lucide-react";
 
-import { readCart, writeCart } from "../../../lib/cart";
+import { readCart, writeCart, MAX_CART_QTY } from "../../../lib/cart";
 import { Button } from "../../../components/ui/button";
 
 export default function AddToCartButton({
@@ -28,7 +28,7 @@ export default function AddToCartButton({
 
   const add = () => {
     const cart = readCart();
-    cart[slug] = (cart[slug] ?? 0) + qty;
+    cart[slug] = Math.min(MAX_CART_QTY, (cart[slug] ?? 0) + qty);
     writeCart(cart);
     setNotice(`Added ${qty} × ${name} to your cart.`);
     setTimeout(() => setNotice(""), 3000);
