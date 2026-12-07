@@ -4,15 +4,24 @@
 // exist yet and no account is created here — sign-up is a separate
 // setup step. On success the user is sent back to the page they came
 // from (?next=). Sign-out is on the same page when signed in.
+//
+// Styling: Tailwind utilities + shared ui components (PageShell, Input,
+// Button). No behaviour changed.
 
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
-import Link from "next/link";
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "../../../lib/supabase";
+import {
+  PageShell,
+  PageNote,
+  FlagNote,
+  Field,
+  FormGrid,
+} from "../../../components/ui/page-shell";
 
 function SignInForm() {
   const router = useRouter();
@@ -55,71 +64,65 @@ function SignInForm() {
 
   if (!isSupabaseConfigured) {
     return (
-      <main className="admin-wrap">
-        <p>
-          <Link href="/">← Back to storefront</Link>
-        </p>
-        <span className="eyebrow blue">NED SPEND · ACCOUNT</span>
-        <h2>Sign in</h2>
-        <p className="admin-note">
+      <PageShell backHref="/" eyebrow="NED SPEND · ACCOUNT" title="Sign in">
+        <PageNote>
           Sign-in is not connected yet — Supabase is not configured in
           this build (no .env.local). Connect Supabase first, then sign
           in here.
-        </p>
-      </main>
+        </PageNote>
+      </PageShell>
     );
   }
 
   return (
-    <main className="admin-wrap">
-      <p>
-        <Link href="/">← Back to storefront</Link>
-      </p>
-      <span className="eyebrow blue">NED SPEND · ACCOUNT</span>
-      <h2>Sign in</h2>
+    <PageShell backHref="/" eyebrow="NED SPEND · ACCOUNT" title="Sign in">
       {signedInAs ? (
         <>
-          <p className="admin-note">Signed in as {signedInAs}.</p>
-          <Button onClick={signOut}>
-            Sign out
-          </Button>
+          <PageNote>Signed in as {signedInAs}.</PageNote>
+          <p className="mt-4">
+            <Button onClick={signOut}>
+              Sign out
+            </Button>
+          </p>
         </>
       ) : (
         <>
-          <p className="admin-note">
+          <PageNote>
             Sign in with your NED SPEND account. No account exists yet —
             account creation is a setup step, and this page only signs in
             accounts that already exist.
-          </p>
-          <form className="form-grid" onSubmit={signIn}>
-            <label className="form-field">
-              Email
-              <Input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-              />
-            </label>
-            <label className="form-field">
-              Password
-              <Input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Your password"
-              />
-            </label>
-            <Button type="submit">
-              Sign in
-            </Button>
+          </PageNote>
+          <form onSubmit={signIn}>
+            <FormGrid>
+              <Field label="Email">
+                <Input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                />
+              </Field>
+              <Field label="Password">
+                <Input
+                  type="password"
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Your password"
+                />
+              </Field>
+              <div className="sm:col-span-2">
+                <Button type="submit">
+                  Sign in
+                </Button>
+              </div>
+            </FormGrid>
           </form>
-          {error && <p className="admin-flag">⚠ {error}</p>}
+          {error && <FlagNote>⚠ {error}</FlagNote>}
         </>
       )}
-    </main>
+    </PageShell>
   );
 }
 

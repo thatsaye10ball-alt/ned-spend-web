@@ -12,6 +12,9 @@
 // LOCAL DRAFT in this browser (localStorage "ned-spend-return-drafts")
 // and the page says so: a draft is NOT a filed return, and it will
 // need to be re-filed once returns are live.
+//
+// Styling: Tailwind utilities + shared ui components (Input, Select,
+// Button, PageShell notes). No behaviour changed.
 
 "use client";
 
@@ -23,6 +26,17 @@ import {
   buildReturnDraft,
   validateReturnRequest,
 } from "../../../lib/returns";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
+import { Select } from "../../../components/ui/select";
+import {
+  PageNote,
+  FlagNote,
+  InfoNote,
+  SeedBanner,
+  Field,
+  FormGrid,
+} from "../../../components/ui/page-shell";
 
 export default function ReturnRequestForm({
   orderId,
@@ -117,58 +131,64 @@ export default function ReturnRequestForm({
 
   return (
     <section>
-      <h3>Request a return</h3>
-      <p className="admin-note">
+      <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Request a return</h3>
+      <PageNote>
         Returns are reviewed by hand — nothing is refunded automatically.
         A request stays <b>pending review</b> until an admin approves it
         and a real refund is issued (after Stripe is connected).
-      </p>
+      </PageNote>
       {result?.kind === "filed" && (
-        <p className="section-note" role="status">
-          Return request filed for order {orderNumber} — status pending
-          review. You will hear back once it has been reviewed. No refund
-          has been issued yet.
-        </p>
+        <InfoNote>
+          <span role="status">
+            Return request filed for order {orderNumber} — status pending
+            review. You will hear back once it has been reviewed. No refund
+            has been issued yet.
+          </span>
+        </InfoNote>
       )}
       {result?.kind === "draft" && (
-        <p className="seed-banner" role="status">
-          <b>Saved as a local draft — NOT filed.</b> {result.why} The
-          draft lives only in this browser (localStorage
-          “ned-spend-return-drafts”) and must be re-filed once the returns
-          table is live.
-        </p>
+        <SeedBanner>
+          <span role="status">
+            <b>Saved as a local draft — NOT filed.</b> {result.why} The
+            draft lives only in this browser (localStorage
+            “ned-spend-return-drafts”) and must be re-filed once the returns
+            table is live.
+          </span>
+        </SeedBanner>
       )}
-      <form className="form-grid" onSubmit={submit}>
-        <label className="form-field">
-          Reason
-          <select
-            value={reason}
-            onChange={(e) => setReason(e.target.value)}
-            required
-          >
-            <option value="">Choose a reason…</option>
-            {RETURN_REASONS.map((r) => (
-              <option key={r.value} value={r.value}>
-                {r.label}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="form-field">
-          Details
-          <input
-            value={detail}
-            onChange={(e) => setDetail(e.target.value)}
-            placeholder="What arrived, what was wrong…"
-            maxLength={1000}
-          />
-        </label>
-        <button className="primary" type="submit" disabled={busy}>
-          {busy ? "Submitting…" : "Submit return request"}
-        </button>
+      <form onSubmit={submit}>
+        <FormGrid>
+          <Field label="Reason">
+            <Select
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              required
+            >
+              <option value="">Choose a reason…</option>
+              {RETURN_REASONS.map((r) => (
+                <option key={r.value} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
+            </Select>
+          </Field>
+          <Field label="Details">
+            <Input
+              value={detail}
+              onChange={(e) => setDetail(e.target.value)}
+              placeholder="What arrived, what was wrong…"
+              maxLength={1000}
+            />
+          </Field>
+          <div className="sm:col-span-2">
+            <Button type="submit" disabled={busy}>
+              {busy ? "Submitting…" : "Submit return request"}
+            </Button>
+          </div>
+        </FormGrid>
       </form>
       {problems.length > 0 && (
-        <p className="admin-flag">⚠ {problems.join(" ")}</p>
+        <FlagNote>⚠ {problems.join(" ")}</FlagNote>
       )}
     </section>
   );

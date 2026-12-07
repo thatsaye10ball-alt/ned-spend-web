@@ -17,6 +17,9 @@
 // Everything on this page comes from seed data — stock, delivery and
 // reliability figures are illustrative placeholders, NOT live supplier
 // data. No live feed or checkout is connected yet.
+//
+// Styling: Tailwind utilities + shared ui components (PageShell, Card,
+// Table). No behaviour changed.
 
 import Link from "next/link";
 import { getSessionUser } from "../../../lib/supabase-server";
@@ -26,6 +29,20 @@ import {
   availableStock,
   selectBestSupplier,
 } from "../../../lib/supplier-selection";
+import { Card, CardContent } from "../../../components/ui/card";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "../../../components/ui/table";
+import {
+  PageShell,
+  PageNote,
+  FlagNote,
+} from "../../../components/ui/page-shell";
 
 export const metadata = {
   title: "Inventory — NED SPEND Admin",
@@ -42,47 +59,56 @@ function fmtDate(value: string | Date | null): string {
   });
 }
 
+function StatCard({ value, label, tone }: { value: number; label: string; tone?: "warn" | "bad" }) {
+  const color =
+    tone === "warn" ? "text-[#b3541e]" : tone === "bad" ? "text-[#b3261e]" : "text-[#172b4a]";
+  return (
+    <Card>
+      <CardContent className="p-4">
+        <b className={`block font-display text-[26px] font-extrabold ${color}`}>{value}</b>
+        <span className="text-[11px] text-muted">{label}</span>
+      </CardContent>
+    </Card>
+  );
+}
+
 export default async function InventoryAdminPage() {
   const user = await getSessionUser();
   if (!user) {
     return (
-      <main className="admin-wrap">
-        <p>
-          <Link href="/">← Back to storefront</Link>
-        </p>
-        <span className="eyebrow blue">NED SPEND · ADMIN</span>
-        <h2>Sign in to continue</h2>
-        <p className="admin-note">
+      <PageShell backHref="/" eyebrow="NED SPEND · ADMIN" title="Sign in to continue">
+        <PageNote>
           The admin inventory page is for admins only. Sign in with an
           admin account to continue.
-        </p>
-        <p>
-          <Link className="primary" href="/auth/sign-in?next=/admin/inventory">
+        </PageNote>
+        <p className="mt-4">
+          <Link
+            href="/auth/sign-in?next=/admin/inventory"
+            className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-sm font-bold text-white no-underline shadow-primary transition-colors hover:bg-brand-deep"
+          >
             Sign in
           </Link>
         </p>
-      </main>
+      </PageShell>
     );
   }
   if (user.role !== "admin") {
     return (
-      <main className="admin-wrap">
-        <p>
-          <Link href="/">← Back to storefront</Link>
-        </p>
-        <span className="eyebrow blue">NED SPEND · ADMIN</span>
-        <h2>Not authorized</h2>
-        <p className="admin-note">
+      <PageShell backHref="/" eyebrow="NED SPEND · ADMIN" title="Not authorized">
+        <PageNote>
           Signed in as {user.email ?? "user"}, role &ldquo;{user.role}
           &rdquo;. This page needs the admin role. Ask an admin to grant
           it, or sign in with an admin account.
-        </p>
-        <p>
-          <Link className="primary" href="/auth/sign-in?next=/admin/inventory">
+        </PageNote>
+        <p className="mt-4">
+          <Link
+            href="/auth/sign-in?next=/admin/inventory"
+            className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-sm font-bold text-white no-underline shadow-primary transition-colors hover:bg-brand-deep"
+          >
             Switch account
           </Link>
         </p>
-      </main>
+      </PageShell>
     );
   }
 
@@ -122,66 +148,49 @@ export default async function InventoryAdminPage() {
   const syncErrors = rows.reduce((s, r) => s + r.syncProblems, 0);
 
   return (
-    <main className="admin-wrap">
-      <p>
-        <Link href="/">← Back to storefront</Link>
-      </p>
-      <span className="eyebrow blue">NED SPEND · ADMIN</span>
-      <h2>Inventory control</h2>
-      <p className="admin-note">
+    <PageShell backHref="/" eyebrow="NED SPEND · ADMIN" title="Inventory control">
+      <PageNote>
         Seed data — no live supplier feeds are connected. Stock, delivery and
         reliability figures are illustrative placeholders from Dec 2026
         research, not live inventory. Supplier costs are single-unit
         AliExpress/Alibaba prices before shipping and duty, not verified live
         prices. When Supabase is connected, this page should read the
         inventory_dashboard view from migration 0002 instead.
-      </p>
-      <p className="admin-flag">
+      </PageNote>
+      <FlagNote>
         Signed in as admin ({user.email ?? "admin"}). This page is gated
         to the admin role — visitors and non-admins see a sign-in /
         not-authorized page instead, and the seed costs below are never
         rendered for them.
-      </p>
+      </FlagNote>
 
-      <div className="admin-cards">
-        <div className="admin-card">
-          <b>{rows.length}</b>
-          <span>Products monitored</span>
-        </div>
-        <div className={`admin-card${lowStock > 0 ? " warn" : ""}`}>
-          <b>{lowStock}</b>
-          <span>Low-stock products</span>
-        </div>
-        <div className={`admin-card${outOfStock > 0 ? " bad" : ""}`}>
-          <b>{outOfStock}</b>
-          <span>Out of stock</span>
-        </div>
-        <div className={`admin-card${syncErrors > 0 ? " warn" : ""}`}>
-          <b>{syncErrors}</b>
-          <span>Sync errors</span>
-        </div>
+      <div className="my-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <StatCard value={rows.length} label="Products monitored" />
+        <StatCard value={lowStock} label="Low-stock products" tone={lowStock > 0 ? "warn" : undefined} />
+        <StatCard value={outOfStock} label="Out of stock" tone={outOfStock > 0 ? "bad" : undefined} />
+        <StatCard value={syncErrors} label="Sync errors" tone={syncErrors > 0 ? "warn" : undefined} />
       </div>
 
       {rows.map(({ product, supplierData, selection, offers, totalAvailable, syncProblems, status }) => (
-        <section key={product.slug}>
-          <h3>
+        <section key={product.slug} className="mb-6">
+          <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">
             {product.emoji} {product.name} — {product.category}
           </h3>
-          <p className="admin-note">
+          <PageNote>
             ${product.price.toFixed(2)} retail · researched cost $
             {supplierData ? (supplierData.supplierCostCents / 100).toFixed(2) : "?"} · research margin{" "}
             {supplierData ? supplierData.researchMarginPercent : "?"}% before shipping/duty/ads ·{" "}
             {totalAvailable} units available across {offers.length}{" "}
             suppliers · status: <strong>{status.replaceAll("_", " ")}</strong>
             {syncProblems > 0 ? ` · ${syncProblems} sync problem(s)` : ""}
-          </p>
+          </PageNote>
           {product.flags?.map((flag) => (
-            <p key={flag} className="admin-flag">
+            <FlagNote key={flag}>
               ⚠ {flag}
-            </p>
+            </FlagNote>
           ))}
           {selection.selected ? (
-            <p className="admin-note">
+            <PageNote>
               Best supplier: <strong>{selection.selected.offer.supplierName}</strong>{" "}
               — total cost ${(selection.selected.totalCostCents / 100).toFixed(2)},{" "}
               margin {selection.selected.marginPercent.toFixed(1)}%, score{" "}
@@ -189,55 +198,55 @@ export default async function InventoryAdminPage() {
               {selection.backup
                 ? `Backup: ${selection.backup.offer.supplierName}.`
                 : "No backup supplier."}
-            </p>
+            </PageNote>
           ) : (
-            <p className="admin-flag">
+            <FlagNote>
               ⚠ No eligible supplier — this order would go to the exception
               queue: {selection.exception?.details}
-            </p>
+            </FlagNote>
           )}
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Supplier</th>
-                <th>Total cost</th>
-                <th>Stock</th>
-                <th>Delivery</th>
-                <th>Reliability</th>
-                <th>Last sync</th>
-                <th>Selection</th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Supplier</TableHead>
+                <TableHead>Total cost</TableHead>
+                <TableHead>Stock</TableHead>
+                <TableHead>Delivery</TableHead>
+                <TableHead>Reliability</TableHead>
+                <TableHead>Last sync</TableHead>
+                <TableHead>Selection</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {selection.ranked.map((r) => (
-                <tr key={r.offer.id}>
-                  <td>{r.offer.supplierName}</td>
-                  <td>${(r.totalCostCents / 100).toFixed(2)}</td>
-                  <td>
+                <TableRow key={r.offer.id}>
+                  <TableCell>{r.offer.supplierName}</TableCell>
+                  <TableCell>${(r.totalCostCents / 100).toFixed(2)}</TableCell>
+                  <TableCell>
                     {r.availableStock} available ({r.offer.stockQuantity} on hand)
-                  </td>
-                  <td>
+                  </TableCell>
+                  <TableCell>
                     {r.offer.deliveryDaysMin ?? "?"}–{r.offer.deliveryDaysMax ?? "?"}{" "}
                     days
-                  </td>
-                  <td>
+                  </TableCell>
+                  <TableCell>
                     {r.offer.reliabilityScore} (cancel{" "}
                     {(r.offer.cancellationRate * 100).toFixed(0)}%)
-                  </td>
-                  <td>
+                  </TableCell>
+                  <TableCell>
                     {fmtDate(r.offer.lastSyncedAt)} ({r.offer.syncStatus})
-                  </td>
-                  <td>
+                  </TableCell>
+                  <TableCell>
                     {r.eligible
                       ? `Eligible — score ${r.score.toFixed(1)}`
                       : `Not eligible: ${r.reasons.join("; ")}`}
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         </section>
       ))}
-    </main>
+    </PageShell>
   );
 }

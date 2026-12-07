@@ -38,6 +38,13 @@ import {
   buildReturnDraft,
   RETURN_DRAFTS_KEY,
 } from "../lib/returns";
+import { cn } from "../lib/utils";
+import { buttonVariants } from "../components/ui/button";
+import { badgeVariants } from "../components/ui/badge";
+import {
+  stockBadgeVariant,
+  syncBadgeVariant,
+} from "../components/ui/stock-badge";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -446,6 +453,38 @@ test("return draft: always pending_review, marked as a local draft, never filed"
   assert.strictEqual(draft.localDraft, true);
   assert.strictEqual(typeof draft.savedAt, "string");
   assert.strictEqual(RETURN_DRAFTS_KEY, "ned-spend-return-drafts");
+});
+
+console.log("\nUI components (variants + cn helper)");
+test("cn merges conflicting Tailwind classes, later wins", () => {
+  assert.strictEqual(cn("px-2 py-1", "px-4"), "py-1 px-4");
+  assert.strictEqual(cn("bg-brand", "bg-red-500"), "bg-red-500");
+  assert.strictEqual(cn("text-sm", undefined, "font-bold"), "text-sm font-bold");
+});
+test("button variants: default is brand blue, outline is brand text on pale", () => {
+  assert.ok(buttonVariants({}).includes("bg-brand"));
+  assert.ok(buttonVariants({ variant: "outline" }).includes("text-brand"));
+  assert.ok(buttonVariants({ variant: "outline" }).includes("bg-[#f4f8ff]"));
+  assert.ok(buttonVariants({ variant: "ghost" }).includes("hover:bg-brand-pale"));
+  assert.ok(buttonVariants({ size: "sm" }).includes("h-9"));
+});
+test("badge variants: success is green, destructive is red, checking is amber", () => {
+  assert.ok(badgeVariants({ variant: "success" }).includes("bg-[#e7f6ec]"));
+  assert.ok(badgeVariants({ variant: "destructive" }).includes("text-[#b3261e]"));
+  assert.ok(badgeVariants({ variant: "checking" }).includes("bg-[#fff8e6]"));
+  assert.ok(badgeVariants({}).includes("bg-brand"));
+});
+test("stock badge map: available green, low amber, checking amber, out of stock red", () => {
+  assert.strictEqual(stockBadgeVariant.available, "success");
+  assert.strictEqual(stockBadgeVariant.low_stock, "warning");
+  assert.strictEqual(stockBadgeVariant.checking, "checking");
+  assert.strictEqual(stockBadgeVariant.out_of_stock, "destructive");
+});
+test("sync badge map: ok green, stale/error/never amber", () => {
+  assert.strictEqual(syncBadgeVariant.ok, "success");
+  assert.strictEqual(syncBadgeVariant.stale, "checking");
+  assert.strictEqual(syncBadgeVariant.error, "checking");
+  assert.strictEqual(syncBadgeVariant.never, "checking");
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

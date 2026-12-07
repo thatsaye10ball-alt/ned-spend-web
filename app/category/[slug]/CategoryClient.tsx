@@ -6,6 +6,10 @@
 // the catalog for now — Meilisearch/Algolia is the later upgrade
 // (locked stack, needs a user account). Out-of-stock products show as
 // unavailable and cannot be added to cart.
+//
+// Styling: Tailwind utilities + shared ui components (Input, Select,
+// Button, StockBadge). The product art / info area keeps the bespoke
+// design-system classes in globals.css.
 
 "use client";
 
@@ -15,6 +19,10 @@ import { Plus } from "lucide-react";
 import { filterProducts, getInventoryStatus } from "../../../lib/catalog";
 import type { SeedProduct } from "../../../lib/seed-products";
 import { readCart } from "../../../lib/cart";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
+import { Select } from "../../../components/ui/select";
+import { StockBadge } from "../../../components/ui/stock-badge";
 
 const CART_KEY = "ned-spend-cart";
 
@@ -67,19 +75,22 @@ export default function CategoryClient({
 
   return (
     <div>
-      <div className="filter-bar" role="search">
-        <label className="filter-field">
+      <div
+        className="my-[18px] flex flex-wrap items-end gap-3.5 rounded-[10px] border border-brand-line bg-white p-4"
+        role="search"
+      >
+        <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
           <span>Search in this category</span>
-          <input
+          <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search name, description or contents…"
             aria-label="Search products in this category"
           />
         </label>
-        <label className="filter-field filter-price">
+        <label className="flex w-[130px] flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
           <span>Min price ($)</span>
-          <input
+          <Input
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             inputMode="decimal"
@@ -87,9 +98,9 @@ export default function CategoryClient({
             aria-label="Minimum price"
           />
         </label>
-        <label className="filter-field filter-price">
+        <label className="flex w-[130px] flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
           <span>Max price ($)</span>
-          <input
+          <Input
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             inputMode="decimal"
@@ -97,32 +108,32 @@ export default function CategoryClient({
             aria-label="Maximum price"
           />
         </label>
-        <label className="filter-field">
+        <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
           <span>Sort</span>
-          <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort products">
+          <Select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort products">
             <option value="featured">Featured</option>
             <option value="price-asc">Price: low to high</option>
             <option value="price-desc">Price: high to low</option>
             <option value="name">Name A–Z</option>
-          </select>
+          </Select>
         </label>
-        <label className="check-row">
+        <label className="flex items-center gap-2 pb-2.5 text-xs font-bold text-[#263d5c]">
           <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />
           In stock only
         </label>
-        <label className="check-row">
+        <label className="flex items-center gap-2 pb-2.5 text-xs font-bold text-[#263d5c]">
           <input type="checkbox" checked={onDealOnly} onChange={(e) => setOnDealOnly(e.target.checked)} />
           On deal only
         </label>
       </div>
 
-      <p className="result-count">
+      <p className="pb-1 text-xs text-[#738198]">
         {filtered.length} product{filtered.length === 1 ? "" : "s"}
         {filtered.length === 0 ? " — try clearing a filter." : ""}
       </p>
 
       {filtered.length === 0 ? (
-        <p className="empty">No products match those filters. Try another search term or price range.</p>
+        <p className="py-11 text-center text-[#7c899c]">No products match those filters. Try another search term or price range.</p>
       ) : (
         <div className="product-grid">
           {filtered.map((p) => {
@@ -150,9 +161,7 @@ export default function CategoryClient({
                     <strong>${p.price.toFixed(2)}</strong>
                     <del>${p.compareAtPrice.toFixed(2)}</del>
                   </div>
-                  <p className={`stock-badge stock-badge--${status.status}`} title={status.detail}>
-                    {status.label}
-                  </p>
+                  <StockBadge info={status} className="mb-2" />
                   {status.status === "checking" && <p className="product-blurb">{status.detail}</p>}
                   {p.deliveryDaysMin !== undefined && (
                     <p className="product-delivery">
@@ -160,13 +169,13 @@ export default function CategoryClient({
                     </p>
                   )}
                   {status.status === "out_of_stock" ? (
-                    <button className="add-button" disabled>
+                    <Button variant="outline" className="w-full" disabled>
                       Out of stock
-                    </button>
+                    </Button>
                   ) : (
-                    <button className="add-button" onClick={() => addToCart(p.slug, p.name)}>
+                    <Button variant="outline" className="w-full" onClick={() => addToCart(p.slug, p.name)}>
                       <Plus size={16} /> Add to cart
-                    </button>
+                    </Button>
                   )}
                   <Link className="details-link" href={`/product/${p.slug}`}>
                     View details →
@@ -177,7 +186,11 @@ export default function CategoryClient({
           })}
         </div>
       )}
-      {notice && <div className="toast">{notice}</div>}
+      {notice && (
+        <div className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-xs text-white shadow-lg">
+          {notice}
+        </div>
+      )}
     </div>
   );
 }

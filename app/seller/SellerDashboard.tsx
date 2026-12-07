@@ -17,11 +17,33 @@
 //     to the live database.
 //   * Orders: no orders yet — checkout is not connected, so no seller
 //     has any orders to fulfil.
+//
+// Styling: Tailwind utilities + shared ui components (PageShell, Card,
+// Input, Select, Button, Table). No behaviour changed.
 
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import { Select } from "../../components/ui/select";
+import { Card, CardContent } from "../../components/ui/card";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "../../components/ui/table";
+import {
+  PageShell,
+  PageNote,
+  FlagNote,
+  SeedBanner,
+  Field,
+  FormGrid,
+} from "../../components/ui/page-shell";
 
 export interface SellerDraft {
   id: string;
@@ -45,6 +67,17 @@ function loadDrafts(): SellerDraft[] {
   } catch {
     return [];
   }
+}
+
+function StatCard({ value, label }: { value: number; label: string }) {
+  return (
+    <Card>
+      <CardContent className="p-4">
+        <b className="block font-display text-[26px] font-extrabold text-[#172b4a]">{value}</b>
+        <span className="text-[11px] text-muted">{label}</span>
+      </CardContent>
+    </Card>
+  );
 }
 
 export default function SellerDashboard({
@@ -125,154 +158,135 @@ export default function SellerDashboard({
   };
 
   return (
-    <main className="admin-wrap">
-      <p>
-        <Link href="/">← Back to storefront</Link>
-      </p>
-      <span className="eyebrow blue">NED SPEND · SELLER CENTER</span>
-      <h2>Seller center</h2>
-      <p className="admin-note">
+    <PageShell backHref="/" eyebrow="NED SPEND · SELLER CENTER" title="Seller center">
+      <PageNote>
         Signed in as {userEmail ?? "seller"}. Your store is not set up in
         Supabase yet — product drafts below are saved in this browser only
         until a seller store exists. Nothing here writes to the live
         database, and no orders exist yet because checkout is not
         connected.
-      </p>
+      </PageNote>
 
-      <div className="admin-cards">
-        <div className="admin-card">
-          <b>{drafts.length}</b>
-          <span>My products (drafts)</span>
-        </div>
-        <div className="admin-card">
-          <b>0</b>
-          <span>Orders</span>
-        </div>
-        <div className="admin-card">
-          <b>{drafts.filter((d) => d.status === "pending_review").length}</b>
-          <span>Pending review</span>
-        </div>
-        <div className="admin-card">
-          <b>{seedProducts.length}</b>
-          <span>Reference catalog products</span>
-        </div>
+      <div className="my-5 grid grid-cols-2 gap-3.5 lg:grid-cols-4">
+        <StatCard value={drafts.length} label="My products (drafts)" />
+        <StatCard value={0} label="Orders" />
+        <StatCard value={drafts.filter((d) => d.status === "pending_review").length} label="Pending review" />
+        <StatCard value={seedProducts.length} label="Reference catalog products" />
       </div>
 
       <section>
-        <h3>Add a product</h3>
-        <p className="admin-note">
+        <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Add a product</h3>
+        <PageNote>
           New listings start as pending_review. An admin approves them
           before they appear in the store — sellers cannot publish their
           own products (migration 0004).
-        </p>
-        <form className="form-grid" onSubmit={submit}>
-          <label className="form-field">
-            Product name
-            <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Trunk Organizer Pro" />
-          </label>
-          <label className="form-field">
-            Category
-            <select value={category} onChange={(e) => setCategory(e.target.value)}>
-              {CATEGORIES.map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="form-field">
-            Price ($)
-            <input value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" placeholder="29.99" />
-          </label>
-          <label className="form-field">
-            Stock (units)
-            <input value={stock} onChange={(e) => setStock(e.target.value)} inputMode="numeric" placeholder="50" />
-          </label>
-          <button className="primary" type="submit">
-            Save as draft
-          </button>
+        </PageNote>
+        <form onSubmit={submit}>
+          <FormGrid>
+            <Field label="Product name">
+              <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Trunk Organizer Pro" />
+            </Field>
+            <Field label="Category">
+              <Select value={category} onChange={(e) => setCategory(e.target.value)}>
+                {CATEGORIES.map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </Select>
+            </Field>
+            <Field label="Price ($)">
+              <Input value={price} onChange={(e) => setPrice(e.target.value)} inputMode="decimal" placeholder="29.99" />
+            </Field>
+            <Field label="Stock (units)">
+              <Input value={stock} onChange={(e) => setStock(e.target.value)} inputMode="numeric" placeholder="50" />
+            </Field>
+            <div className="sm:col-span-2">
+              <Button type="submit">Save as draft</Button>
+            </div>
+          </FormGrid>
         </form>
-        {error && <p className="admin-flag">⚠ {error}</p>}
-        {notice && <p className="seed-banner">{notice}</p>}
+        {error && <FlagNote>⚠ {error}</FlagNote>}
+        {notice && <SeedBanner>{notice}</SeedBanner>}
       </section>
 
       <section>
-        <h3>My products</h3>
+        <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">My products</h3>
         {drafts.length === 0 ? (
-          <p className="admin-note">
+          <PageNote>
             No products yet. Add your first product above — it will be
             saved as a draft pending admin review.
-          </p>
+          </PageNote>
         ) : (
-          <table className="admin-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Category</th>
-                <th>Price</th>
-                <th>Stock</th>
-                <th>Status</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Product</TableHead>
+                <TableHead>Category</TableHead>
+                <TableHead>Price</TableHead>
+                <TableHead>Stock</TableHead>
+                <TableHead>Status</TableHead>
+                <TableHead></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
               {drafts.map((d) => (
-                <tr key={d.id}>
-                  <td>{d.name}</td>
-                  <td>{d.category}</td>
-                  <td>${d.price.toFixed(2)}</td>
-                  <td>{d.stock}</td>
-                  <td>pending_review</td>
-                  <td>
-                    <button className="remove" onClick={() => removeDraft(d.id)}>
+                <TableRow key={d.id}>
+                  <TableCell>{d.name}</TableCell>
+                  <TableCell>{d.category}</TableCell>
+                  <TableCell>${d.price.toFixed(2)}</TableCell>
+                  <TableCell>{d.stock}</TableCell>
+                  <TableCell>pending_review</TableCell>
+                  <TableCell>
+                    <button className="border-0 bg-transparent p-0 text-[10px] text-[#8a96a7] hover:text-brand" onClick={() => removeDraft(d.id)}>
                       Delete draft
                     </button>
-                  </td>
-                </tr>
+                  </TableCell>
+                </TableRow>
               ))}
-            </tbody>
-          </table>
+            </TableBody>
+          </Table>
         )}
       </section>
 
       <section>
-        <h3>Orders</h3>
-        <p className="admin-note">
+        <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Orders</h3>
+        <PageNote>
           No orders yet. Checkout is not connected, so no customer has
           placed an order and no supplier order has been routed. When
           checkout lands, orders for your products will appear here with
           their fulfilment status.
-        </p>
+        </PageNote>
       </section>
 
       <section>
-        <h3>Reference catalog — NED SPEND&apos;s own products</h3>
-        <p className="admin-note">
+        <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Reference catalog — NED SPEND&apos;s own products</h3>
+        <PageNote>
           These {seedProducts.length} bundles are NED SPEND&apos;s own
           supplier-direct products, not your listings. They are shown so
           you can see the format a listing needs.
-        </p>
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Product</th>
-              <th>Category</th>
-              <th>Price</th>
-              <th>Stock</th>
-            </tr>
-          </thead>
-          <tbody>
+        </PageNote>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Product</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead>Price</TableHead>
+              <TableHead>Stock</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {seedProducts.map((p) => (
-              <tr key={p.slug}>
-                <td>{p.name}</td>
-                <td>{p.category}</td>
-                <td>${p.price.toFixed(2)}</td>
-                <td>{p.availableStock}</td>
-              </tr>
+              <TableRow key={p.slug}>
+                <TableCell>{p.name}</TableCell>
+                <TableCell>{p.category}</TableCell>
+                <TableCell>${p.price.toFixed(2)}</TableCell>
+                <TableCell>{p.availableStock}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       </section>
-    </main>
+    </PageShell>
   );
 }

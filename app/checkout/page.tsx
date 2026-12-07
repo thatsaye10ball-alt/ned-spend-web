@@ -16,6 +16,9 @@
 // The cart is the same localStorage cart ("ned-spend-cart") the homepage
 // and product pages share. Prices resolve from the live catalog when
 // Supabase is configured, otherwise the seed catalog.
+//
+// Styling: Tailwind utilities + shared ui components (PageShell, Input,
+// Button, Table). No behaviour changed.
 
 "use client";
 
@@ -32,6 +35,23 @@ import {
   buildCheckoutSummary,
   formatCents,
 } from "../../lib/checkout-summary";
+import { Button } from "../../components/ui/button";
+import { Input } from "../../components/ui/input";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "../../components/ui/table";
+import {
+  PageShell,
+  PageNote,
+  FlagNote,
+  Field,
+  FormGrid,
+} from "../../components/ui/page-shell";
 
 interface CheckoutProduct {
   slug: string;
@@ -130,115 +150,102 @@ export default function CheckoutPage() {
     setAddress((a) => ({ ...a, [key]: e.target.value }));
 
   return (
-    <main className="admin-wrap">
-      <p>
-        <Link href="/">← Back to storefront</Link>
-      </p>
-      <span className="eyebrow blue">NED SPEND · CHECKOUT</span>
-      <h2>Checkout</h2>
-      <p className="admin-note">
+    <PageShell backHref="/" backLabel="← Back to storefront" eyebrow="NED SPEND · CHECKOUT" title="Checkout">
+      <PageNote>
         {liveCatalog
           ? "Prices from the live catalog."
           : "Prices from the seed catalog — the live catalog loads when Supabase products are available."}{" "}
         Shipping is a flat $5.99 estimate and tax is $0 until a carrier
         quote and a tax provider are connected.
-      </p>
+      </PageNote>
 
       {summary.isEmpty ? (
-        <div className="empty">
+        <div className="py-11 text-center text-[#7c899c]">
           <p>Your cart is empty — there is nothing to check out.</p>
-          <Link href="/" className="primary">
+          <Link href="/" className="mt-4 inline-flex items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-sm font-bold text-white no-underline shadow-primary hover:bg-brand-deep">
             Continue shopping
           </Link>
         </div>
       ) : (
         <form onSubmit={submit}>
-          <div className="checkout-grid">
+          <div className="mt-4 grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
             <section>
-              <h3>
+              <h3 className="my-4 flex items-center gap-2 font-display text-base font-extrabold text-[#142a4c]">
                 <Package size={16} /> Your items ({summary.itemCount})
               </h3>
-              <table className="admin-table">
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Qty</th>
-                    <th>Price</th>
-                  </tr>
-                </thead>
-                <tbody>
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Item</TableHead>
+                    <TableHead>Qty</TableHead>
+                    <TableHead>Price</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                   {lines.map(({ product, qty }) => (
-                    <tr key={product.slug}>
-                      <td>
+                    <TableRow key={product.slug}>
+                      <TableCell>
                         {product.emoji} {product.name}
                         <br />
-                        <small>{product.category}</small>
-                      </td>
-                      <td>{qty}</td>
-                      <td>{formatCents(product.priceCents * qty)}</td>
-                    </tr>
+                        <small className="text-muted">{product.category}</small>
+                      </TableCell>
+                      <TableCell>{qty}</TableCell>
+                      <TableCell>{formatCents(product.priceCents * qty)}</TableCell>
+                    </TableRow>
                   ))}
-                </tbody>
-              </table>
+                </TableBody>
+              </Table>
 
-              <h3>Shipping address</h3>
-              <div className="form-grid">
-                <label className="form-field">
-                  Full name
-                  <input value={address.name} onChange={set("name")} placeholder="Your full name" autoComplete="name" />
-                </label>
-                <label className="form-field">
-                  Street address
-                  <input value={address.line1} onChange={set("line1")} placeholder="Street address" autoComplete="street-address" />
-                </label>
-                <label className="form-field">
-                  Apt / suite (optional)
-                  <input value={address.line2} onChange={set("line2")} placeholder="Apt / suite" />
-                </label>
-                <label className="form-field">
-                  City
-                  <input value={address.city} onChange={set("city")} placeholder="City" autoComplete="address-level2" />
-                </label>
-                <label className="form-field">
-                  State
-                  <input value={address.state} onChange={set("state")} placeholder="State" autoComplete="address-level1" />
-                </label>
-                <label className="form-field">
-                  ZIP / postal code
-                  <input value={address.postalCode} onChange={set("postalCode")} placeholder="ZIP / postal code" autoComplete="postal-code" />
-                </label>
-              </div>
+              <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Shipping address</h3>
+              <FormGrid>
+                <Field label="Full name">
+                  <Input value={address.name} onChange={set("name")} placeholder="Your full name" autoComplete="name" />
+                </Field>
+                <Field label="Street address">
+                  <Input value={address.line1} onChange={set("line1")} placeholder="Street address" autoComplete="street-address" />
+                </Field>
+                <Field label="Apt / suite (optional)">
+                  <Input value={address.line2} onChange={set("line2")} placeholder="Apt / suite" />
+                </Field>
+                <Field label="City">
+                  <Input value={address.city} onChange={set("city")} placeholder="City" autoComplete="address-level2" />
+                </Field>
+                <Field label="State">
+                  <Input value={address.state} onChange={set("state")} placeholder="State" autoComplete="address-level1" />
+                </Field>
+                <Field label="ZIP / postal code">
+                  <Input value={address.postalCode} onChange={set("postalCode")} placeholder="ZIP / postal code" autoComplete="postal-code" />
+                </Field>
+              </FormGrid>
               {addressErrors.length > 0 && (
-                <p className="admin-flag">
-                  ⚠ {addressErrors.join(" ")}
-                </p>
+                <FlagNote>⚠ {addressErrors.join(" ")}</FlagNote>
               )}
-              <p className="admin-note">
+              <PageNote>
                 Your address is only used to show this summary. It is not
                 sent anywhere — no order is created until payments are
                 connected.
-              </p>
+              </PageNote>
             </section>
 
-            <aside className="checkout-summary">
-              <h3>Order summary</h3>
-              <div className="summary-row">
+            <aside className="rounded-[10px] border border-brand-line bg-[#fbfdff] p-5 lg:sticky lg:top-4">
+              <h3 className="font-display text-base font-extrabold text-[#142a4c]">Order summary</h3>
+              <div className="flex justify-between py-[7px] text-[13px] text-[#33445d]">
                 <span>Subtotal ({summary.itemCount} items)</span>
                 <b>{formatCents(summary.subtotalCents)}</b>
               </div>
-              <div className="summary-row">
+              <div className="flex justify-between py-[7px] text-[13px] text-[#33445d]">
                 <span>Shipping (flat estimate)</span>
                 <b>{formatCents(summary.shippingCents)}</b>
               </div>
-              <div className="summary-row">
+              <div className="flex justify-between py-[7px] text-[13px] text-[#33445d]">
                 <span>Tax</span>
                 <b>{formatCents(summary.taxCents)}</b>
               </div>
-              <div className="summary-row total">
+              <div className="mt-2 flex justify-between border-t border-brand-line pt-3 text-[15px] text-[#172b4a]">
                 <span>Total</span>
                 <b>{formatCents(summary.totalCents)}</b>
               </div>
-              <p className="summary-note">
+              <p className="my-3 text-[11px] leading-relaxed text-muted">
                 Smart-pricing check: at this total the store would pay an
                 estimated {formatCents(summary.paymentFeeEstimateCents)} in
                 payment processing (2.9%) and hold a{" "}
@@ -248,20 +255,20 @@ export default function CheckoutPage() {
                 minimum-profit floor.
               </p>
 
-              <div className="payment-disabled">
+              <div className="my-4 rounded-lg border border-dashed border-[#d6e2f3] bg-brand-pale p-3.5 text-[#456184]">
                 <CreditCard size={18} />
-                <b>Payment — disabled</b>
-                <p>
+                <b className="my-1.5 block text-[13px] text-[#263d5c]">Payment — disabled</b>
+                <p className="m-0 text-xs leading-relaxed">
                   Stripe is not connected yet, so no payment method can be
                   taken and no card details are collected or stored on this
                   page.
                 </p>
               </div>
 
-              <button className="primary full" type="submit">
+              <Button className="w-full" type="submit">
                 <Lock size={15} /> Place order — {formatCents(summary.totalCents)}
-              </button>
-              <p className="summary-note">
+              </Button>
+              <p className="my-3 text-[11px] leading-relaxed text-muted">
                 Placing the order is blocked until Stripe is connected.
                 Nothing will be charged and no order will be sent to a
                 supplier.
@@ -270,11 +277,11 @@ export default function CheckoutPage() {
           </div>
 
           {blocked && (
-            <div className="blocked-panel" role="alert">
-              <ShieldAlert size={18} />
+            <div className="mt-[22px] flex gap-3 rounded-lg border border-[#f5d98a] bg-[#fff8e6] p-4 text-[#7a5b12]" role="alert">
+              <ShieldAlert size={18} className="shrink-0" />
               <div>
-                <b>Stripe not connected yet — checkout cannot complete.</b>
-                <p>
+                <b className="text-[13px]">Stripe not connected yet — checkout cannot complete.</b>
+                <p className="mt-1.5 text-xs leading-relaxed">
                   No payment was taken, no order was created, and nothing
                   was sent to a supplier. Your cart is unchanged. Checkout
                   opens once a Stripe account is connected (milestone 9) —
@@ -285,6 +292,6 @@ export default function CheckoutPage() {
           )}
         </form>
       )}
-    </main>
+    </PageShell>
   );
 }

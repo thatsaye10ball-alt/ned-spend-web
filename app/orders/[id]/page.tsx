@@ -5,12 +5,28 @@
 // (migration 0007). No fake tracking numbers: a shipment with no
 // tracking number says so, and a missing timeline says the timeline is
 // unavailable until migration 0007 is applied — it never invents events.
+//
+// Styling: Tailwind utilities + shared ui components (PageShell, Table).
+// The timeline keeps the bespoke .timeline class in globals.css.
 
 import Link from "next/link";
 import { getSessionUser } from "../../../lib/supabase-server";
 import { fetchOrderDetail } from "../../../lib/order-queries";
 import { formatCents } from "../../../lib/checkout-summary";
 import ReturnRequestForm from "./ReturnRequestForm";
+import {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell,
+} from "../../../components/ui/table";
+import {
+  PageShell,
+  PageNote,
+  InfoNote,
+} from "../../../components/ui/page-shell";
 
 const EVENT_LABELS: Record<string, string> = {
   order_placed: "Order placed",
@@ -38,20 +54,17 @@ export default async function OrderDetailPage({
 
   if (!user) {
     return (
-      <main className="admin-wrap">
-        <p>
-          <Link href="/account/orders">← Back to your orders</Link>
+      <PageShell backHref="/account/orders" backLabel="← Back to your orders" eyebrow="NED SPEND · ORDER" title="Order details">
+        <PageNote>Sign in to see this order.</PageNote>
+        <p className="mt-4">
+          <Link
+            href={`/auth/sign-in?next=/orders/${params.id}`}
+            className="inline-flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand px-5 text-sm font-bold text-white no-underline shadow-primary transition-colors hover:bg-brand-deep"
+          >
+            Sign in
+          </Link>
         </p>
-        <span className="eyebrow blue">NED SPEND · ORDER</span>
-        <h2>Order details</h2>
-        <p className="admin-note">Sign in to see this order.</p>
-        <Link
-          className="primary"
-          href={`/auth/sign-in?next=/orders/${params.id}`}
-        >
-          Sign in
-        </Link>
-      </main>
+      </PageShell>
     );
   }
 
@@ -59,18 +72,13 @@ export default async function OrderDetailPage({
 
   if (!detail) {
     return (
-      <main className="admin-wrap">
-        <p>
-          <Link href="/account/orders">← Back to your orders</Link>
-        </p>
-        <span className="eyebrow blue">NED SPEND · ORDER</span>
-        <h2>Order not found</h2>
-        <p className="admin-note">
+      <PageShell backHref="/account/orders" backLabel="← Back to your orders" eyebrow="NED SPEND · ORDER" title="Order not found">
+        <PageNote>
           This order does not exist, does not belong to your account, or
           could not be loaded. Orders are only shown to the customer who
           placed them.
-        </p>
-      </main>
+        </PageNote>
+      </PageShell>
     );
   }
 
@@ -78,108 +86,103 @@ export default async function OrderDetailPage({
     detail;
 
   return (
-    <main className="admin-wrap">
-      <p>
-        <Link href="/account/orders">← Back to your orders</Link>
-      </p>
-      <span className="eyebrow blue">NED SPEND · ORDER {order.order_number}</span>
-      <h2>Order {order.order_number}</h2>
-      <p className="admin-note">
+    <PageShell backHref="/account/orders" backLabel="← Back to your orders" eyebrow={`NED SPEND · ORDER ${order.order_number}`} title={`Order ${order.order_number}`}>
+      <PageNote>
         Placed {new Date(order.created_at).toLocaleString()} · Status:{" "}
         <b>{order.status.replaceAll("_", " ")}</b>
         {order.shipping_city
           ? ` · Shipping to ${order.shipping_city}, ${order.shipping_state ?? ""} ${order.shipping_postal_code ?? ""}`
           : ""}
-      </p>
+      </PageNote>
 
-      <h3>Items</h3>
+      <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Items</h3>
       {items.length === 0 ? (
-        <p className="admin-note">No items recorded for this order.</p>
+        <PageNote>No items recorded for this order.</PageNote>
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Item</th>
-              <th>Qty</th>
-              <th>Unit price</th>
-              <th>Line total</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Item</TableHead>
+              <TableHead>Qty</TableHead>
+              <TableHead>Unit price</TableHead>
+              <TableHead>Line total</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {items.map((item) => (
-              <tr key={item.id}>
-                <td>
+              <TableRow key={item.id}>
+                <TableCell>
                   {item.products ? (
-                    <Link href={`/product/${item.products.slug}`}>
+                    <Link href={`/product/${item.products.slug}`} className="text-brand no-underline hover:underline">
                       {item.products.name}
                     </Link>
                   ) : (
                     "Product"
                   )}
-                </td>
-                <td>{item.quantity}</td>
-                <td>{formatCents(item.unit_price_cents)}</td>
-                <td>{formatCents(item.unit_price_cents * item.quantity)}</td>
-              </tr>
+                </TableCell>
+                <TableCell>{item.quantity}</TableCell>
+                <TableCell>{formatCents(item.unit_price_cents)}</TableCell>
+                <TableCell>{formatCents(item.unit_price_cents * item.quantity)}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
-      <p className="admin-note">
+      <PageNote>
         Subtotal {formatCents(order.subtotal_cents)} · Shipping{" "}
         {formatCents(order.shipping_cents)} · Tax{" "}
         {formatCents(order.tax_cents)} · <b>Total {formatCents(order.total_cents)}</b>
-      </p>
+      </PageNote>
 
-      <h3>Shipments &amp; tracking</h3>
+      <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Shipments &amp; tracking</h3>
       {shipments.length === 0 ? (
-        <p className="admin-note">
+        <PageNote>
           No shipment yet — nothing has been sent to a carrier, so there
           is no tracking number to show.
-        </p>
+        </PageNote>
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Carrier</th>
-              <th>Tracking</th>
-              <th>Status</th>
-              <th>Updated</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Carrier</TableHead>
+              <TableHead>Tracking</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead>Updated</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {shipments.map((s) => (
-              <tr key={s.id}>
-                <td>{s.carrier ?? "—"}</td>
-                <td>
+              <TableRow key={s.id}>
+                <TableCell>{s.carrier ?? "—"}</TableCell>
+                <TableCell>
                   {s.tracking_url && s.tracking_number ? (
-                    <a href={s.tracking_url} target="_blank" rel="noreferrer">
+                    <a href={s.tracking_url} target="_blank" rel="noreferrer" className="text-brand no-underline hover:underline">
                       {s.tracking_number}
                     </a>
                   ) : (
                     (s.tracking_number ?? "No tracking number yet")
                   )}
-                </td>
-                <td>{s.status.replaceAll("_", " ")}</td>
-                <td>{new Date(s.updated_at).toLocaleString()}</td>
-              </tr>
+                </TableCell>
+                <TableCell>{s.status.replaceAll("_", " ")}</TableCell>
+                <TableCell>{new Date(s.updated_at).toLocaleString()}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
 
-      <h3>Status timeline</h3>
+      <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Status timeline</h3>
       {!eventsAvailable ? (
-        <p className="section-note">
+        <InfoNote>
           The timeline is unavailable until migration 0007
           (supabase/migrations/0007_tracking_returns_audit.sql) is applied
           to the live database — the order_events table does not exist yet.
           No events are shown because none could be verified.
-        </p>
+        </InfoNote>
       ) : events.length === 0 ? (
-        <p className="admin-note">
+        <PageNote>
           No timeline events recorded for this order yet.
-        </p>
+        </PageNote>
       ) : (
         <ol className="timeline">
           {events.map((e) => (
@@ -192,38 +195,38 @@ export default async function OrderDetailPage({
         </ol>
       )}
 
-      <h3>Returns</h3>
+      <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Returns</h3>
       {!returnsAvailable ? (
-        <p className="section-note">
+        <InfoNote>
           Filed returns cannot be listed yet — the returns table from
           migration 0007 is not applied to the live database. A request
           made now is saved as a local draft on this device (see below),
           not filed.
-        </p>
+        </InfoNote>
       ) : returns.length === 0 ? (
-        <p className="admin-note">No returns requested for this order.</p>
+        <PageNote>No returns requested for this order.</PageNote>
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>Requested</th>
-              <th>Reason</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Requested</TableHead>
+              <TableHead>Reason</TableHead>
+              <TableHead>Status</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
             {returns.map((r) => (
-              <tr key={r.id}>
-                <td>{new Date(r.requested_at).toLocaleDateString()}</td>
-                <td>
+              <TableRow key={r.id}>
+                <TableCell>{new Date(r.requested_at).toLocaleDateString()}</TableCell>
+                <TableCell>
                   {r.reason.replaceAll("_", " ")}
                   {r.reason_detail ? ` — ${r.reason_detail}` : ""}
-                </td>
-                <td>{r.status.replaceAll("_", " ")}</td>
-              </tr>
+                </TableCell>
+                <TableCell>{r.status.replaceAll("_", " ")}</TableCell>
+              </TableRow>
             ))}
-          </tbody>
-        </table>
+          </TableBody>
+        </Table>
       )}
 
       <ReturnRequestForm
@@ -231,6 +234,6 @@ export default async function OrderDetailPage({
         orderNumber={order.order_number}
         signedIn={true}
       />
-    </main>
+    </PageShell>
   );
 }
