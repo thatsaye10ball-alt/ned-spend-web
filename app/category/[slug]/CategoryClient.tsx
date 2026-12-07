@@ -7,22 +7,20 @@
 // (locked stack, needs a user account). Out-of-stock products show as
 // unavailable and cannot be added to cart.
 //
-// Styling: Tailwind utilities + shared ui components (Input, Select,
-// Button, StockBadge). The product art / info area keeps the bespoke
-// design-system classes in globals.css.
+// Styling: Tailwind utilities + shared ui components (Input, Select).
+// Products render with the shared components/product-card.tsx
+// (Shopco-style card), and the filter panel is Shopco-style labelled
+// sections. See docs/TEMPLATE_SOURCES.md.
 
 "use client";
 
 import { useMemo, useState } from "react";
-import Link from "next/link";
-import { Plus } from "lucide-react";
 import { filterProducts, getInventoryStatus } from "../../../lib/catalog";
 import type { SeedProduct } from "../../../lib/seed-products";
 import { readCart } from "../../../lib/cart";
-import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
 import { Select } from "../../../components/ui/select";
-import { StockBadge } from "../../../components/ui/stock-badge";
+import { ProductCard, type ProductCardData } from "../../../components/product-card";
 
 const CART_KEY = "ned-spend-cart";
 
@@ -75,56 +73,64 @@ export default function CategoryClient({
 
   return (
     <div>
+      {/* Shopco-style filter panel: labelled sections (Search, Price,
+          Sort, Availability) instead of one flat row of inputs. All
+          filters behave exactly as before. */}
       <div
-        className="my-[18px] flex flex-wrap items-end gap-3.5 rounded-[14px] border border-brand-line bg-white p-4 shadow-[0_1px_3px_rgba(26,63,112,0.05)]"
+        className="my-[18px] rounded-[16px] border border-brand-line bg-white p-5 shadow-[0_1px_3px_rgba(26,63,112,0.05)]"
         role="search"
       >
-        <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
-          <span>Search in this category</span>
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search name, description or contents…"
-            aria-label="Search products in this category"
-          />
-        </label>
-        <label className="flex w-[130px] flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
-          <span>Min price ($)</span>
-          <Input
-            value={minPrice}
-            onChange={(e) => setMinPrice(e.target.value)}
-            inputMode="decimal"
-            placeholder="0"
-            aria-label="Minimum price"
-          />
-        </label>
-        <label className="flex w-[130px] flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
-          <span>Max price ($)</span>
-          <Input
-            value={maxPrice}
-            onChange={(e) => setMaxPrice(e.target.value)}
-            inputMode="decimal"
-            placeholder="100"
-            aria-label="Maximum price"
-          />
-        </label>
-        <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
-          <span>Sort</span>
-          <Select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort products">
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: low to high</option>
-            <option value="price-desc">Price: high to low</option>
-            <option value="name">Name A–Z</option>
-          </Select>
-        </label>
-        <label className="flex items-center gap-2 pb-2.5 text-xs font-bold text-[#263d5c]">
-          <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />
-          In stock only
-        </label>
-        <label className="flex items-center gap-2 pb-2.5 text-xs font-bold text-[#263d5c]">
-          <input type="checkbox" checked={onDealOnly} onChange={(e) => setOnDealOnly(e.target.checked)} />
-          On deal only
-        </label>
+        <div className="flex flex-wrap items-end gap-4">
+          <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
+            <span>Search in this category</span>
+            <Input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search name, description or contents…"
+              aria-label="Search products in this category"
+            />
+          </label>
+          <label className="flex w-[130px] flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
+            <span>Min price ($)</span>
+            <Input
+              value={minPrice}
+              onChange={(e) => setMinPrice(e.target.value)}
+              inputMode="decimal"
+              placeholder="0"
+              aria-label="Minimum price"
+            />
+          </label>
+          <label className="flex w-[130px] flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
+            <span>Max price ($)</span>
+            <Input
+              value={maxPrice}
+              onChange={(e) => setMaxPrice(e.target.value)}
+              inputMode="decimal"
+              placeholder="100"
+              aria-label="Maximum price"
+            />
+          </label>
+          <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
+            <span>Sort</span>
+            <Select value={sort} onChange={(e) => setSort(e.target.value as Sort)} aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="name">Name A–Z</option>
+            </Select>
+          </label>
+        </div>
+        <div className="mt-4 flex flex-wrap gap-5 border-t border-brand-line pt-4">
+          <span className="text-[10px] font-extrabold uppercase tracking-[1.2px] text-[#8490a1]">Availability</span>
+          <label className="flex items-center gap-2 text-xs font-bold text-[#263d5c]">
+            <input type="checkbox" checked={inStockOnly} onChange={(e) => setInStockOnly(e.target.checked)} />
+            In stock only
+          </label>
+          <label className="flex items-center gap-2 text-xs font-bold text-[#263d5c]">
+            <input type="checkbox" checked={onDealOnly} onChange={(e) => setOnDealOnly(e.target.checked)} />
+            On deal only
+          </label>
+        </div>
       </div>
 
       <p className="pb-1 text-xs text-[#738198]">
@@ -135,58 +141,33 @@ export default function CategoryClient({
       {filtered.length === 0 ? (
         <p className="py-11 text-center text-[#7c899c]">No products match those filters. Try another search term or price range.</p>
       ) : (
-        <div className="product-grid">
+        <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
           {filtered.map((p) => {
-            const status = getInventoryStatus(p);
-            const discount =
-              p.compareAtPrice > p.price
-                ? Math.round(((p.compareAtPrice - p.price) / p.compareAtPrice) * 100)
-                : 0;
+            const data: ProductCardData = {
+              id: p.slug,
+              name: p.name,
+              category: p.category,
+              price: p.price,
+              compareAtPrice: p.compareAtPrice,
+              emoji: p.emoji,
+              tone: p.tone,
+              tag: p.tag,
+              blurb: p.blurb,
+              availableStock: p.availableStock,
+              deliveryDaysMin: p.deliveryDaysMin,
+              deliveryDaysMax: p.deliveryDaysMax,
+              status: getInventoryStatus(p),
+            };
             return (
-              <article className={`product-card ${status.status === "out_of_stock" ? "out-of-stock" : ""}`} key={p.slug}>
-                <div className={`product-art ${p.tone}`}>
-                  {p.tag && <span className="product-tag">{p.tag}</span>}
-                  {discount >= 1 && <span className="product-discount">-{discount}%</span>}
-                  <span className="product-emoji">{p.emoji}</span>
-                </div>
-                <div className="product-info">
-                  <small>{p.category}</small>
-                  <h3>
-                    <Link className="product-link" href={`/product/${p.slug}`}>
-                      {p.name}
-                    </Link>
-                  </h3>
-                  <p className="product-blurb">{p.blurb}</p>
-                  <div className="price-row">
-                    <strong>${p.price.toFixed(2)}</strong>
-                    <del>${p.compareAtPrice.toFixed(2)}</del>
-                    {discount >= 1 && (
-                      <span className="text-[11px] font-bold text-[#1d7a3a]">
-                        Save ${(p.compareAtPrice - p.price).toFixed(2)}
-                      </span>
-                    )}
-                  </div>
-                  <StockBadge info={status} className="mb-2" />
-                  {status.status === "checking" && <p className="product-blurb">{status.detail}</p>}
-                  {p.deliveryDaysMin !== undefined && (
-                    <p className="product-delivery">
-                      Delivery {p.deliveryDaysMin}–{p.deliveryDaysMax} days
-                    </p>
-                  )}
-                  {status.status === "out_of_stock" ? (
-                    <Button variant="outline" className="w-full" disabled>
-                      Out of stock
-                    </Button>
-                  ) : (
-                    <Button className="w-full" onClick={() => addToCart(p.slug, p.name)}>
-                      <Plus size={16} /> Add to cart
-                    </Button>
-                  )}
-                  <Link className="details-link" href={`/product/${p.slug}`}>
-                    View details →
-                  </Link>
-                </div>
-              </article>
+              <ProductCard
+                key={p.slug}
+                product={data}
+                onAdd={(slug) => addToCart(slug, p.name)}
+                onSave={() => {
+                  setNotice(`Saved ${p.name} to your list. Saved items list is coming soon.`);
+                  setTimeout(() => setNotice(""), 2600);
+                }}
+              />
             );
           })}
         </div>

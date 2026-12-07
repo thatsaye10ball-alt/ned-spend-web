@@ -67,6 +67,7 @@ import {
 import { computeAnalytics, type AnalyticsOrder } from "../lib/analytics";
 import { mapLiveRowToProduct } from "../lib/storefront-products";
 import { readCart, clampQty, MAX_CART_QTY, CART_KEY } from "../lib/cart";
+import { discountPercent, saveAmount } from "../lib/product-display";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -475,6 +476,16 @@ test("return draft: always pending_review, marked as a local draft, never filed"
   assert.strictEqual(draft.localDraft, true);
   assert.strictEqual(typeof draft.savedAt, "string");
   assert.strictEqual(RETURN_DRAFTS_KEY, "ned-spend-return-drafts");
+});
+
+test("product display: discount percent and save amount match the card", () => {
+  // Trunk Command Kit: $44.99 vs $47.99 compare-at.
+  assert.strictEqual(discountPercent(44.99, 47.99), 6);
+  assert.strictEqual(saveAmount(44.99, 47.99).toFixed(2), "3.00");
+  // No compare-at above the price -> no discount, no savings.
+  assert.strictEqual(discountPercent(39.99, 39.99), 0);
+  assert.strictEqual(saveAmount(39.99, 39.99), 0);
+  assert.strictEqual(discountPercent(54.99, 40.0), 0);
 });
 
 console.log("\nUI components (variants + cn helper)");

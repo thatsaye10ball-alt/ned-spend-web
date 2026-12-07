@@ -45,18 +45,7 @@ button{cursor:pointer}
 .float-bag{right:22px;top:100px}
 .float-lamp{right:285px;bottom:10px}
 h2{font:800 28px Manrope;letter-spacing:-.8px;margin:8px 0}
-.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-.product-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;background:white;box-shadow:0 1px 3px #1a3f700d}
-.product-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #1a3f701a;border-color:#c3d6f7}
-.product-art{height:200px;position:relative;display:grid;place-items:center;background-image:radial-gradient(circle at 50% 28%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%)}
-.product-emoji{font-size:80px;filter:drop-shadow(0 8px 8px #1e36501c)}
 .product-tag{position:absolute;left:12px;top:12px;background:#fff;color:#247DE8;border-radius:999px;padding:6px 10px;font-size:9px;font-weight:800;box-shadow:0 2px 8px #1e36501f;letter-spacing:.4px}
-.product-info{padding:16px}
-.product-info>small{font-size:10px;color:#8490a1}
-.product-info h3{font-size:13px;line-height:1.4;margin:6px 0 8px;min-height:36px;color:#25344c}
-.price-row{display:flex;align-items:center;gap:8px;margin:11px 0}
-.price-row strong{font-size:17px;color:#172b4a}
-.price-row del{font-size:11px;color:#9ba5b2}
 .newsletter .primary{box-shadow:none}
 footer{border-top:1px solid var(--line);padding:25px max(calc((100% - 1240px)/2),32px);display:flex;align-items:center;justify-content:space-between;color:#8290a2;font-size:10px}
 .cart-drawer{width:min(440px,100%);height:100%;background:white;padding:25px;display:flex;flex-direction:column;box-shadow:-10px 0 35px #0002}
@@ -81,25 +70,16 @@ footer{border-top:1px solid var(--line);padding:25px max(calc((100% - 1240px)/2)
 .cart-summary>div{display:flex;justify-content:space-between;font-size:14px}
 .cart-summary small{display:block;color:#8793a4;font-size:10px;line-height:1.5;margin:9px 0 15px}
 .full{width:100%}
-@media(max-width:900px){.product-grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:640px){.hero-art{height:205px;margin-top:5px}.circle-one{width:215px;height:215px;right:45px;top:0}.circle-two{width:165px;height:165px;right:70px;top:25px}.deal-card{width:145px;height:155px;right:85px;top:23px;padding:15px}.deal-card strong{font-size:19px}.float-headphones{right:235px;top:10px;width:50px;height:50px;font-size:24px}.float-bag{right:5px;top:70px;width:50px;height:50px;font-size:24px}.float-lamp{right:225px;bottom:0;width:50px;height:50px;font-size:24px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-art{height:145px}.product-emoji{font-size:59px}.product-info{padding:10px}.product-info h3{font-size:12px}.newsletter .primary{padding:10px 13px}footer{padding:20px 14px;flex-wrap:wrap;gap:15px}footer>p{order:3;flex-basis:100%;margin:0}}
-.product-blurb{font-size:11px;color:#68758a;line-height:1.5;margin:0 0 4px}
-.product-link{color:#25344c;text-decoration:none}
-.product-link:hover{color:#247DE8;text-decoration:underline}
-.details-link{display:block;text-align:center;margin-top:9px;font-size:11px;color:#247DE8;text-decoration:none;font-weight:700}
-.details-link:hover{text-decoration:underline}
-.detail-art{height:340px;border-radius:14px}
-.detail-art .product-emoji{font-size:120px}
-.detail-info .price-row strong{font-size:24px}
+@media(max-width:640px){.hero-art{height:205px;margin-top:5px}.circle-one{width:215px;height:215px;right:45px;top:0}.circle-two{width:165px;height:165px;right:70px;top:25px}.deal-card{width:145px;height:155px;right:85px;top:23px;padding:15px}.deal-card strong{font-size:19px}.float-headphones{right:235px;top:10px;width:50px;height:50px;font-size:24px}.float-bag{right:5px;top:70px;width:50px;height:50px;font-size:24px}.float-lamp{right:225px;bottom:0;width:50px;height:50px;font-size:24px}.newsletter .primary{padding:10px 13px}footer{padding:20px 14px;flex-wrap:wrap;gap:15px}footer>p{order:3;flex-basis:100%;margin:0}}
 .detail-qty{margin:16px 0}
 .detail-line-total{margin-left:auto;font-weight:700;color:#247DE8}
 .detail-notice{font-size:12px;color:#456184;margin-top:12px}
-@media(max-width:640px){.detail-art{height:240px}.detail-art .product-emoji{font-size:90px}}
 /* Locked storefront design (2026-12-07): #247DE8 / #FFFFFF, clean professional look.
    Logo: teddy bear is IN public/ned-spend-logo.png, top left in the header only. */
-.product-discount{position:absolute;right:12px;top:12px;background:#247DE8;color:#fff;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:800;box-shadow:0 2px 8px #174f9c40}
-.product-delivery{font-size:11px;color:#68758a;margin:0 0 8px}
-.product-card.out-of-stock{opacity:.65}
+/* Template rebuild (2026-12-07): the old .product-art / .product-card /
+   .product-grid / .price-row classes were removed with the shared
+   product card — see components/product-card.tsx and .card-art above.
+   .product-tag is still used by the product detail page. */
 .form-grid .primary{grid-column:1/-1;justify-self:start}
 footer{display:block;padding:25px max(calc((100% - 1240px)/2),32px)}
 footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
@@ -124,6 +104,21 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
 .pink{background:#fff0f5}
 .blue{background:#eaf2ff}
 .sand{background:#f7f0e7}
-.heart{position:absolute;right:12px;top:12px;border:0;background:#ffffffd9;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#68758a;box-shadow:0 2px 8px #1e36501f;transition:color .15s,transform .15s}
+/* Template rebuild (2026-12-07): Shopco-style product art tile —
+   square image slot with a hover zoom (Shopco scales the product
+   image 1.1x over 500ms). Real supplier photographs slot into the
+   same tile later; the seed emoji art is only a placeholder. */
+.card-art{position:relative;display:grid;place-items:center;background-image:radial-gradient(circle at 50% 28%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%)}
+.card-emoji{font-size:84px;filter:drop-shadow(0 8px 8px #1e36501c);transition:transform .5s ease}
+.group:hover .card-emoji{transform:scale(1.1)}
+.card-art.detail{aspect:auto;height:340px;border-radius:16px}
+.card-art.detail .card-emoji{font-size:120px}
+@media(max-width:640px){.card-emoji{font-size:60px}.card-art.detail{height:240px}.card-art.detail .card-emoji{font-size:90px}}
+/* Vercel Commerce cart modal pattern: blurred backdrop, drawer
+   slides in from the right. */
+.overlay{position:fixed;inset:0;background:#10213d66;backdrop-filter:blur(2px);z-index:30;display:flex;justify-content:flex-end;animation:fade-in .2s ease-out}
+.cart-drawer{animation:slide-in .3s ease-in-out}
+@keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+.heart{position:absolute;right:12px;top:12px;border:0;background:#ffffffd9;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#68758a;box-shadow:0 2px 8px #1e36501f;transition:color .15s,transform .15s;z-index:1}
 .heart:hover{color:#247DE8;transform:scale(1.06)}
-.overlay{position:fixed;inset:0;background:#10213d66;z-index:30;display:flex;justify-content:flex-end}

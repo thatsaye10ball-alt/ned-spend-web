@@ -42,14 +42,6 @@ import {
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
 import {
-  Table,
-  TableHeader,
-  TableBody,
-  TableRow,
-  TableHead,
-  TableCell,
-} from "../../components/ui/table";
-import {
   PageShell,
   PageNote,
   FlagNote,
@@ -146,33 +138,34 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
         </div>
       ) : (
         <form onSubmit={submit}>
+          {/* Checkout steps (Shopco-style): items and shipping are
+              completable here; payment is step 3 and stays disabled
+              until Stripe is connected. */}
+          <ol className="mt-4 flex items-center gap-2 text-[12px] font-bold text-[#68758a] max-[640px]:flex-wrap">
+            <li className="flex items-center gap-2 text-brand"><span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] text-white">1</span> Your items</li>
+            <li aria-hidden="true" className="h-px w-8 bg-brand-line" />
+            <li className="flex items-center gap-2 text-brand"><span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] text-white">2</span> Shipping address</li>
+            <li aria-hidden="true" className="h-px w-8 bg-brand-line" />
+            <li className="flex items-center gap-2 text-[#9ba5b2]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e7edf5] text-[11px]">3</span> Payment — disabled</li>
+          </ol>
           <div className="mt-4 grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
             <section>
               <h3 className="my-4 flex items-center gap-2 font-display text-base font-extrabold text-[#142a4c]">
                 <Package size={16} /> Your items ({summary.itemCount})
               </h3>
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead>Item</TableHead>
-                    <TableHead>Qty</TableHead>
-                    <TableHead>Price</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {lines.map(({ product, qty }) => (
-                    <TableRow key={product.slug}>
-                      <TableCell>
-                        {product.emoji} {product.name}
-                        <br />
-                        <small className="text-muted">{product.category}</small>
-                      </TableCell>
-                      <TableCell>{qty}</TableCell>
-                      <TableCell>{formatCents(product.priceCents * qty)}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
+              <div className="overflow-hidden rounded-[14px] border border-brand-line bg-white">
+                {lines.map(({ product, qty }) => (
+                  <div key={product.slug} className="flex items-center gap-3 border-b border-brand-line px-4 py-3 last:border-b-0">
+                    <span className={`mini-art ${product.tone}`}>{product.emoji}</span>
+                    <span className="min-w-0 flex-1">
+                      <b className="block truncate text-[13px] text-[#172b4a]">{product.name}</b>
+                      <small className="text-[11px] text-muted">{product.category}</small>
+                    </span>
+                    <span className="text-[12px] text-[#68758a]">Qty {qty}</span>
+                    <b className="text-[13px] text-[#172b4a]">{formatCents(product.priceCents * qty)}</b>
+                  </div>
+                ))}
+              </div>
 
               <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Shipping address</h3>
               <FormGrid>

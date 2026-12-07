@@ -29,6 +29,13 @@
 // Bespoke artwork (hero circles, deal card, floating tiles, cart
 // drawer) still uses the custom classes in app/globals.css.
 //
+// Look (template rebuild 2026-12-07, see docs/TEMPLATE_SOURCES.md):
+// Shopco-style centered section headers with "View all" pills and a
+// hero stat row; Vercel Commerce three-item bento grid for Featured
+// Collections and a slide-in cart drawer; OneStopShop-style feature
+// banners. Product cards are the shared components/product-card.tsx.
+// Section order is unchanged.
+//
 // Logo: the teddy bear is IN the logo only — public/ned-spend-logo.png
 // (teddy bear + wordmark), top left in the header. No teddy-bear
 // decoration anywhere else on the page.
@@ -52,13 +59,14 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Heart, Truck, ShieldCheck, Headphones, X, Plus, Minus, ArrowRight, Sparkles, Package, Bookmark } from "lucide-react";
+import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Truck, ShieldCheck, Headphones, X, Plus, Minus, ArrowRight, Sparkles, Package, Bookmark } from "lucide-react";
 import { SEED_PRODUCTS } from "../lib/seed-catalog";
 import { getInventoryStatus, matchesQuery } from "../lib/catalog";
 import { readCart, MAX_CART_QTY } from "../lib/cart";
 import { Button } from "../components/ui/button";
-import { Badge } from "../components/ui/badge";
 import { Input } from "../components/ui/input";
+import { ProductCard, type ProductCardData } from "../components/product-card";
+import { SectionHeader } from "../components/section-header";
 import {
   DISPLAY_CATEGORIES,
   SIDEBAR_CATEGORIES,
@@ -72,13 +80,6 @@ function discountPercent(p: Product): number {
 function isInStock(p: Product): boolean {
   return p.availableStock === undefined || p.availableStock > 0;
 }
-
-const stockBadgeVariant = {
-  available: "success",
-  low_stock: "warning",
-  checking: "checking",
-  out_of_stock: "destructive",
-} as const;
 
 export default function Home({ initialProducts, liveCatalog }: { initialProducts: Product[]; liveCatalog: boolean }) {
   const [query, setQuery] = useState("");
@@ -131,32 +132,34 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   const saveProduct = (id: string) => { setSavedCount((n) => n + 1); showNotice(`Saved to your list (item ${id}). Saved items list is coming soon.`); };
 
   const productCard = (p: Product) => {
-    const status = p.availableStock === undefined ? null : getInventoryStatus({ slug: p.id, availableStock: p.availableStock });
-    const outOfStock = status?.status === "out_of_stock";
+    const data: ProductCardData = {
+      id: p.id,
+      name: p.name,
+      category: p.category,
+      price: p.price,
+      compareAtPrice: p.oldPrice,
+      emoji: p.emoji,
+      tone: p.tone,
+      tag: p.tag,
+      blurb: p.blurb,
+      availableStock: p.availableStock,
+      deliveryDaysMin: p.deliveryDaysMin,
+      deliveryDaysMax: p.deliveryDaysMax,
+      status:
+        p.availableStock === undefined
+          ? null
+          : getInventoryStatus({ slug: p.id, availableStock: p.availableStock }),
+    };
     return (
-    <article key={p.id} className="group overflow-hidden rounded-[14px] border border-brand-line bg-white shadow-[0_1px_3px_rgba(26,63,112,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c3d6f7] hover:shadow-[0_16px_34px_rgba(26,63,112,0.10)]">
-      <div className={`product-art ${p.tone}`}>
-        <button className="heart" aria-label="Save product" onClick={() => saveProduct(p.id)}><Heart size={18} /></button>
-        {p.tag && <Badge variant="outline" className="absolute left-3 top-3 bg-white/90 text-[9px] uppercase tracking-wide">{p.tag}</Badge>}
-        {discountPercent(p) >= 1 && <Badge className="absolute right-3 top-3">-{discountPercent(p)}%</Badge>}
-        <span className="product-emoji">{p.emoji}</span>
-      </div>
-      <div className="p-3.5">
-        <small className="text-[10px] text-[#8490a1]">{p.category}</small>
-        <h3 className="my-1.5 min-h-9 text-[13px] leading-snug text-[#25344c]"><Link className="product-link" href={`/product/${p.id}`}>{p.name}</Link></h3>
-        {p.blurb && <p className="mb-1 text-[11px] leading-relaxed text-muted">{p.blurb}</p>}
-        <div className="my-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5"><strong className="text-[18px] font-extrabold text-[#172b4a]">${p.price.toFixed(2)}</strong><del className="text-[11px] text-[#9ba5b2]">${p.oldPrice.toFixed(2)}</del>{discountPercent(p) >= 1 && <span className="text-[11px] font-bold text-[#1d7a3a]">Save ${(p.oldPrice - p.price).toFixed(2)}</span>}</div>
-        {status && <Badge variant={stockBadgeVariant[status.status]} title={status.detail} className="mb-2">{status.label}</Badge>}
-        {status?.status === "checking" && <p className="mb-1 text-[11px] leading-relaxed text-muted">{status.detail}</p>}
-        {p.deliveryDaysMin !== undefined && <p className="mb-2 text-[11px] text-muted">Delivery {p.deliveryDaysMin}–{p.deliveryDaysMax} days</p>}
-        {outOfStock ? (
-          <Button variant="outline" className="w-full" disabled>Out of stock</Button>
-        ) : (
-          <Button className="w-full" onClick={() => { add(p.id); showNotice("Added to your cart."); }}><Plus size={16} /> Add to cart</Button>
-        )}
-        <Link className="mt-2 block text-center text-[11px] font-bold text-brand hover:underline" href={`/product/${p.id}`}>View details →</Link>
-      </div>
-    </article>
+      <ProductCard
+        key={p.id}
+        product={data}
+        onAdd={(id) => {
+          add(id);
+          showNotice("Added to your cart.");
+        }}
+        onSave={saveProduct}
+      />
     );
   };
 
@@ -214,6 +217,16 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
             <p className="max-w-[440px] text-sm leading-relaxed text-[#5f6f85] max-[640px]:text-[13px]">Shop the collection — everyday essentials from trusted suppliers, with prices that make every dollar go further.</p>
             <Button className="mt-3" onClick={() => scrollTo("products")}>Shop the collection <ArrowRight size={18} /></Button>
             <div className="mt-[26px] flex gap-[23px] text-[11px] text-[#456184]"><span className="flex items-center gap-1.5"><ShieldCheck size={16} /> Secure shopping</span><span className="flex items-center gap-1.5"><Truck size={16} /> Order tracking</span></div>
+            {/* Shopco-style stat row — real catalog numbers only, no
+                invented counts: products in stock, departments with
+                products, and live deals. */}
+            <div className="mt-[26px] flex items-center gap-5 text-[#142a4c] max-[640px]:gap-3">
+              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{inStockProducts.length}</span><span className="mt-1 text-[11px] text-black/60">Products in stock</span></div>
+              <div className="h-10 w-px bg-black/10" aria-hidden="true" />
+              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{departments.filter((d) => d.count > 0).length}</span><span className="mt-1 text-[11px] text-black/60">Departments</span></div>
+              <div className="h-10 w-px bg-black/10" aria-hidden="true" />
+              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{deals.length}</span><span className="mt-1 text-[11px] text-black/60">Deals live now</span></div>
+            </div>
           </div>
           <div className="hero-art">
             <div className="circle circle-one"></div><div className="circle circle-two"></div>
@@ -222,19 +235,29 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           </div>
         </section>
 
-        <section className="mx-auto mb-[58px] mt-[22px] grid grid-cols-3 rounded-[14px] border border-brand-line bg-white px-[30px] py-[19px] shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[640px]:mx-3 max-[640px]:mb-[42px] max-[640px]:mt-[14px] max-[640px]:grid-cols-1 max-[640px]:px-[17px] max-[640px]:py-2">
-          <div className="flex items-center justify-center gap-3 border-r border-brand-line text-brand max-[640px]:justify-start max-[640px]:border-b max-[640px]:border-r-0 max-[640px]:py-3"><Truck /><span><b className="block text-xs text-[#263d5c]">Delivery updates</b><small className="mt-1 block text-[10px] text-[#8490a1]">Follow your order journey</small></span></div>
-          <div className="flex items-center justify-center gap-3 border-r border-brand-line text-brand max-[640px]:justify-start max-[640px]:border-b max-[640px]:border-r-0 max-[640px]:py-3"><ShieldCheck /><span><b className="block text-xs text-[#263d5c]">Shopping with confidence</b><small className="mt-1 block text-[10px] text-[#8490a1]">Support when you need it</small></span></div>
-          <div className="flex items-center justify-center gap-3 text-brand max-[640px]:justify-start max-[640px]:py-3"><Headphones /><span><b className="block text-xs text-[#263d5c]">Here to help</b><small className="mt-1 block text-[10px] text-[#8490a1]">Customer support is coming</small></span></div>
+        {/* OneStopShop-style feature banners: three honest service
+            cards — delivery updates, secure shopping, help. No invented
+            promises: support and tracking are labelled as coming. */}
+        <section className="mx-auto mb-[58px] mt-[22px] grid grid-cols-3 gap-4 max-[640px]:mx-3 max-[640px]:mb-[42px] max-[640px]:mt-[14px] max-[640px]:grid-cols-1">
+          {[
+            { icon: <Truck size={28} />, title: "Delivery updates", sub: "Follow your order journey" },
+            { icon: <ShieldCheck size={28} />, title: "Shopping with confidence", sub: "Secure shopping — checkout opens once payments are connected" },
+            { icon: <Headphones size={28} />, title: "Here to help", sub: "Customer support is coming" },
+          ].map((f) => (
+            <div key={f.title} className="flex items-center gap-4 rounded-[14px] border border-brand-line bg-white p-5 shadow-[0_1px_3px_rgba(26,63,112,0.05)]">
+              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-soft text-brand">{f.icon}</span>
+              <span><b className="block text-[13px] text-[#263d5c]">{f.title}</b><small className="mt-1 block text-[11px] leading-relaxed text-[#8490a1]">{f.sub}</small></span>
+            </div>
+          ))}
         </section>
 
         <section className="mb-12" id="deals">
-          <div className="flex items-end justify-between"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">DEALS &amp; OFFERS</span><h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink max-[640px]:text-[23px]">Deals &amp; Offers</h2><p className="m-0 text-[13px] text-muted">Discounted products — compare-at price above the selling price.</p></div><span className="pb-1 text-xs text-[#738198]">{deals.length} deals</span></div>
+          <SectionHeader eyebrow="Deals & Offers" title="Deals & Offers" sub="Discounted products — compare-at price above the selling price." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
           {deals.length > 0 ? <div className="mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <p className="py-11 text-center text-[#7c899c]">No deals right now. Deals appear when a product has a compare-at price above its selling price.</p>}
         </section>
 
         <section className="mb-12" id="departments">
-          <div className="flex items-end justify-between"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">POPULAR DEPARTMENTS</span><h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink max-[640px]:text-[23px]">Popular Departments</h2><p className="m-0 text-[13px] text-muted">Browse by department — counts are live from the catalog.</p></div></div>
+          <SectionHeader eyebrow="Popular Departments" title="Popular Departments" sub="Browse by department — counts are live from the catalog." />
           <div className="mt-6 grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-2">
             {departments.map((d) => (
               <Link key={d.display} className="flex flex-col items-center gap-1.5 rounded-[10px] border border-brand-line bg-white p-[18px_12px] text-center no-underline transition-all hover:border-[#8ab3f5] hover:shadow-card" href={`/category/${d.slug}`}>
@@ -245,41 +268,46 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         </section>
 
         <section className="mb-12" id="new-arrivals">
-          <div className="flex items-end justify-between"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">NEW ARRIVALS</span><h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink max-[640px]:text-[23px]">New Arrivals</h2><p className="m-0 text-[13px] text-muted">Recently imported supplier products.</p></div><span className="pb-1 text-xs text-[#738198]">{newArrivals.length} products</span></div>
+          <SectionHeader eyebrow="New Arrivals" title="New Arrivals" sub="Recently imported supplier products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${newArrivals.length} products`} />
           <p className="mb-[18px] rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">Seed ordering — no arrival dates exist yet, so this lists the catalog in reverse order. Real recency needs an import date per product.</p>
           <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{newArrivals.map(productCard)}</div>
         </section>
 
         <section className="mb-12" id="best-sellers">
-          <div className="flex items-end justify-between"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">BEST SELLERS</span><h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink max-[640px]:text-[23px]">Best Sellers</h2><p className="m-0 text-[13px] text-muted">Highest-selling products.</p></div><span className="pb-1 text-xs text-[#738198]">{bestSellers.length} products</span></div>
+          <SectionHeader eyebrow="Best Sellers" title="Best Sellers" sub="Highest-selling products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${bestSellers.length} products`} />
           <p className="mb-[18px] rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">Seed ordering — no sales data exists yet, so this is sorted by available stock, highest first, not by sales. Real best-seller ranking needs order data.</p>
           <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{bestSellers.map(productCard)}</div>
         </section>
 
         <section className="mb-12" id="collections">
-          <div className="flex items-end justify-between"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">FEATURED COLLECTIONS</span><h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink max-[640px]:text-[23px]">Featured Collections</h2><p className="m-0 text-[13px] text-muted">Curated product groups from the catalog.</p></div></div>
-          <div className="mt-6 grid grid-cols-3 gap-3.5 max-[900px]:grid-cols-1">
-            {collections.map((c) => (
-              <button key={c.name} className="flex flex-col gap-1.5 rounded-[10px] border border-brand-line bg-brand-pale p-5 text-left transition-colors hover:border-[#8ab3f5]" onClick={() => goToCategory(c.category)}>
-                <span className="text-[32px]">{c.emoji}</span><b className="text-[15px] text-[#142a4c]">{c.name}</b><p className="m-0 text-xs leading-relaxed text-[#5f6f85]">{c.blurb}</p><small className="text-[11px] font-bold text-brand">{c.items.length === 0 ? "No products yet" : `${c.items.length} product${c.items.length === 1 ? "" : "s"}`}</small>
+          <SectionHeader eyebrow="Featured Collections" title="Featured Collections" sub="Curated product groups from the catalog." />
+          {/* Vercel Commerce three-item grid pattern: one large tile
+              plus two half tiles, instead of three equal cards. */}
+          <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-3 md:grid-rows-2">
+            {collections.map((c, i) => (
+              <button
+                key={c.name}
+                className={`group flex flex-col justify-end gap-1.5 rounded-[16px] border border-brand-line bg-brand-pale p-5 text-left transition-all hover:-translate-y-0.5 hover:border-[#8ab3f5] hover:shadow-card ${i === 0 ? "min-h-[220px] md:col-span-2 md:row-span-2 md:p-7" : "min-h-[150px]"}`}
+                onClick={() => goToCategory(c.category)}
+              >
+                <span className={i === 0 ? "text-[52px] transition-transform duration-300 group-hover:scale-110" : "text-[32px] transition-transform duration-300 group-hover:scale-110"}>{c.emoji}</span>
+                <b className={i === 0 ? "font-display text-[22px] font-extrabold text-[#142a4c]" : "text-[15px] text-[#142a4c]"}>{c.name}</b>
+                <p className="m-0 text-xs leading-relaxed text-[#5f6f85]">{c.blurb}</p>
+                <small className="text-[11px] font-bold text-brand">
+                  {c.items.length === 0 ? "No products yet" : `${c.items.length} product${c.items.length === 1 ? "" : "s"}`} →
+                </small>
               </button>
             ))}
           </div>
         </section>
 
         <section className="mb-12" id="products">
-          <div className="flex items-end justify-between"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">THE NED SPEND EDIT</span><h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink max-[640px]:text-[23px]">Find something you love</h2><p className="m-0 text-[13px] text-muted">Explore popular picks across our favorite categories.</p></div><span className="pb-1 text-xs text-[#738198]">{filtered.length} products</span></div>
+          <SectionHeader eyebrow="The Ned Spend Edit" title="Find something you love" sub="Explore popular picks across our favorite categories." count={`${filtered.length} products`} />
           {!liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</p>}
           {liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.</p>}
           <div className="flex gap-2.5 overflow-auto py-[23px]">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs ${category === c.supabase ? "border-[#8ab3f5] bg-brand-soft font-bold text-brand" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}><span className="text-base">{c.emoji}</span>{c.display}</button>)}</div>
           <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
-            {filtered.filter(isInStock).map(productCard)}
-            {filtered.filter((p) => !isInStock(p)).map((p) => (
-              <article className="overflow-hidden rounded-[14px] border border-brand-line bg-white opacity-65 shadow-[0_1px_3px_rgba(26,63,112,0.05)]" key={p.id}>
-                <div className={`product-art ${p.tone}`}><span className="product-emoji">{p.emoji}</span></div>
-                <div className="p-3.5"><small className="text-[10px] text-[#8490a1]">{p.category}</small><h3 className="my-1.5 text-[13px] leading-snug text-[#25344c]"><Link className="product-link" href={`/product/${p.id}`}>{p.name}</Link></h3><p className="text-[11px] text-muted">Currently out of stock</p></div>
-              </article>
-            ))}
+            {filtered.map(productCard)}
             {filtered.length === 0 && <div className="col-span-full py-11 text-center text-[#7c899c]">No products match that search. Try another term or category.</div>}
           </div>
         </section>
@@ -300,7 +328,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       <p className="mt-[18px] text-[10px] text-[#8290a2]">© 2026 NED SPEND. All rights reserved.</p>
     </footer>
     {notice && <div className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-xs text-white shadow-lg">{notice}</div>}
-    {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><small>YOUR SHOPPING BAG</small><h2>Cart ({count})</h2></div><button className="icon-btn" onClick={() => setCartOpen(false)}><X /></button></div>
+    {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><small>YOUR CART</small><h2>My Cart ({count})</h2></div><button className="icon-btn" aria-label="Close cart" onClick={() => setCartOpen(false)}><X /></button></div>
       {count === 0 ? <div className="empty-cart"><span>🛍️</span><h3>Your cart is waiting</h3><p>Add something you love and it will show up here.</p><Button onClick={() => setCartOpen(false)}>Continue shopping</Button></div> : <>
         <div className="cart-items">{products.filter((p) => cart[p.id] > 0).map((p) => <div className="cart-item" key={p.id}><div className={`mini-art ${p.tone}`}>{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><strong>${p.price.toFixed(2)}</strong><div className="quantity"><button onClick={() => change(p.id, -1)}><Minus size={13} /></button><span>{cart[p.id]}</span><button onClick={() => change(p.id, 1)}><Plus size={13} /></button></div></div><button className="remove" onClick={() => setCart((c) => ({ ...c, [p.id]: 0 }))}>Remove</button></div>)}</div>
         <div className="cart-summary"><div><span>Subtotal</span><b>${subtotal.toFixed(2)}</b></div><small>Shipping, taxes and payment options will be calculated at checkout.</small><Link className="primary full" href="/checkout">Continue to checkout</Link></div></>}
