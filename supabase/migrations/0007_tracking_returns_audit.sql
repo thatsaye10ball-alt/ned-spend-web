@@ -1,7 +1,7 @@
 -- NED SPEND migration 0007 — tracking, returns and audit trail
 -- Run in Supabase SQL Editor AFTER 0001-0006. Run once only.
 --
--- *** UNAPPLIED — NOT yet run against the live database (2026-12-07). ***
+-- *** APPLIED LIVE 2026-12-07 (parts 1+2, verified in Supabase). ***
 -- This file only adds tables/columns that do not exist yet. It does NOT
 -- recreate or alter any existing table destructively: orders, order_items
 -- and shipments (0001) are left intact, and the only change to orders is
