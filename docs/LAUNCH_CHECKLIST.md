@@ -66,7 +66,8 @@ Legend: ✅ Ready · 🟡 Built in code, needs an account / approval ·
 | 7.1 | At least one live supplier feed connected (API/CSV/XML) | 🔴 | Needs a supplier agreement + feed credentials, stored server-side only, never in frontend code. The importer (`scripts/import-products.ts`) and sync worker are dry-run ready. |
 | 7.2 | Scheduled inventory sync | 🟡 | Inngest or Trigger.dev — needs an account. Until then, sync runs manually and stale feeds are flagged “Availability checking” instead of being sold as live. |
 | 7.3 | Supplier selection verified against live offers | 🟡 | Selection engine + order engine are tested in code (33 tests). Re-verify with live offers before the first real order. |
-| 7.4 | Automatic supplier purchasing | 🔴 | **Stays DISABLED** until test orders, reconciliation and refund handling all work (user rule). Manual / dry-run only until then. |
+| 7.4 | Automatic supplier purchasing | 🔴 | **Stays DISABLED** until test orders, reconciliation and refund handling all work (user rule). The fulfillment engine (`lib/fulfillment.ts`, Batch 7, built in code 2026-12-07) is the decision layer only: it refuses unverified payments, deduplicates by idempotency key, and falls back to the approved backup on rejection — but it is dry-run only and makes no live supplier call. |
+| 7.5 | Fulfillment engine (Batch 7) | ✅ | Built in code 2026-12-07: `lib/fulfillment.ts` (purchase orders, idempotency keys, backup fallback, attempt trail) + `lib/tracking.ts` (carrier format validation, status mapping, CSV import). 57 tests passing. No live supplier or carrier call — see §11. |
 
 ## 8. Test orders (do this on the deployed site, before launch)
 
@@ -81,11 +82,18 @@ Legend: ✅ Ready · 🟡 Built in code, needs an account / approval ·
 
 | # | Item | Status | Notes |
 |---|------|--------|-------|
-| 9.1 | Resend (order emails) | 🟡 | Needs an account. Until then, orders have no email confirmation. |
-| 9.2 | Twilio (shipping texts) | 🟡 | Needs an account. Until then, tracking is on-site only. |
+| 9.1 | Resend (order emails) | 🟡 | Needs an account. The notification engine (`lib/notifications.ts`, Batch 9, built in code 2026-12-07) builds the emails and queues them in the disabled provider's outbox — nothing is sent until Resend is wired. |
+| 9.2 | Twilio (shipping texts) | 🟡 | Needs an account. Same engine, same outbox — SMS templates are built, nothing is sent until Twilio is wired. |
 | 9.3 | Sentry (error monitoring) | 🟡 | Needs an account. Add before launch so a production error is seen, not guessed at. |
-| 9.4 | PostHog (analytics) | 🟡 | Needs an account. Optional for launch; add when customer behaviour needs measuring. |
-| 9.5 | Carrier tracking | ⏳ | No carrier connected yet. Tracking pages show the `order_events` timeline; carrier numbers appear only once a carrier integration exists. |
+| 9.4 | PostHog (analytics) | 🟡 | Needs an account. The analytics engine (`lib/analytics.ts`, Batch 9, built in code 2026-12-07) computes revenue, costs, profit and margin from real order records — it reports zeros honestly when there are no orders. PostHog adds product-usage/conversion tracking on top; it does not replace the order-based numbers. |
+| 9.5 | Carrier tracking | ⏳ | No carrier connected yet. The tracking engine (`lib/tracking.ts`, Batch 7) validates tracking numbers and maps carrier statuses from supplier feeds or CSV imports. Tracking pages show the `order_events` timeline; carrier numbers appear only once a carrier integration exists. |
+
+## 11. Coding batches 7 and 9 — built in code, dry-run only (2026-12-07)
+
+| Batch | What was built | Status | Still blocked (live) |
+|---|---|---|---|
+| 7 — Fulfillment automation | `lib/fulfillment.ts`: supplier purchase orders from paid order drafts, deterministic idempotency keys (`ful-<order>-<supplier>-<hash>`), duplicate submissions skipped, unverified payments refused, rejection → approved backup or exception queue, attempt trail. `lib/tracking.ts`: UPS/FedEx/USPS/DHL format validation, carrier-status → order-status mapping, object + CSV parsing with per-row reasons. `scripts/test-fulfillment.ts` (`npm run fulfill:test`): 8-scenario dry-run walkthrough. | ✅ Built in code, 57 tests passing | Live supplier API call (needs a supplier agreement + feed credentials), automatic purchasing (stays disabled until test orders, reconciliation and refunds work), carrier APIs (need carrier accounts). |
+| 9 — Communications and analytics | `lib/notifications.ts`: typed events (order confirmed/shipped/delivered, return requested, refund issued, order exception), email + SMS templates, disabled provider that queues to an in-memory outbox — no message leaves the server. `lib/analytics.ts`: revenue, supplier cost, shipping, fees, refunds, gross profit and margin % overall and by day/product/supplier, from passed-in orders only; empty data returns zeros. | ✅ Built in code, 57 tests passing | Resend account (email), Twilio account (SMS), Sentry account (error monitoring), PostHog account (usage analytics), Meilisearch (search — client-side search works for 6 products). |
 
 ## 10. Gradual launch
 

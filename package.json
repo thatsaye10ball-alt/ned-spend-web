@@ -9,6 +9,7 @@
     "lint": "next lint",
     "sync:suppliers": "tsx scripts/sync-suppliers.ts",
     "fulfill:orders": "tsx scripts/fulfill-orders.ts",
+    "fulfill:test": "tsx scripts/test-fulfillment.ts",
     "test": "tsx scripts/run-tests.ts",
     "import:products": "tsx scripts/import-products.ts"
   },

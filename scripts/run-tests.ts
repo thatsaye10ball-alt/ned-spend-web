@@ -45,6 +45,26 @@ import {
   stockBadgeVariant,
   syncBadgeVariant,
 } from "../components/ui/stock-badge";
+import {
+  submitFulfillment,
+  InMemoryFulfillmentStore,
+  computeIdempotencyKey,
+  type FulfillmentRequest,
+} from "../lib/fulfillment";
+import {
+  validateTrackingNumber,
+  mapCarrierStatus,
+  parseTrackingUpdate,
+  parseTrackingCsv,
+  trackingStatusToOrderStatus,
+} from "../lib/tracking";
+import {
+  buildNotification,
+  dispatchNotification,
+  DisabledNotificationProvider,
+  NotificationOutbox,
+} from "../lib/notifications";
+import { computeAnalytics, type AnalyticsOrder } from "../lib/analytics";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -485,6 +505,327 @@ test("sync badge map: ok green, stale/error/never amber", () => {
   assert.strictEqual(syncBadgeVariant.stale, "checking");
   assert.strictEqual(syncBadgeVariant.error, "checking");
   assert.strictEqual(syncBadgeVariant.never, "checking");
+});
+
+console.log("\nFulfillment engine (Batch 7 — dry run only)");
+
+function fulfillmentRequest(overrides: Partial<FulfillmentRequest> = {}): FulfillmentRequest {
+  return {
+    orderId: "NED-TEST-1",
+    paymentStatus: "verified",
+    supplierId: "supplier-c",
+    supplierName: "Supplier C",
+    lines: [
+      {
+        slug: "trunk-command-kit",
+        name: "Trunk Command Kit",
+        quantity: 2,
+        supplierProductId: "sp-c-trunk",
+        unitCostCents: 1050,
+        unitShippingCents: 0,
+      },
+    ],
+    backupOffers: {
+      "trunk-command-kit": {
+        supplierId: "supplier-a",
+        supplierName: "Supplier A",
+        supplierProductId: "sp-a-trunk",
+        unitCostCents: 916,
+        unitShippingCents: 0,
+      },
+    },
+    ...overrides,
+  };
+}
+
+test("idempotency key is deterministic and changes with the lines", () => {
+  const a = computeIdempotencyKey("NED-1", "supplier-c", fulfillmentRequest().lines);
+  const b = computeIdempotencyKey("NED-1", "supplier-c", fulfillmentRequest().lines);
+  assert.strictEqual(a, b);
+  assert.ok(a.startsWith("ful-NED-1-supplier-c-"));
+  const different = computeIdempotencyKey("NED-1", "supplier-c", [
+    { ...fulfillmentRequest().lines[0], quantity: 3 },
+  ]);
+  assert.notStrictEqual(a, different);
+});
+test("paid order submits a dry-run purchase order with the right cost", () => {
+  const result = submitFulfillment(fulfillmentRequest(), new InMemoryFulfillmentStore());
+  assert.strictEqual(result.status, "submitted");
+  assert.strictEqual(result.supplierOrders.length, 1);
+  assert.strictEqual(result.supplierOrders[0].totalCostCents, 2100);
+  assert.strictEqual(result.supplierOrders[0].status, "dry_run_submitted");
+  assert.strictEqual(result.attempts[0].status, "dry_run_submitted");
+  assert.deepStrictEqual(result.exceptions, []);
+});
+test("duplicate submission is deduped — same key, no second purchase order", () => {
+  const store = new InMemoryFulfillmentStore();
+  const first = submitFulfillment(fulfillmentRequest(), store);
+  const second = submitFulfillment(fulfillmentRequest(), store);
+  assert.strictEqual(store.size, 1);
+  assert.strictEqual(second.attempts[0].status, "duplicate_skipped");
+  assert.strictEqual(second.supplierOrders[0].status, "duplicate_skipped");
+  assert.strictEqual(
+    second.supplierOrders[0].idempotencyKey,
+    first.supplierOrders[0].idempotencyKey,
+  );
+});
+test("unverified payment is refused — no purchase order, no attempt recorded", () => {
+  const store = new InMemoryFulfillmentStore();
+  for (const status of ["pending", "failed", "unverified"] as const) {
+    const result = submitFulfillment(
+      fulfillmentRequest({ orderId: `NED-TEST-${status}`, paymentStatus: status }),
+      store,
+    );
+    assert.strictEqual(result.status, "exception");
+    assert.strictEqual(result.supplierOrders.length, 0);
+    assert.strictEqual(result.exceptions[0].reason, "payment_not_verified");
+  }
+  assert.strictEqual(store.size, 0);
+});
+test("supplier rejection routes to the approved backup", () => {
+  const result = submitFulfillment(fulfillmentRequest({ orderId: "NED-TEST-2" }), new InMemoryFulfillmentStore(), {
+    rejectSuppliers: new Set(["supplier-c"]),
+  });
+  assert.strictEqual(result.status, "submitted");
+  assert.strictEqual(result.supplierOrders[0].supplierName, "Supplier A");
+  assert.strictEqual(result.supplierOrders[0].usedBackup, true);
+  assert.strictEqual(result.supplierOrders[0].totalCostCents, 1832);
+  assert.strictEqual(result.attempts[0].status, "rejected");
+  assert.strictEqual(result.attempts[1].status, "dry_run_submitted");
+});
+test("supplier rejection with no backup goes to the exception queue", () => {
+  const result = submitFulfillment(
+    fulfillmentRequest({ orderId: "NED-TEST-3", backupOffers: {} }),
+    new InMemoryFulfillmentStore(),
+    { rejectSuppliers: new Set(["supplier-c"]) },
+  );
+  assert.strictEqual(result.status, "exception");
+  assert.strictEqual(result.supplierOrders.length, 0);
+  assert.strictEqual(result.exceptions[0].reason, "supplier_rejected_no_backup");
+});
+test("empty order and invalid line are exceptions, never purchase orders", () => {
+  const empty = submitFulfillment(
+    fulfillmentRequest({ lines: [] }),
+    new InMemoryFulfillmentStore(),
+  );
+  assert.strictEqual(empty.exceptions[0].reason, "empty_order");
+  const bad = submitFulfillment(
+    fulfillmentRequest({
+      lines: [{ ...fulfillmentRequest().lines[0], quantity: 0 }],
+    }),
+    new InMemoryFulfillmentStore(),
+  );
+  assert.strictEqual(bad.exceptions[0].reason, "invalid_line");
+});
+
+console.log("\nTracking engine (Batch 7 — no live carrier calls)");
+test("tracking numbers validate per carrier, wrong-carrier numbers rejected", () => {
+  assert.strictEqual(validateTrackingNumber("ups", "1Z999AA10123456784").valid, true);
+  assert.strictEqual(validateTrackingNumber("fedex", "123456789012").valid, true);
+  assert.strictEqual(validateTrackingNumber("usps", "9400110200881234567890").valid, true);
+  assert.strictEqual(validateTrackingNumber("dhl", "1234567890").valid, true);
+  assert.strictEqual(validateTrackingNumber("ups", "123456789012").valid, false);
+  assert.strictEqual(validateTrackingNumber("usps", "1Z999AA10123456784").valid, false);
+  assert.strictEqual(validateTrackingNumber("fedex", "").valid, false);
+});
+test("carrier statuses map to our order statuses", () => {
+  assert.strictEqual(mapCarrierStatus("Delivered"), "delivered");
+  assert.strictEqual(mapCarrierStatus("Out for delivery"), "out_for_delivery");
+  assert.strictEqual(mapCarrierStatus("Shipment information received"), "label_created");
+  assert.strictEqual(mapCarrierStatus("Departed facility"), "in_transit");
+  assert.strictEqual(mapCarrierStatus("Delivery exception"), "exception");
+  assert.strictEqual(mapCarrierStatus("Something completely new"), "unknown");
+  assert.strictEqual(trackingStatusToOrderStatus("delivered"), "delivered");
+  assert.strictEqual(trackingStatusToOrderStatus("in_transit"), "shipped");
+});
+test("parseTrackingUpdate accepts a good row and rejects a bad one with reasons", () => {
+  const good = parseTrackingUpdate({
+    order_id: "NED-1",
+    carrier: "ups",
+    tracking_number: "1Z999AA10123456784",
+    status: "In transit",
+    timestamp: "2026-12-07T10:00:00.000Z",
+    location: "Sacramento, CA",
+  });
+  assert.strictEqual(good.ok, true);
+  if (good.ok) {
+    assert.strictEqual(good.update.status, "in_transit");
+    assert.strictEqual(good.update.location, "Sacramento, CA");
+  }
+  const bad = parseTrackingUpdate({
+    order_id: "NED-1",
+    carrier: "ups",
+    tracking_number: "not-a-number",
+    status: "",
+    timestamp: "yesterday",
+  });
+  assert.strictEqual(bad.ok, false);
+  if (!bad.ok) assert.ok(bad.errors.length >= 3);
+});
+test("parseTrackingCsv: valid rows pass, bad rows are rejected with their row number", () => {
+  const csv = [
+    "order_id,carrier,tracking_number,status,timestamp,location",
+    "NED-1,ups,1Z999AA10123456784,Delivered,2026-12-07T10:00:00.000Z,Sacramento, CA",
+    "NED-2,fedex,bad-number,In transit,2026-12-07T10:00:00.000Z,",
+  ].join("\n");
+  const report = parseTrackingCsv(csv);
+  assert.strictEqual(report.totalRows, 2);
+  assert.strictEqual(report.valid.length, 1);
+  assert.strictEqual(report.valid[0].status, "delivered");
+  assert.strictEqual(report.rejected.length, 1);
+  assert.strictEqual(report.rejected[0].row, 2);
+});
+
+console.log("\nNotification engine (Batch 9 — disabled provider, outbox only)");
+test("order-confirmed email has the order id and total, never a supplier cost", () => {
+  const built = buildNotification({
+    event: "order_confirmed",
+    orderId: "NED-1",
+    customerName: "Jamir",
+    email: "customer@example.com",
+    productSummary: "Trunk Command Kit x2",
+    amountCents: 8998,
+  });
+  assert.ok(built.email?.subject.includes("NED-1"));
+  assert.ok(built.email?.body.includes("Trunk Command Kit x2"));
+  assert.ok(built.email?.body.includes("$89.98"));
+  assert.ok(!built.email?.body.includes("1050"));
+  assert.strictEqual(built.sms, null);
+});
+test("shipped notification includes the tracking number in email and SMS", () => {
+  const built = buildNotification({
+    event: "order_shipped",
+    orderId: "NED-1",
+    customerName: "Jamir",
+    email: "customer@example.com",
+    phone: "+15551234567",
+    productSummary: "Trunk Command Kit",
+    trackingNumber: "1Z999AA10123456784",
+    carrier: "ups",
+  });
+  assert.ok(built.email?.body.includes("1Z999AA10123456784"));
+  assert.ok(built.sms?.body.includes("1Z999AA10123456784"));
+});
+test("dispatch with the disabled provider queues to the outbox and sends nothing", () => {
+  const outbox = new NotificationOutbox();
+  const result = dispatchNotification(
+    {
+      event: "refund_issued",
+      orderId: "NED-1",
+      customerName: "Jamir",
+      email: "customer@example.com",
+      phone: "+15551234567",
+      productSummary: "Trunk Command Kit",
+      amountCents: 4499,
+    },
+    new DisabledNotificationProvider(),
+    outbox,
+  );
+  assert.strictEqual(result.queued.length, 2);
+  assert.ok(result.queued.every((m) => m.provider === "disabled"));
+  assert.strictEqual(outbox.forOrder("NED-1").length, 2);
+  assert.strictEqual(result.skipped, false);
+});
+test("dispatch with no email and no phone is skipped, not sent", () => {
+  const outbox = new NotificationOutbox();
+  const result = dispatchNotification(
+    {
+      event: "order_delivered",
+      orderId: "NED-1",
+      customerName: "Jamir",
+      productSummary: "Trunk Command Kit",
+    },
+    new DisabledNotificationProvider(),
+    outbox,
+  );
+  assert.strictEqual(result.skipped, true);
+  assert.strictEqual(outbox.messages.length, 0);
+});
+
+console.log("\nAnalytics engine (Batch 9 — from passed-in orders only)");
+function analyticsOrder(overrides: Partial<AnalyticsOrder> = {}): AnalyticsOrder {
+  return {
+    orderId: "NED-A-1",
+    placedAt: "2026-12-07T10:00:00.000Z",
+    status: "paid",
+    revenueCents: 5500,
+    supplierCostCents: 3000,
+    shippingCents: 500,
+    paymentFeeCents: 160,
+    refundCents: 0,
+    items: [
+      {
+        productSlug: "trunk-command-kit",
+        productName: "Trunk Command Kit",
+        supplierId: "supplier-c",
+        supplierName: "Supplier C",
+        quantity: 1,
+        revenueCents: 5500,
+        costCents: 3500,
+      },
+    ],
+    ...overrides,
+  };
+}
+test("empty data returns zeros and empty groups — sales are never invented", () => {
+  const report = computeAnalytics([]);
+  assert.strictEqual(report.totals.orders, 0);
+  assert.strictEqual(report.totals.revenueCents, 0);
+  assert.strictEqual(report.totals.grossProfitCents, 0);
+  assert.strictEqual(report.totals.marginPercent, 0);
+  assert.deepStrictEqual(report.byProduct, []);
+  assert.deepStrictEqual(report.bySupplier, []);
+  assert.deepStrictEqual(report.byDay, []);
+});
+test("the $30 cost / $5 shipping / $55 sale: profit counts every cost", () => {
+  const report = computeAnalytics([analyticsOrder()]);
+  // 5500 − 3000 − 500 − 160 − 0 = 1840
+  assert.strictEqual(report.totals.revenueCents, 5500);
+  assert.strictEqual(report.totals.grossProfitCents, 1840);
+  assert.ok(Math.abs(report.totals.marginPercent - (1840 / 5500) * 100) < 0.001);
+  assert.strictEqual(report.byProduct[0].unitsSold, 1);
+  assert.strictEqual(report.bySupplier[0].supplierName, "Supplier C");
+});
+test("refunded order keeps revenue but deducts the refund; cancelled orders count for nothing", () => {
+  const report = computeAnalytics([
+    analyticsOrder({ orderId: "NED-A-1", refundCents: 5500, status: "refunded" }),
+    analyticsOrder({ orderId: "NED-A-2", status: "cancelled" }),
+  ]);
+  assert.strictEqual(report.totals.orders, 1);
+  assert.strictEqual(report.totals.revenueCents, 5500);
+  assert.strictEqual(report.totals.refundCents, 5500);
+  assert.strictEqual(report.totals.grossProfitCents, 5500 - 3000 - 500 - 160 - 5500);
+});
+test("date filter and grouping: two days, two products, sorted by revenue", () => {
+  const report = computeAnalytics(
+    [
+      analyticsOrder({ orderId: "NED-A-1", placedAt: "2026-12-06T10:00:00.000Z" }),
+      analyticsOrder({
+        orderId: "NED-A-2",
+        placedAt: "2026-12-07T10:00:00.000Z",
+        revenueCents: 3999,
+        supplierCostCents: 780,
+        shippingCents: 0,
+        paymentFeeCents: 116,
+        items: [
+          {
+            productSlug: "fur-free-home-kit",
+            productName: "Fur-Free Home Kit",
+            supplierId: "supplier-a",
+            supplierName: "Supplier A",
+            quantity: 1,
+            revenueCents: 3999,
+            costCents: 780,
+          },
+        ],
+      }),
+    ],
+    { from: "2026-12-07T00:00:00.000Z" },
+  );
+  assert.strictEqual(report.totals.orders, 1);
+  assert.strictEqual(report.byDay.length, 1);
+  assert.strictEqual(report.byDay[0].day, "2026-12-07");
+  assert.strictEqual(report.byProduct[0].productSlug, "fur-free-home-kit");
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);
