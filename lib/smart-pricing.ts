@@ -51,11 +51,94 @@ export interface PricingResult {
   cappedByCompetitor: boolean;
   /** Plain-language explanation of the result. */
   explanation: string;
+  /**
+   * The price_history record server code should insert (migration 0007).
+   * Present only when a PriceHistoryContext was passed; null otherwise,
+   * because a price cannot be traced without a product id.
+   */
+  priceHistory: PriceHistoryRecord | null;
 }
 
 export const DEFAULT_PAYMENT_FEE_RATE = 0.029;
 export const DEFAULT_REFUND_RATE = 0.02;
 export const DEFAULT_MIN_PROFIT_CENTS = 500;
+
+// ---------------------------------------------------------------------------
+// Price-history trail (migration 0007, table public.price_history).
+// Pure record builders only: these return the row server code would
+// insert into price_history once 0007 is live. NOTHING here writes to
+// a database, and no cost figure ever reaches the browser through
+// this module — price_history is admin-read only (migration 0007),
+// so the server must insert these rows with the service-role key and
+// never return them to a customer-facing page.
+// ---------------------------------------------------------------------------
+
+/** Context that lets a pricing result be traced to a product. */
+export interface PriceHistoryContext {
+  /** DB product uuid once live; the seed slug in local / dry-run use. Server code must map slug → uuid before inserting. */
+  productId: string;
+  supplierId?: string | null;
+  /** Previous retail price, in cents. Null when the product had no price yet. */
+  oldPriceCents?: number | null;
+  /** Previous supplier cost, in cents. Null when unknown. */
+  oldCostCents?: number | null;
+  /** Why the price was (re)computed, e.g. "supplier cost changed". */
+  reason?: string;
+  /** Profile id of the admin / worker that triggered the change, if any. */
+  changedBy?: string | null;
+}
+
+/** One price_history row, field names matching migration 0007. */
+export interface PriceHistoryRecord {
+  product_id: string;
+  supplier_id: string | null;
+  old_price_cents: number | null;
+  new_price_cents: number | null;
+  old_cost_cents: number | null;
+  new_cost_cents: number | null;
+  reason: string;
+  changed_by: string | null;
+  created_at: string;
+}
+
+function assertCentsOrNull(value: number | null | undefined, field: string): number | null {
+  if (value == null) return null;
+  if (!Number.isInteger(value) || value < 0) {
+    throw new Error(`price_history: ${field} must be a non-negative integer number of cents, got ${value}`);
+  }
+  return value;
+}
+
+/** Build one price_history record. Throws on an empty product id, an empty reason, or a negative cent amount. */
+export function buildPriceHistoryRecord(input: {
+  productId: string;
+  supplierId?: string | null;
+  oldPriceCents?: number | null;
+  newPriceCents?: number | null;
+  oldCostCents?: number | null;
+  newCostCents?: number | null;
+  reason: string;
+  changedBy?: string | null;
+  createdAt?: string;
+}): PriceHistoryRecord {
+  if (!input.productId || typeof input.productId !== "string") {
+    throw new Error("price_history: productId is required");
+  }
+  if (!input.reason || !input.reason.trim()) {
+    throw new Error("price_history: reason is required");
+  }
+  return {
+    product_id: input.productId,
+    supplier_id: input.supplierId ?? null,
+    old_price_cents: assertCentsOrNull(input.oldPriceCents, "old_price_cents"),
+    new_price_cents: assertCentsOrNull(input.newPriceCents, "new_price_cents"),
+    old_cost_cents: assertCentsOrNull(input.oldCostCents, "old_cost_cents"),
+    new_cost_cents: assertCentsOrNull(input.newCostCents, "new_cost_cents"),
+    reason: input.reason.trim(),
+    changed_by: input.changedBy ?? null,
+    created_at: input.createdAt ?? new Date().toISOString(),
+  };
+}
 
 /** Round a cent amount up to the next .99 price (e.g. 5258 -> 5299). */
 export function roundUpTo99(cents: number): number {
@@ -65,7 +148,7 @@ export function roundUpTo99(cents: number): number {
   return candidate >= cents ? candidate : candidate + 100;
 }
 
-export function computeRetailPrice(inputs: PricingInputs): PricingResult {
+export function computeRetailPrice(inputs: PricingInputs, context?: PriceHistoryContext): PricingResult {
   const cost = Math.max(0, Math.round(inputs.costCents));
   const shipping = Math.max(0, Math.round(inputs.shippingCents));
   const feeRate = inputs.paymentFeeRate ?? DEFAULT_PAYMENT_FEE_RATE;
@@ -110,6 +193,18 @@ export function computeRetailPrice(inputs: PricingInputs): PricingResult {
     explanation: cappedByCompetitor
       ? `Priced at the competitor price $${(price / 100).toFixed(2)} (floor $${(floor / 100).toFixed(2)}), profit $${(profit / 100).toFixed(2)} after fees and refunds.`
       : `Cost $${(cost / 100).toFixed(2)} + shipping $${(shipping / 100).toFixed(2)} + min profit $${(minProfit / 100).toFixed(2)} = floor $${(floor / 100).toFixed(2)}; price $${(price / 100).toFixed(2)} leaves $${(profit / 100).toFixed(2)} profit after fees and refunds.`,
+    priceHistory: context
+      ? buildPriceHistoryRecord({
+          productId: context.productId,
+          supplierId: context.supplierId ?? null,
+          oldPriceCents: context.oldPriceCents ?? null,
+          newPriceCents: price,
+          oldCostCents: context.oldCostCents ?? null,
+          newCostCents: cost,
+          reason: context.reason ?? "Smart pricing recompute",
+          changedBy: context.changedBy ?? null,
+        })
+      : null,
   };
 }
 
@@ -117,23 +212,44 @@ export function computeRetailPrice(inputs: PricingInputs): PricingResult {
  * Re-price a product when a supplier cost changes. Returns the new
  * recommended price, or the old price when it still covers the new
  * cost (prices only move when they have to, and never below the floor).
+ *
+ * When a PriceHistoryContext is passed AND the price actually changes,
+ * the result also carries the price_history record server code should
+ * insert (migration 0007). When the price does not change there is
+ * nothing to record, so priceHistory is null; when no context is
+ * passed there is no product to attribute the change to, so it is
+ * null too.
  */
 export function adjustPriceOnCostChange(
   currentPriceCents: number,
   inputs: PricingInputs,
-): { priceCents: number; changed: boolean; reason: string } {
+  context?: PriceHistoryContext,
+): { priceCents: number; changed: boolean; reason: string; priceHistory: PriceHistoryRecord | null } {
   const next = computeRetailPrice(inputs);
   if (currentPriceCents >= next.priceCents && currentPriceCents >= next.floorPriceCents) {
     return {
       priceCents: currentPriceCents,
       changed: false,
       reason: `Current price $${(currentPriceCents / 100).toFixed(2)} still covers the new cost (floor $${(next.floorPriceCents / 100).toFixed(2)}).`,
+      priceHistory: null,
     };
   }
   return {
     priceCents: next.priceCents,
     changed: true,
     reason: `Cost changed — new recommended price $${(next.priceCents / 100).toFixed(2)} (floor $${(next.floorPriceCents / 100).toFixed(2)}). ${next.explanation}`,
+    priceHistory: context
+      ? buildPriceHistoryRecord({
+          productId: context.productId,
+          supplierId: context.supplierId ?? null,
+          oldPriceCents: currentPriceCents,
+          newPriceCents: next.priceCents,
+          oldCostCents: context.oldCostCents ?? null,
+          newCostCents: Math.max(0, Math.round(inputs.costCents)),
+          reason: context.reason ?? "Supplier cost changed",
+          changedBy: context.changedBy ?? null,
+        })
+      : null,
   };
 }
 

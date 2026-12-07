@@ -16,9 +16,10 @@ import {
 import {
   computeRetailPrice,
   adjustPriceOnCostChange,
+  buildPriceHistoryRecord,
   cartSubtotalCents,
 } from "../lib/smart-pricing";
-import { buildOrder } from "../lib/order-engine";
+import { buildOrder, buildOrderEvents } from "../lib/order-engine";
 import { importFeed, parseCsv } from "../lib/feed-import";
 import {
   searchProducts,
@@ -155,6 +156,74 @@ test("adjustPriceOnCostChange raises a price the new cost breaks", () => {
   assert.ok(result.priceCents > 5499);
 });
 
+console.log("Price-history trail (migration 0007)");
+test("computeRetailPrice with context returns a price_history record", () => {
+  const r = computeRetailPrice(
+    { costCents: 3000, shippingCents: 500, minProfitCents: 1500 },
+    {
+      productId: "trunk-command-kit",
+      supplierId: "supplier-c",
+      oldPriceCents: 4499,
+      oldCostCents: 2500,
+      reason: "Supplier cost changed",
+    },
+  );
+  assert.ok(r.priceHistory);
+  assert.strictEqual(r.priceHistory?.product_id, "trunk-command-kit");
+  assert.strictEqual(r.priceHistory?.supplier_id, "supplier-c");
+  assert.strictEqual(r.priceHistory?.old_price_cents, 4499);
+  assert.strictEqual(r.priceHistory?.new_price_cents, r.priceCents);
+  assert.strictEqual(r.priceHistory?.old_cost_cents, 2500);
+  assert.strictEqual(r.priceHistory?.new_cost_cents, 3000);
+  assert.strictEqual(r.priceHistory?.reason, "Supplier cost changed");
+  assert.ok(!Number.isNaN(Date.parse(r.priceHistory?.created_at ?? "")));
+});
+test("computeRetailPrice without context has no price_history record", () => {
+  const r = computeRetailPrice({ costCents: 3000, shippingCents: 500, minProfitCents: 1500 });
+  assert.strictEqual(r.priceHistory, null);
+});
+test("adjustPriceOnCostChange with context records the change; unchanged price records nothing", () => {
+  const changed = adjustPriceOnCostChange(
+    5499,
+    { costCents: 4500, shippingCents: 500, minProfitCents: 1500 },
+    { productId: "trunk-command-kit", oldCostCents: 3000, reason: "Supplier cost changed" },
+  );
+  assert.strictEqual(changed.changed, true);
+  assert.ok(changed.priceHistory);
+  assert.strictEqual(changed.priceHistory?.old_price_cents, 5499);
+  assert.strictEqual(changed.priceHistory?.new_price_cents, changed.priceCents);
+  assert.strictEqual(changed.priceHistory?.old_cost_cents, 3000);
+  assert.strictEqual(changed.priceHistory?.new_cost_cents, 4500);
+
+  const unchanged = adjustPriceOnCostChange(
+    5499,
+    { costCents: 3000, shippingCents: 500, minProfitCents: 1500 },
+    { productId: "trunk-command-kit", oldCostCents: 3000 },
+  );
+  assert.strictEqual(unchanged.changed, false);
+  assert.strictEqual(unchanged.priceHistory, null);
+});
+test("buildPriceHistoryRecord rejects a negative amount and an empty reason", () => {
+  assert.throws(
+    () =>
+      buildPriceHistoryRecord({
+        productId: "p1",
+        newPriceCents: -1,
+        reason: "x",
+      }),
+    /new_price_cents/,
+  );
+  assert.throws(
+    () =>
+      buildPriceHistoryRecord({
+        productId: "p1",
+        newPriceCents: 100,
+        reason: "   ",
+      }),
+    /reason/,
+  );
+});
+
 console.log("Order engine + cart math");
 test("cart subtotal: 2 x $44.99 + 1 x $39.99 = $129.97", () => {
   assert.strictEqual(
@@ -195,6 +264,67 @@ test("unknown product goes to the exception queue", () => {
   const draft = buildOrder([{ slug: "no-such-product", quantity: 1 }], [], {});
   assert.strictEqual(draft.status, "exception");
   assert.strictEqual(draft.exceptions[0].reason, "unknown_product");
+});
+
+console.log("Order-events trail (migration 0007)");
+test("routed order returns order_placed, payment_pending, one supplier_routed per supplier", () => {
+  const draft = buildOrder(
+    [
+      { slug: "trunk-command-kit", quantity: 1 },
+      { slug: "fur-free-home-kit", quantity: 1 },
+    ],
+    [
+      { slug: "trunk-command-kit", name: "Trunk Command Kit", priceCents: 4499, availableStock: 324 },
+      { slug: "fur-free-home-kit", name: "Fur-Free Home Kit", priceCents: 3999, availableStock: 376 },
+    ],
+    {
+      "trunk-command-kit": [specOffer("c", "Supplier C", 1050, 200, 4, 94)],
+      "fur-free-home-kit": [specOffer("a", "Supplier A", 780, 150, 12, 84)],
+    },
+  );
+  assert.strictEqual(draft.status, "ready_to_route");
+  assert.strictEqual(draft.supplierOrders.length, 2);
+  assert.strictEqual(draft.events.length, 4);
+  assert.deepStrictEqual(
+    draft.events.map((e) => e.event_type),
+    ["order_placed", "payment_pending", "supplier_routed", "supplier_routed"],
+  );
+  assert.ok(draft.events.every((e) => e.order_id === draft.orderId));
+  assert.ok(draft.events[2].message.includes("Supplier C"));
+  assert.ok(draft.events[3].message.includes("Supplier A"));
+  assert.ok(draft.events[1].message.includes("not sent until payment is confirmed"));
+  assert.ok(draft.events.every((e) => !Number.isNaN(Date.parse(e.created_at))));
+});
+test("exception draft returns no order events — no order row exists to write against", () => {
+  const draft = buildOrder(
+    [{ slug: "closet-refresh-kit", quantity: 99 }],
+    [{ slug: "closet-refresh-kit", name: "Closet Refresh Kit", priceCents: 4799, availableStock: 8 }],
+    { "closet-refresh-kit": [specOffer("a", "Supplier A", 2139, 5, 12, 82)] },
+  );
+  assert.strictEqual(draft.status, "exception");
+  assert.deepStrictEqual(draft.events, []);
+});
+test("buildOrderEvents is a pure builder: one supplier order, one routed event", () => {
+  const events = buildOrderEvents(
+    "NED-TEST-1",
+    "ready_to_route",
+    [],
+    [
+      {
+        supplierId: "s1",
+        supplierName: "Supplier C",
+        lines: [],
+        subtotalCostCents: 1050,
+        status: "pending",
+      },
+    ],
+    4499,
+    "2026-12-07T00:00:00.000Z",
+  );
+  assert.strictEqual(events.length, 3);
+  assert.strictEqual(events[0].event_type, "order_placed");
+  assert.strictEqual(events[2].event_type, "supplier_routed");
+  assert.strictEqual(events[2].created_at, "2026-12-07T00:00:00.000Z");
 });
 
 console.log("Product importer (CSV feed → catalog mapping)");

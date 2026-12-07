@@ -90,6 +90,85 @@ export interface OrderDraft {
   grossProfitCents: number;
   /** Per-line selection results, for the admin exception view. */
   selections: Record<string, SelectionResult>;
+  /**
+   * The order_events records server code should insert (migration
+   * 0007) once the order row exists. Only present for a routed order:
+   * an exception draft has no order row, so there is nothing to write
+   * events against and this is an empty list.
+   */
+  events: OrderEventRecord[];
+}
+
+// ---------------------------------------------------------------------------
+// Order-events trail (migration 0007, table public.order_events).
+// Pure record builders only: these return the rows server code would
+// insert once 0007 is live and the order row exists. NOTHING here
+// writes to a database. order_events has NO insert policy for
+// authenticated users (migration 0007) — only the service role writes
+// them, so a customer can never forge a "delivered" or
+// "payment_confirmed" event. The order_id here is the draft id
+// (NED-...); server code must map it to the DB order uuid before
+// inserting, and must insert the rows only AFTER payment verification.
+// ---------------------------------------------------------------------------
+
+/** Event types this module ever emits — a subset of the 0007 check constraint. */
+export type OrderEventType = "order_placed" | "payment_pending" | "supplier_routed";
+
+export interface OrderEventRecord {
+  /** Draft order id; server maps to the DB order uuid before insert. */
+  order_id: string;
+  event_type: OrderEventType;
+  message: string;
+  created_at: string;
+}
+
+function formatDollars(cents: number): string {
+  return `$${(cents / 100).toFixed(2)}`;
+}
+
+/**
+ * Build the order_events for a routed order, in timeline order:
+ * order_placed, payment_pending, then one supplier_routed per
+ * supplier order. Returns an empty list for an exception draft —
+ * no order row exists, so no events can be written for it.
+ */
+export function buildOrderEvents(
+  orderId: string,
+  status: "ready_to_route" | "exception",
+  lines: RoutedLine[],
+  supplierOrders: SupplierOrderRecord[],
+  subtotalCents: number,
+  createdAt?: string,
+): OrderEventRecord[] {
+  if (status !== "ready_to_route") return [];
+  if (!orderId) throw new Error("order_events: orderId is required");
+  const at = createdAt ?? new Date().toISOString();
+  const events: OrderEventRecord[] = [
+    {
+      order_id: orderId,
+      event_type: "order_placed",
+      message: `Order ${orderId} placed — ${lines.length} line(s), subtotal ${formatDollars(subtotalCents)}.`,
+      created_at: at,
+    },
+    {
+      order_id: orderId,
+      event_type: "payment_pending",
+      message: "Payment pending verification — supplier orders are not sent until payment is confirmed.",
+      created_at: at,
+    },
+  ];
+  for (const supplierOrder of supplierOrders) {
+    const slowest = Math.max(
+      ...supplierOrder.lines.map((l) => l.deliveryDaysMax ?? 0),
+    );
+    events.push({
+      order_id: orderId,
+      event_type: "supplier_routed",
+      message: `Routed to ${supplierOrder.supplierName}: ${supplierOrder.lines.length} line(s), supplier cost ${formatDollars(supplierOrder.subtotalCostCents)}${slowest > 0 ? `, delivery up to ${slowest} day(s)` : ""}.`,
+      created_at: at,
+    });
+  }
+  return events;
 }
 
 function newOrderId(): string {
@@ -188,10 +267,12 @@ export function buildOrder(
 
   const subtotalCents = lines.reduce((s, l) => s + l.lineTotalCents, 0);
   const totalCostCents = lines.reduce((s, l) => s + l.totalCostCents, 0);
+  const status = exceptions.length > 0 ? "exception" : "ready_to_route";
+  const orderId = newOrderId();
 
   return {
-    orderId: newOrderId(),
-    status: exceptions.length > 0 ? "exception" : "ready_to_route",
+    orderId,
+    status,
     lines,
     supplierOrders,
     exceptions,
@@ -199,5 +280,6 @@ export function buildOrder(
     totalCostCents,
     grossProfitCents: subtotalCents - totalCostCents,
     selections,
+    events: buildOrderEvents(orderId, status, lines, supplierOrders, subtotalCents),
   };
 }
