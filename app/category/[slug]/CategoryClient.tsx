@@ -76,7 +76,7 @@ export default function CategoryClient({
   return (
     <div>
       <div
-        className="my-[18px] flex flex-wrap items-end gap-3.5 rounded-[10px] border border-brand-line bg-white p-4"
+        className="my-[18px] flex flex-wrap items-end gap-3.5 rounded-[14px] border border-brand-line bg-white p-4 shadow-[0_1px_3px_rgba(26,63,112,0.05)]"
         role="search"
       >
         <label className="flex min-w-[180px] flex-1 flex-col gap-1.5 text-xs font-bold text-[#263d5c]">
@@ -160,6 +160,11 @@ export default function CategoryClient({
                   <div className="price-row">
                     <strong>${p.price.toFixed(2)}</strong>
                     <del>${p.compareAtPrice.toFixed(2)}</del>
+                    {discount >= 1 && (
+                      <span className="text-[11px] font-bold text-[#1d7a3a]">
+                        Save ${(p.compareAtPrice - p.price).toFixed(2)}
+                      </span>
+                    )}
                   </div>
                   <StockBadge info={status} className="mb-2" />
                   {status.status === "checking" && <p className="product-blurb">{status.detail}</p>}
@@ -173,7 +178,7 @@ export default function CategoryClient({
                       Out of stock
                     </Button>
                   ) : (
-                    <Button variant="outline" className="w-full" onClick={() => addToCart(p.slug, p.name)}>
+                    <Button className="w-full" onClick={() => addToCart(p.slug, p.name)}>
                       <Plus size={16} /> Add to cart
                     </Button>
                   )}

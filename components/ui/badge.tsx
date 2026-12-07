@@ -6,7 +6,7 @@ import { cn } from "../../lib/utils";
 // stock colours are semantic (green/amber/red) and kept consistent
 // everywhere a badge appears.
 const badgeVariants = cva(
-  "inline-flex items-center rounded px-2 py-1 text-[11px] font-bold leading-none",
+  "inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold leading-none",
   {
     variants: {
       variant: {

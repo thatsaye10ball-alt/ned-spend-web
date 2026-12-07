@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NED SPEND — Homepage design mockup</title>
+<!--
+  NED SPEND homepage mockup — static, no JavaScript, no external assets
+  except the logo (../../public/ned-spend-logo.png). Faithful to
+  docs/DESIGN_SYSTEM.md: blue #247DE8, white, teddy-bear logo top left
+  only, same homepage section order as the live site. Prices are the
+  real seed-catalog retail prices; stock states match the live site.
+  This is a design reference, not a functioning storefront.
+-->
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f4f6fa;color:#17243a;font-family:'DM Sans',Arial,sans-serif}
+  .mock-label{max-width:1240px;margin:24px auto 0;padding:0 32px;font-size:12px;color:#68758a}
+  .mock-label b{color:#17243a}
+  /* ---------- desktop frame ---------- */
+  .frame{background:#fff;max-width:1240px;margin:12px auto 40px;border:1px solid #e7edf5;border-radius:14px;overflow:hidden;box-shadow:0 16px 34px rgba(26,63,112,.10)}
+  .announce{background:#f3f7ff;text-align:center;font-size:12px;color:#31527f;padding:8px}
+  header{display:flex;align-items:center;gap:24px;height:86px;padding:0 32px;border-bottom:1px solid #e7edf5}
+  .logo{display:flex;align-items:center;gap:8px;font-family:Manrope,Arial,sans-serif;font-size:22px;font-weight:800;color:#0b4cb8;white-space:nowrap}
+  .logo img{width:54px;height:54px;border-radius:13px;object-fit:cover}
+  .logo span b{color:#247DE8;font-weight:800}
+  .search{flex:1;display:flex;height:44px;border:2px solid #247DE8;border-radius:12px;overflow:hidden}
+  .search input{flex:1;border:0;padding:0 14px;font:inherit;font-size:13px}
+  .search button{width:54px;border:0;background:#247DE8;color:#fff;font-size:18px;cursor:pointer}
+  .hlink{font-size:12px;font-weight:700;color:#263d5c;white-space:nowrap}
+  .hlink small{display:block;font-size:10px;font-weight:400;color:#78869a}
+  .cart{position:relative;font-weight:700}
+  .cart i{position:absolute;top:-9px;left:15px;background:#ffb52e;color:#132b50;font-style:normal;font-size:11px;min-width:19px;height:19px;border-radius:999px;display:grid;place-items:center}
+  nav{display:flex;gap:28px;align-items:center;height:48px;padding:0 32px;border-bottom:1px solid #e7edf5;font-size:13px;color:#33445d}
+  nav b{color:#183c72}
+  .body{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;padding:0 32px}
+  aside{border:1px solid #e7edf5;border-radius:14px;padding:18px 14px;height:fit-content;margin-top:28px;box-shadow:0 1px 3px rgba(26,63,112,.05)}
+  aside h2{font-family:Manrope,Arial,sans-serif;font-size:15px;margin:0 0 12px}
+  aside ul{list-style:none;margin:0;padding:0}
+  aside li{padding:8px;border-radius:8px;font-size:13px;color:#33445d}
+  aside li.on{background:#edf4ff;font-weight:700;color:#247DE8}
+  aside li span{float:right;font-size:11px;color:#8490a1}
+  aside .note{margin-top:16px;border-top:1px solid #e7edf5;padding-top:14px;font-size:11px;color:#456184;line-height:1.5}
+  .hero{margin-top:28px;min-height:340px;border:1px solid #dbe7fb;border-radius:20px;background:linear-gradient(135deg,#f0f6ff,#f7faff 55%,#e8f1ff);padding:45px 60px;display:grid;grid-template-columns:1fr 1fr;box-shadow:0 18px 45px rgba(23,63,112,.08)}
+  .eyebrow{font-size:10px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#4771b3}
+  .hero h1{font-family:Manrope,Arial,sans-serif;font-size:52px;font-weight:800;line-height:1.08;letter-spacing:-2px;color:#142a4c;margin:18px 0}
+  .hero h1 em{font-style:normal;color:#247DE8}
+  .hero p{font-size:14px;line-height:1.6;color:#5f6f85;max-width:440px}
+  .cta{display:inline-block;margin-top:14px;background:#247DE8;color:#fff;font-weight:700;font-size:14px;padding:13px 20px;border-radius:10px;box-shadow:0 5px 14px rgba(36,125,232,.17)}
+  .hero .trust{margin-top:26px;font-size:11px;color:#456184}
+  .dealcard{justify-self:end;width:205px;height:220px;background:linear-gradient(145deg,#247DE8,#1459b8);border-radius:20px;color:#fff;padding:23px;transform:rotate(5deg);box-shadow:0 24px 44px rgba(23,79,156,.30);display:flex;flex-direction:column;justify-content:space-between}
+  .dealcard span{font-size:9px;letter-spacing:1.5px;font-weight:800}
+  .dealcard strong{font-family:Manrope,Arial,sans-serif;font-size:25px;line-height:1.08}
+  .dealcard small{font-size:9px;letter-spacing:1px}
+  .trustbar{margin:22px 0 48px;display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #e7edf5;border-radius:14px;padding:19px 30px;box-shadow:0 1px 3px rgba(26,63,112,.05)}
+  .trustbar div{font-size:12px;font-weight:700;color:#263d5c}
+  .trustbar small{display:block;font-size:10px;font-weight:400;color:#8490a1;margin-top:4px}
+  section{margin-bottom:48px}
+  section h2{font-family:Manrope,Arial,sans-serif;font-size:28px;font-weight:800;letter-spacing:-.8px;color:#17243a;margin:8px 0}
+  section .sub{font-size:13px;color:#68758a;margin:0}
+  section .count{float:right;font-size:12px;color:#738198}
+  .seednote{margin:18px 0;border:1px solid #dbe7fb;background:#f3f7ff;border-radius:8px;padding:8px 12px;font-size:12px;color:#68758a}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px}
+  .card{border:1px solid #e7edf5;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(26,63,112,.05)}
+  .art{height:200px;display:grid;place-items:center;font-size:80px;position:relative;background-image:radial-gradient(circle at 50% 28%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%)}
+  .art.lavender{background-color:#f0edff}.art.mint{background-color:#e9f8f2}.art.peach{background-color:#fff0e8}
+  .art.pink{background-color:#fff0f5}.art.blue{background-color:#eaf2ff}.art.sand{background-color:#f7f0e7}
+  .tag{position:absolute;left:12px;top:12px;background:#fff;color:#247DE8;border-radius:999px;padding:6px 10px;font-size:9px;font-weight:800;box-shadow:0 2px 8px rgba(30,54,80,.12)}
+  .disc{position:absolute;right:12px;top:12px;background:#247DE8;color:#fff;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:800}
+  .info{padding:16px}
+  .info small{font-size:10px;color:#8490a1}
+  .info h3{font-size:13px;line-height:1.4;margin:6px 0 8px;color:#25344c}
+  .info p{font-size:11px;line-height:1.5;color:#68758a;margin:0 0 4px}
+  .price{margin:10px 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .price strong{font-size:18px;font-weight:800;color:#172b4a}
+  .price del{font-size:11px;color:#9ba5b2}
+  .price .save{font-size:11px;font-weight:700;color:#1d7a3a}
+  .badge{display:inline-block;border-radius:999px;padding:6px 10px;font-size:11px;font-weight:700;margin-bottom:8px}
+  .badge.ok{background:#e7f6ec;color:#1d7a3a}
+  .badge.warn{background:#fff4e0;color:#9a5b00}
+  .badge.check{background:#fff8e6;color:#7a5b12;border:1px solid #f5d98a}
+  .del{font-size:11px;color:#68758a;margin:0 0 8px}
+  .add{display:block;width:100%;text-align:center;background:#247DE8;color:#fff;font-weight:700;font-size:14px;padding:13px 0;border-radius:10px;box-shadow:0 5px 14px rgba(36,125,232,.17)}
+  .details{display:block;text-align:center;margin-top:9px;font-size:11px;font-weight:700;color:#247DE8}
+  .depts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:24px}
+  .dept{border:1px solid #e7edf5;border-radius:10px;background:#fff;padding:18px 12px;text-align:center}
+  .dept .e{font-size:34px}
+  .dept b{display:block;font-size:13px;color:#25344c;margin-top:6px}
+  .dept small{font-size:11px;color:#8490a1}
+  .colls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+  .coll{border:1px solid #e7edf5;border-radius:10px;background:#f3f7ff;padding:20px}
+  .coll .e{font-size:32px}
+  .coll b{display:block;font-size:15px;color:#142a4c;margin-top:6px}
+  .coll p{font-size:12px;line-height:1.5;color:#5f6f85}
+  .coll small{font-size:11px;font-weight:700;color:#247DE8}
+  .news{margin:0 32px 55px;display:flex;justify-content:space-between;align-items:center;border:1px solid #dbe7fb;background:#f1f6ff;border-radius:16px;padding:30px 42px}
+  .news h2{margin:8px 0}
+  .news p{font-size:12px;color:#68758a;margin:0}
+  .news .join{display:flex;gap:8px;width:45%}
+  .news input{flex:1;height:42px;border:1px solid #e7edf5;border-radius:10px;padding:0 12px;font:inherit;font-size:13px}
+  .news button{height:42px;border:0;background:#247DE8;color:#fff;font-weight:700;padding:0 20px;border-radius:10px;cursor:pointer}
+  footer{border-top:1px solid #e7edf5;padding:25px 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px}
+  footer .fbrand{display:flex;gap:8px;align-items:center}
+  footer .fbrand img{width:40px;height:40px;border-radius:8px;object-fit:cover}
+  footer b{font-size:12px;color:#263d5c}
+  footer a{display:block;font-size:11px;color:#5d6e84;margin-top:8px;text-decoration:none}
+  footer .copy{flex-basis:100%;font-size:10px;color:#8290a2;margin:18px 0 0}
+  /* ---------- mobile frame ---------- */
+  .mframe{width:375px;margin:12px auto 40px;border:1px solid #e7edf5;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 16px 34px rgba(26,63,112,.10)}
+  .mframe header{height:auto;min-height:72px;flex-wrap:wrap;padding:10px 14px;gap:10px}
+  .mframe .logo{font-size:19px}
+  .mframe .logo img{width:42px;height:42px}
+  .mframe .search{order:5;flex-basis:100%;height:41px}
+  .mframe nav{display:none}
+  .mframe .body{display:block;padding:0 12px}
+  .mframe aside{display:none}
+  .mframe .hero{display:block;min-height:510px;padding:27px 22px;margin-top:16px}
+  .mframe .hero h1{font-size:42px}
+  .mframe .dealcard{margin:24px auto 0;float:none;width:145px;height:155px;padding:15px}
+  .mframe .dealcard strong{font-size:19px}
+  .mframe .trustbar{grid-template-columns:1fr;margin:14px 12px 42px;padding:8px 17px}
+  .mframe .trustbar div{padding:12px 0;border-bottom:1px solid #e7edf5}
+  .mframe .trustbar div:last-child{border-bottom:0}
+  .mframe section{padding:0 12px}
+  .mframe section h2{font-size:23px}
+  .mframe .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .mframe .art{height:145px;font-size:59px}
+  .mframe .depts{grid-template-columns:1fr 1fr}
+  .mframe .colls{grid-template-columns:1fr}
+  .mframe .news{display:block;margin:0 12px 40px;padding:23px}
+  .mframe .news .join{width:100%;margin-top:18px}
+  .mframe footer{padding:20px 14px;gap:18px}
+</style>
+</head>
+<body>
+
+<p class="mock-label"><b>Desktop — 1240px.</b> NED SPEND homepage mockup. Static reference for <b>docs/DESIGN_SYSTEM.md</b> — not a functioning storefront.</p>
+<div class="frame">
+  <div class="announce">Welcome to NED SPEND &nbsp;•&nbsp; Shop More. Spend Less.</div>
+  <header>
+    <div class="logo"><img src="../../public/ned-spend-logo.png" alt="NED SPEND teddy bear logo"><span>NED<b>SPEND</b></span></div>
+    <div class="search"><input placeholder="Find products…" aria-label="Search products"><button aria-label="Search">⌕</button></div>
+    <div class="hlink"><small>Returns</small>Orders</div>
+    <div class="hlink"><small>Saved</small>Saved items</div>
+    <div class="hlink"><small>Hello, sign in</small>Account</div>
+    <div class="hlink cart">🛒 Cart <i>2</i></div>
+  </header>
+  <nav><b>☰ All Categories</b><span>Hot Offers</span><span>New Arrivals</span><span>Best Sellers</span><span>Help</span></nav>
+  <div class="body">
+    <aside>
+      <h2>Shop by category</h2>
+      <ul>
+        <li class="on">✦ All <span>6</span></li>
+        <li>🚗 Car Accessories <span>2</span></li>
+        <li>🐾 Pet Supplies <span>2</span></li>
+        <li>🏠 Home &amp; Kitchen <span>2</span></li>
+        <li>📱 Electronics &amp; Accessories <span>0</span></li>
+        <li>💄 Beauty &amp; Personal Care <span>0</span></li>
+        <li>👗 Fashion &amp; Accessories <span>0</span></li>
+        <li>🧸 Toys &amp; Games <span>0</span></li>
+        <li>🏋️ Sports &amp; Fitness <span>0</span></li>
+      </ul>
+      <div class="note"><b>🔒 Secure shopping</b><br>Checkout will be enabled after payments are connected.</div>
+    </aside>
+    <div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">✦ NED SPEND COLLECTION</div>
+          <h1>Discover More.<br><em>Spend Less.</em></h1>
+          <p>Shop the collection — everyday essentials from trusted suppliers, with prices that make every dollar go further.</p>
+          <span class="cta">Shop the collection →</span>
+          <div class="trust">🔒 Secure shopping &nbsp;&nbsp; 🚚 Order tracking</div>
+        </div>
+        <div class="dealcard"><span>FIND YOUR<br>NEXT FAVORITE</span><strong>Everyday<br>discoveries</strong><small>SHOP NED SPEND</small></div>
+      </div>
+      <div class="trustbar">
+        <div>🚚 Delivery updates<small>Follow your order journey</small></div>
+        <div>🔒 Shopping with confidence<small>Support when you need it</small></div>
+        <div>🎧 Here to help<small>Customer support is coming</small></div>
+      </div>
+
+      <section>
+        <span class="count">4 deals</span>
+        <div class="eyebrow">Deals &amp; Offers</div>
+        <h2>Deals &amp; Offers</h2>
+        <p class="sub">Discounted products — compare-at price above the selling price.</p>
+        <div class="grid">
+          <div class="card"><div class="art mint">🪑<span class="disc">−10%</span></div><div class="info"><small>Car Accessories</small><h3>Cabin Clean &amp; Organize Kit</h3><p>Seat-back organizer + gap filler + interior cleaner for a tidy cabin.</p><div class="price"><strong>$39.99</strong><del>$44.58</del><span class="save">Save $4.59</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 2–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art peach">🚗<span class="disc">−10%</span></div><div class="info"><small>Pet Supplies</small><h3>Pet Car Travel Cleanup Kit</h3><p>Seat cover + brush + stain spray for clean trips with pets.</p><div class="price"><strong>$54.99</strong><del>$61.36</del><span class="save">Save $6.37</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 3–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art sand">🐾<span class="tag">Best seller</span><span class="disc">−9%</span></div><div class="info"><small>Pet Supplies</small><h3>Fur-Free Home Kit</h3><p>Roller + glove + brush — the fur-free home trio.</p><div class="price"><strong>$39.99</strong><del>$43.76</del><span class="save">Save $3.77</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art blue">🧳<span class="tag">Best value</span><span class="disc">−6%</span></div><div class="info"><small>Car Accessories</small><h3>Trunk Command Kit</h3><p>Collapsible trunk organizer + cargo net. Keeps the trunk tidy on every trip.</p><div class="price"><strong>$44.99</strong><del>$47.99</del><span class="save">Save $3.00</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Popular Departments</div>
+        <h2>Popular Departments</h2>
+        <p class="sub">Browse by department — counts are live from the catalog.</p>
+        <div class="depts">
+          <div class="dept"><div class="e">🚗</div><b>Car Accessories</b><small>2 products</small></div>
+          <div class="dept"><div class="e">🐾</div><b>Pet Supplies</b><small>2 products</small></div>
+          <div class="dept"><div class="e">🏠</div><b>Home &amp; Kitchen</b><small>2 products</small></div>
+          <div class="dept"><div class="e">📱</div><b>Electronics &amp; Accessories</b><small>No products yet</small></div>
+        </div>
+      </section>
+
+      <section>
+        <span class="count">6 products</span>
+        <div class="eyebrow">New Arrivals</div>
+        <h2>New Arrivals</h2>
+        <p class="sub">Recently imported supplier products.</p>
+        <div class="seednote">Seed ordering — no arrival dates exist yet, so this lists the catalog in reverse order. Real recency needs an import date per product.</div>
+        <div class="grid">
+          <div class="card"><div class="art pink">👕</div><div class="info"><small>Home &amp; Kitchen</small><h3>Closet Refresh Kit</h3><p>Fabric bins + hanging organizer + drawer organizers for a closet reset.</p><div class="price"><strong>$47.99</strong><del>$48.00</del><span class="save">Save $0.01</span></div><span class="badge warn">Low stock — only 8 left</span><p class="del">Delivery 7–12 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art lavender">🛏️</div><div class="info"><small>Home &amp; Kitchen</small><h3>Seasonal Under-Bed Storage Set</h3><p>Compression bags + underbed bin + closet bags for seasonal storage.</p><div class="price"><strong>$41.99</strong><del>$42.00</del><span class="save">Save $0.01</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art peach">🚗<span class="disc">−10%</span></div><div class="info"><small>Pet Supplies</small><h3>Pet Car Travel Cleanup Kit</h3><p>Seat cover + brush + stain spray for clean trips with pets.</p><div class="price"><strong>$54.99</strong><del>$61.36</del><span class="save">Save $6.37</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 3–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art sand">🐾<span class="tag">Best seller</span><span class="disc">−9%</span></div><div class="info"><small>Pet Supplies</small><h3>Fur-Free Home Kit</h3><p>Roller + glove + brush — the fur-free home trio.</p><div class="price"><strong>$39.99</strong><del>$43.76</del><span class="save">Save $3.77</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+        </div>
+      </section>
+
+      <section>
+        <span class="count">6 products</span>
+        <div class="eyebrow">Best Sellers</div>
+        <h2>Best Sellers</h2>
+        <p class="sub">Highest-selling products.</p>
+        <div class="seednote">Seed ordering — no sales data exists yet, so this is sorted by available stock, highest first, not by sales. Real best-seller ranking needs order data.</div>
+        <div class="grid">
+          <div class="card"><div class="art sand">🐾<span class="tag">Best seller</span><span class="disc">−9%</span></div><div class="info"><small>Pet Supplies</small><h3>Fur-Free Home Kit</h3><p>Roller + glove + brush — the fur-free home trio.</p><div class="price"><strong>$39.99</strong><del>$43.76</del><span class="save">Save $3.77</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art blue">🧳<span class="tag">Best value</span><span class="disc">−6%</span></div><div class="info"><small>Car Accessories</small><h3>Trunk Command Kit</h3><p>Collapsible trunk organizer + cargo net. Keeps the trunk tidy on every trip.</p><div class="price"><strong>$44.99</strong><del>$47.99</del><span class="save">Save $3.00</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art mint">🪑<span class="disc">−10%</span></div><div class="info"><small>Car Accessories</small><h3>Cabin Clean &amp; Organize Kit</h3><p>Seat-back organizer + gap filler + interior cleaner for a tidy cabin.</p><div class="price"><strong>$39.99</strong><del>$44.58</del><span class="save">Save $4.59</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 2–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art peach">🚗<span class="disc">−10%</span></div><div class="info"><small>Pet Supplies</small><h3>Pet Car Travel Cleanup Kit</h3><p>Seat cover + brush + stain spray for clean trips with pets.</p><div class="price"><strong>$54.99</strong><del>$61.36</del><span class="save">Save $6.37</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 3–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="eyebrow">Featured Collections</div>
+        <h2>Featured Collections</h2>
+        <p class="sub">Curated product groups from the catalog.</p>
+        <div class="colls">
+          <div class="coll"><div class="e">🚗</div><b>Car &amp; Travel</b><p>Keep the car tidy on every trip.</p><small>2 products</small></div>
+          <div class="coll"><div class="e">🐾</div><b>Pet Care</b><p>Clean trips and a fur-free home.</p><small>2 products</small></div>
+          <div class="coll"><div class="e">🏠</div><b>Home Storage</b><p>Seasonal storage and closet resets.</p><small>2 products</small></div>
+        </div>
+      </section>
+
+      <section>
+        <span class="count">6 products</span>
+        <div class="eyebrow">The NED SPEND Edit</div>
+        <h2>Find something you love</h2>
+        <p class="sub">Explore popular picks across our favorite categories.</p>
+        <div class="seednote">Seed catalog — these 6 bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</div>
+        <div class="grid">
+          <div class="card"><div class="art blue">🧳<span class="tag">Best value</span><span class="disc">−6%</span></div><div class="info"><small>Car Accessories</small><h3>Trunk Command Kit</h3><p>Collapsible trunk organizer + cargo net. Keeps the trunk tidy on every trip.</p><div class="price"><strong>$44.99</strong><del>$47.99</del><span class="save">Save $3.00</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art mint">🪑<span class="disc">−10%</span></div><div class="info"><small>Car Accessories</small><h3>Cabin Clean &amp; Organize Kit</h3><p>Seat-back organizer + gap filler + interior cleaner for a tidy cabin.</p><div class="price"><strong>$39.99</strong><del>$44.58</del><span class="save">Save $4.59</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 2–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art sand">🐾<span class="tag">Best seller</span><span class="disc">−9%</span></div><div class="info"><small>Pet Supplies</small><h3>Fur-Free Home Kit</h3><p>Roller + glove + brush — the fur-free home trio.</p><div class="price"><strong>$39.99</strong><del>$43.76</del><span class="save">Save $3.77</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art peach">🚗<span class="disc">−10%</span></div><div class="info"><small>Pet Supplies</small><h3>Pet Car Travel Cleanup Kit</h3><p>Seat cover + brush + stain spray for clean trips with pets.</p><div class="price"><strong>$54.99</strong><del>$61.36</del><span class="save">Save $6.37</span></div><span class="badge check">Availability checking</span><p class="del">Delivery 3–5 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art lavender">🛏️</div><div class="info"><small>Home &amp; Kitchen</small><h3>Seasonal Under-Bed Storage Set</h3><p>Compression bags + underbed bin + closet bags for seasonal storage.</p><div class="price"><strong>$41.99</strong><del>$42.00</del><span class="save">Save $0.01</span></div><span class="badge ok">Available</span><p class="del">Delivery 2–4 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+          <div class="card"><div class="art pink">👕</div><div class="info"><small>Home &amp; Kitchen</small><h3>Closet Refresh Kit</h3><p>Fabric bins + hanging organizer + drawer organizers for a closet reset.</p><div class="price"><strong>$47.99</strong><del>$48.00</del><span class="save">Save $0.01</span></div><span class="badge warn">Low stock — only 8 left</span><p class="del">Delivery 7–12 days</p><span class="add">+ Add to cart</span><span class="details">View details →</span></div></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div class="news">
+    <div><div class="eyebrow">A little more good in your inbox</div><h2>Deals, discoveries &amp; more.</h2><p>Stay in the loop as NED SPEND grows.</p></div>
+    <div class="join"><input placeholder="Enter your email address"><button>Join us</button></div>
+  </div>
+  <footer>
+    <div class="fbrand"><img src="../../public/ned-spend-logo.png" alt="NED SPEND"><div><b>NED SPEND</b><br><small style="color:#8190a4">Shop More. Spend Less.</small></div></div>
+    <div><b>Shop</b><a>Car Accessories</a><a>Pet Supplies</a><a>Home &amp; Kitchen</a><a>All Categories</a></div>
+    <div><b>Customer service</b><a>Contact us</a><a>Shipping</a><a>Returns</a><a>Help</a></div>
+    <div><b>Policies</b><a>Privacy policy</a><a>Terms of service</a><a>Returns &amp; refunds</a><a>Seller center</a><a>Supplier dashboard</a></div>
+    <p class="copy">© 2026 NED SPEND. All rights reserved.</p>
+  </footer>
+</div>
+
+<p class="mock-label"><b>Mobile — 375px.</b> Same page stacked: search moves to its own row, sidebar hidden, nav in the hamburger menu, hero stacks, grids go 2 columns.</p>
+<div class="mframe">
+  <div class="announce">Welcome to NED SPEND • Shop More. Spend Less.</div>
+  <header>
+    <div class="logo"><img src="../../public/ned-spend-logo.png" alt="NED SPEND teddy bear logo"><span>NED<b>SPEND</b></span></div>
+    <div class="hlink cart">🛒 <i>2</i></div>
+    <div class="search"><input placeholder="Find products…"><button>⌕</button></div>
+  </header>
+  <div class="body">
+    <div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">✦ NED SPEND COLLECTION</div>
+          <h1>Discover More.<br><em>Spend Less.</em></h1>
+          <p>Shop the collection — everyday essentials from trusted suppliers, with prices that make every dollar go further.</p>
+          <span class="cta">Shop the collection →</span>
+          <div class="trust">🔒 Secure shopping &nbsp;&nbsp; 🚚 Order tracking</div>
+        </div>
+        <div class="dealcard"><span>FIND YOUR<br>NEXT FAVORITE</span><strong>Everyday<br>discoveries</strong><small>SHOP NED SPEND</small></div>
+      </div>
+      <div class="trustbar">
+        <div>🚚 Delivery updates<small>Follow your order journey</small></div>
+        <div>🔒 Shopping with confidence<small>Support when you need it</small></div>
+        <div>🎧 Here to help<small>Customer support is coming</small></div>
+      </div>
+      <section>
+        <span class="count">4 deals</span>
+        <div class="eyebrow">Deals &amp; Offers</div>
+        <h2>Deals &amp; Offers</h2>
+        <p class="sub">Discounted products — compare-at price above the selling price.</p>
+        <div class="grid">
+          <div class="card"><div class="art mint">🪑<span class="disc">−10%</span></div><div class="info"><small>Car Accessories</small><h3>Cabin Clean &amp; Organize Kit</h3><div class="price"><strong>$39.99</strong><del>$44.58</del></div><span class="badge check">Availability checking</span><span class="add">+ Add to cart</span></div></div>
+          <div class="card"><div class="art blue">🧳<span class="tag">Best value</span><span class="disc">−6%</span></div><div class="info"><small>Car Accessories</small><h3>Trunk Command Kit</h3><div class="price"><strong>$44.99</strong><del>$47.99</del></div><span class="badge ok">Available</span><span class="add">+ Add to cart</span></div></div>
+        </div>
+      </section>
+      <section>
+        <div class="eyebrow">Popular Departments</div>
+        <h2>Popular Departments</h2>
+        <div class="depts">
+          <div class="dept"><div class="e">🚗</div><b>Car Accessories</b><small>2 products</small></div>
+          <div class="dept"><div class="e">🐾</div><b>Pet Supplies</b><small>2 products</small></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <footer>
+    <div class="fbrand"><img src="../../public/ned-spend-logo.png" alt="NED SPEND"><div><b>NED SPEND</b><br><small style="color:#8190a4">Shop More. Spend Less.</small></div></div>
+    <p class="copy">© 2026 NED SPEND. All rights reserved.</p>
+  </footer>
+</div>
+
+</body>
+</html>

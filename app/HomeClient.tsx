@@ -134,7 +134,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     const status = p.availableStock === undefined ? null : getInventoryStatus({ slug: p.id, availableStock: p.availableStock });
     const outOfStock = status?.status === "out_of_stock";
     return (
-    <article key={p.id} className="group overflow-hidden rounded-[10px] border border-brand-line bg-white transition-all duration-200 hover:-translate-y-[3px] hover:shadow-card">
+    <article key={p.id} className="group overflow-hidden rounded-[14px] border border-brand-line bg-white shadow-[0_1px_3px_rgba(26,63,112,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c3d6f7] hover:shadow-[0_16px_34px_rgba(26,63,112,0.10)]">
       <div className={`product-art ${p.tone}`}>
         <button className="heart" aria-label="Save product" onClick={() => saveProduct(p.id)}><Heart size={18} /></button>
         {p.tag && <Badge variant="outline" className="absolute left-3 top-3 bg-white/90 text-[9px] uppercase tracking-wide">{p.tag}</Badge>}
@@ -145,14 +145,14 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <small className="text-[10px] text-[#8490a1]">{p.category}</small>
         <h3 className="my-1.5 min-h-9 text-[13px] leading-snug text-[#25344c]"><Link className="product-link" href={`/product/${p.id}`}>{p.name}</Link></h3>
         {p.blurb && <p className="mb-1 text-[11px] leading-relaxed text-muted">{p.blurb}</p>}
-        <div className="my-2.5 flex items-center gap-2"><strong className="text-[17px] text-[#172b4a]">${p.price.toFixed(2)}</strong><del className="text-[11px] text-[#9ba5b2]">${p.oldPrice.toFixed(2)}</del></div>
+        <div className="my-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5"><strong className="text-[18px] font-extrabold text-[#172b4a]">${p.price.toFixed(2)}</strong><del className="text-[11px] text-[#9ba5b2]">${p.oldPrice.toFixed(2)}</del>{discountPercent(p) >= 1 && <span className="text-[11px] font-bold text-[#1d7a3a]">Save ${(p.oldPrice - p.price).toFixed(2)}</span>}</div>
         {status && <Badge variant={stockBadgeVariant[status.status]} title={status.detail} className="mb-2">{status.label}</Badge>}
         {status?.status === "checking" && <p className="mb-1 text-[11px] leading-relaxed text-muted">{status.detail}</p>}
         {p.deliveryDaysMin !== undefined && <p className="mb-2 text-[11px] text-muted">Delivery {p.deliveryDaysMin}–{p.deliveryDaysMax} days</p>}
         {outOfStock ? (
           <Button variant="outline" className="w-full" disabled>Out of stock</Button>
         ) : (
-          <Button variant="outline" className="w-full" onClick={() => { add(p.id); showNotice("Added to your cart."); }}><Plus size={16} /> Add to cart</Button>
+          <Button className="w-full" onClick={() => { add(p.id); showNotice("Added to your cart."); }}><Plus size={16} /> Add to cart</Button>
         )}
         <Link className="mt-2 block text-center text-[11px] font-bold text-brand hover:underline" href={`/product/${p.id}`}>View details →</Link>
       </div>
@@ -162,7 +162,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
 
   return <main>
     <div className="bg-brand-pale py-2 text-center text-xs text-[#31527f]">Welcome to NED SPEND <span className="px-2 text-[#9cb5dc]">•</span> Shop More. Spend Less.</div>
-    <header className="flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-[max(32px,calc((100%-1240px)/2))] max-[900px]:gap-3.5 max-[900px]:px-5 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:gap-2.5 max-[640px]:px-3.5 max-[640px]:py-2.5">
+    <header className="sticky top-0 z-20 flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-[max(32px,calc((100%-1240px)/2))] shadow-[0_2px_12px_rgba(23,63,112,0.05)] max-[900px]:gap-3.5 max-[900px]:px-5 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:gap-2.5 max-[640px]:px-3.5 max-[640px]:py-2.5">
       <button className="hidden items-center border-0 bg-transparent p-1.5 text-[#263d5c] max-[640px]:flex" aria-label="Open menu" onClick={() => setMobileMenu(!mobileMenu)}><Menu /></button>
       {/* Logo top left: teddy bear + wordmark, the only teddy bear on the page. */}
       <Link className="mr-auto flex items-center gap-2 whitespace-nowrap font-display text-[22px] font-extrabold tracking-tight text-[#0b4cb8] no-underline max-[640px]:text-[19px]" href="/">
@@ -170,7 +170,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <span>NED<span className="text-brand">SPEND</span></span>
       </Link>
       <div className="hidden items-center gap-1.5 whitespace-nowrap text-[#31527f] lg:flex"><MapPin size={17} /><div><small className="block text-[10px] text-[#78869a]">Deliver to</small><strong className="text-xs text-[#1d2c43]">United States</strong></div><ChevronDown size={14} /></div>
-      <form className="flex h-11 flex-1 overflow-hidden rounded-md border-2 border-brand max-[640px]:order-5 max-[640px]:h-[41px] max-[640px]:basis-full" onSubmit={(e) => { e.preventDefault(); scrollTo("products"); }}>
+      <form className="flex h-11 flex-1 overflow-hidden rounded-xl border-2 border-brand shadow-sm focus-within:shadow-primary max-[640px]:order-5 max-[640px]:h-[41px] max-[640px]:basis-full" onSubmit={(e) => { e.preventDefault(); scrollTo("products"); }}>
         <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find products…" aria-label="Search products" className="h-full flex-1 rounded-none border-0 px-3.5 focus-visible:ring-0" />
         <button aria-label="Search" className="grid w-[54px] place-items-center border-0 bg-brand text-white transition-colors hover:bg-brand-deep"><Search size={20} /></button>
       </form>
@@ -188,7 +188,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     </nav>
 
     <div className="mx-auto grid max-w-store grid-cols-[230px_minmax(0,1fr)] gap-7 px-8 max-[900px]:grid-cols-1 max-[900px]:gap-0 max-[900px]:px-5 max-[640px]:px-3">
-      <aside className="sticky top-4 h-fit self-start rounded-xl border border-brand-line bg-white p-[18px_14px] max-[900px]:hidden" aria-label="Product categories">
+      <aside className="sticky top-[104px] h-fit self-start rounded-[14px] border border-brand-line bg-white p-[18px_14px] shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[900px]:hidden" aria-label="Product categories">
         <h2 className="mb-3 font-display text-[15px] font-extrabold tracking-normal text-[#142a4c]">Shop by category</h2>
         <ul className="m-0 list-none p-0">
           {SIDEBAR_CATEGORIES.map((c) => (
@@ -207,7 +207,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       </aside>
 
       <div className="min-w-0">
-        <section className="relative mt-7 grid min-h-[385px] grid-cols-2 overflow-hidden rounded-[17px] bg-gradient-to-br from-[#f0f6ff] via-[#f7faff] to-[#e8f1ff] px-[66px] py-[45px] max-[900px]:px-[35px] max-[900px]:py-[35px] max-[900px]:grid-cols-[1fr_0.8fr] max-[640px]:mx-0 max-[640px]:mt-4 max-[640px]:block max-[640px]:min-h-[510px] max-[640px]:px-[22px] max-[640px]:py-[27px]">
+        <section className="relative mt-7 grid min-h-[385px] grid-cols-2 overflow-hidden rounded-[20px] border border-[#dbe7fb] bg-gradient-to-br from-[#f0f6ff] via-[#f7faff] to-[#e8f1ff] px-[66px] py-[45px] shadow-[0_18px_45px_rgba(23,63,112,0.08)] max-[900px]:px-[35px] max-[900px]:py-[35px] max-[900px]:grid-cols-[1fr_0.8fr] max-[640px]:mx-0 max-[640px]:mt-4 max-[640px]:block max-[640px]:min-h-[510px] max-[640px]:px-[22px] max-[640px]:py-[27px]">
           <div className="relative z-[1]">
             <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]"><Sparkles size={15} /> NED SPEND COLLECTION</div>
             <h1 className="my-[18px] font-display text-[52px] font-extrabold leading-[1.08] tracking-[-2px] text-[#142a4c] max-[900px]:text-[43px] max-[640px]:text-[42px]">Discover More.<br /><em className="not-italic text-brand">Spend Less.</em></h1>
@@ -222,7 +222,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           </div>
         </section>
 
-        <section className="mx-auto mb-[58px] mt-[22px] grid grid-cols-3 rounded-[10px] border border-brand-line px-[30px] py-[19px] max-[640px]:mx-3 max-[640px]:mb-[42px] max-[640px]:mt-[14px] max-[640px]:grid-cols-1 max-[640px]:px-[17px] max-[640px]:py-2">
+        <section className="mx-auto mb-[58px] mt-[22px] grid grid-cols-3 rounded-[14px] border border-brand-line bg-white px-[30px] py-[19px] shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[640px]:mx-3 max-[640px]:mb-[42px] max-[640px]:mt-[14px] max-[640px]:grid-cols-1 max-[640px]:px-[17px] max-[640px]:py-2">
           <div className="flex items-center justify-center gap-3 border-r border-brand-line text-brand max-[640px]:justify-start max-[640px]:border-b max-[640px]:border-r-0 max-[640px]:py-3"><Truck /><span><b className="block text-xs text-[#263d5c]">Delivery updates</b><small className="mt-1 block text-[10px] text-[#8490a1]">Follow your order journey</small></span></div>
           <div className="flex items-center justify-center gap-3 border-r border-brand-line text-brand max-[640px]:justify-start max-[640px]:border-b max-[640px]:border-r-0 max-[640px]:py-3"><ShieldCheck /><span><b className="block text-xs text-[#263d5c]">Shopping with confidence</b><small className="mt-1 block text-[10px] text-[#8490a1]">Support when you need it</small></span></div>
           <div className="flex items-center justify-center gap-3 text-brand max-[640px]:justify-start max-[640px]:py-3"><Headphones /><span><b className="block text-xs text-[#263d5c]">Here to help</b><small className="mt-1 block text-[10px] text-[#8490a1]">Customer support is coming</small></span></div>
@@ -275,7 +275,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
             {filtered.filter(isInStock).map(productCard)}
             {filtered.filter((p) => !isInStock(p)).map((p) => (
-              <article className="overflow-hidden rounded-[10px] border border-brand-line bg-white opacity-65" key={p.id}>
+              <article className="overflow-hidden rounded-[14px] border border-brand-line bg-white opacity-65 shadow-[0_1px_3px_rgba(26,63,112,0.05)]" key={p.id}>
                 <div className={`product-art ${p.tone}`}><span className="product-emoji">{p.emoji}</span></div>
                 <div className="p-3.5"><small className="text-[10px] text-[#8490a1]">{p.category}</small><h3 className="my-1.5 text-[13px] leading-snug text-[#25344c]"><Link className="product-link" href={`/product/${p.id}`}>{p.name}</Link></h3><p className="text-[11px] text-muted">Currently out of stock</p></div>
               </article>
@@ -286,7 +286,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       </div>
     </div>
 
-    <section className="mx-auto mb-[55px] flex max-w-store items-center justify-between rounded-[13px] bg-[#f1f6ff] px-[42px] py-[30px] max-[900px]:mx-5 max-[640px]:mx-3 max-[640px]:block max-[640px]:px-[23px] max-[640px]:py-[23px]"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]">A LITTLE MORE GOOD IN YOUR INBOX</span><h2 className="my-2 font-display text-2xl font-extrabold text-ink max-[640px]:text-[21px]">Deals, discoveries &amp; more.</h2><p className="m-0 text-xs text-muted">Stay in the loop as NED SPEND grows.</p></div><form className="flex w-[45%] gap-2 max-[640px]:mt-[18px] max-[640px]:w-full" onSubmit={(e) => { e.preventDefault(); showNotice("Thanks! Email sign-up will be connected soon."); }}><Input type="email" required placeholder="Enter your email address" className="h-[42px] flex-1" /><Button>Join us</Button></form></section>
+    <section className="mx-auto mb-[55px] flex max-w-store items-center justify-between rounded-[16px] border border-[#dbe7fb] bg-[#f1f6ff] px-[42px] py-[30px] shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[900px]:mx-5 max-[640px]:mx-3 max-[640px]:block max-[640px]:px-[23px] max-[640px]:py-[23px]"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]">A LITTLE MORE GOOD IN YOUR INBOX</span><h2 className="my-2 font-display text-2xl font-extrabold text-ink max-[640px]:text-[21px]">Deals, discoveries &amp; more.</h2><p className="m-0 text-xs text-muted">Stay in the loop as NED SPEND grows.</p></div><form className="flex w-[45%] gap-2 max-[640px]:mt-[18px] max-[640px]:w-full" onSubmit={(e) => { e.preventDefault(); showNotice("Thanks! Email sign-up will be connected soon."); }}><Input type="email" required placeholder="Enter your email address" className="h-[42px] flex-1" /><Button>Join us</Button></form></section>
     <footer className="border-t border-brand-line px-[max(32px,calc((100%-1240px)/2))] py-[25px] max-[640px]:px-3.5 max-[640px]:py-5">
       <div className="flex flex-wrap justify-between gap-8 max-[640px]:gap-[18px]">
         <div className="flex items-center gap-2 text-[#164da9]">

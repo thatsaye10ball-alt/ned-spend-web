@@ -63,7 +63,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           Seed catalog — this is a sample listing from Dec 2026 research. Stock and delivery figures are estimates, not live supplier data, and checkout is not connected yet.
         </SeedBanner>
         <div className="mt-[18px] grid grid-cols-1 gap-9 max-[640px]:gap-[18px] md:grid-cols-2">
-          <div className={`product-art detail-art ${product.tone}`}>
+          <div className={`product-art detail-art ${product.tone} rounded-[16px] border border-brand-line shadow-[0_1px_3px_rgba(26,63,112,0.05)]`}>
             {product.tag && <span className="product-tag">{product.tag}</span>}
             <span className="product-emoji">{product.emoji}</span>
           </div>
@@ -73,9 +73,15 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               {product.name}
             </h1>
             <p className="text-[11px] leading-relaxed text-muted">{product.blurb}</p>
-            <div className="my-3 flex items-center gap-2">
-              <strong className="text-2xl font-bold text-[#172b4a]">${product.price.toFixed(2)}</strong>
-              <del className="text-[11px] text-[#9ba5b2]">${product.compareAtPrice.toFixed(2)}</del>
+            <div className="my-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+              <strong className="text-[28px] font-extrabold tracking-[-0.5px] text-[#172b4a]">${product.price.toFixed(2)}</strong>
+              <del className="text-sm text-[#9ba5b2]">${product.compareAtPrice.toFixed(2)}</del>
+              {product.compareAtPrice > product.price && (
+                <span className="rounded-full bg-[#e7f6ec] px-2.5 py-1 text-[11px] font-bold text-[#1d7a3a]">
+                  You save ${(product.compareAtPrice - product.price).toFixed(2)} (
+                  {Math.round(((product.compareAtPrice - product.price) / product.compareAtPrice) * 100)}% off)
+                </span>
+              )}
             </div>
             <StockBadge info={status} className="mb-2" />
             {status.status === "checking" && <FlagNote>⚠ {status.detail}</FlagNote>}
