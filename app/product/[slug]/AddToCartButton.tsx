@@ -12,6 +12,7 @@ import { useState } from "react";
 import { Plus, Minus, ShoppingCart } from "lucide-react";
 
 import { readCart, writeCart } from "../../../lib/cart";
+import { Button } from "../../../components/ui/button";
 
 export default function AddToCartButton({
   slug,
@@ -45,9 +46,9 @@ export default function AddToCartButton({
         </button>
         <span className="detail-line-total">${(price * qty).toFixed(2)}</span>
       </div>
-      <button className="primary full detail-add" onClick={add}>
+      <Button className="w-full" onClick={add}>
         <ShoppingCart size={18} /> Add to cart
-      </button>
+      </Button>
       {notice && <p className="detail-notice">{notice} <a href="/">View cart on the homepage →</a></p>}
     </div>
   );

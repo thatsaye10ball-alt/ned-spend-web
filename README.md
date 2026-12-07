@@ -24,8 +24,8 @@ A first customer-facing web storefront prototype using Next.js, React and TypeSc
 | Website | Next.js | Already in use (14.2.35) |
 | Programming | TypeScript | Already in use |
 | Design | Figma | Design reference only — no Figma file for NED SPEND yet |
-| Styling | Tailwind CSS | Not yet adopted — current styling is custom CSS in `app/globals.css`. Tailwind migration is the next styling milestone; not started in this pass (no mid-pass refactor) |
-| UI components | shadcn/ui | Not yet adopted — same note as Tailwind; migration is the next styling milestone |
+| Styling | Tailwind CSS 3.4 | ADOPTED 2026-12-07 — `tailwind.config.ts` (brand #247DE8 tokens), `postcss.config.js`, directives in `app/globals.css`. Homepage layout (header, nav, sidebar, hero, sections, product cards, newsletter, footer) uses Tailwind utilities; bespoke hero art, cart drawer, and detail/admin pages still use the custom CSS in `app/globals.css`, which stays as the underlying design system. |
+| UI components | shadcn/ui (hand-written, shadcn pattern) | ADOPTED 2026-12-07 — `components/ui/button.tsx`, `badge.tsx`, `input.tsx`, `card.tsx` + `lib/utils.ts` (`cn`). No shadcn CLI was run. Used in the homepage (add-to-cart, stock/discount badges, search, hero/newsletter CTAs), product detail add-to-cart, and sign-in. |
 | Database | Supabase PostgreSQL | Already in use — project ned-spend live, migrations 0001–0006 applied, seed data live (3 suppliers, 6 active products, 18 offers); storefront reads the live catalog |
 | Login | Supabase Auth | Gating built in this pass (`/admin/*` admin-only, `/seller/*` signed-in only, sign-in page at `/auth/sign-in`); no accounts exist yet |
 | Product images | Supabase Storage | Planned — needs setup; product images are emoji/placeholder art today |
@@ -129,7 +129,7 @@ This is a working frontend prototype, not a live marketplace yet. The 6 bundles 
 12. Deployment and launch — LAUNCH CHECKLIST WRITTEN, NOT EXECUTED. `docs/LAUNCH_CHECKLIST.md` has the full milestone-12 plan in order (Vercel, domain, security checks, test orders, gradual launch), each item marked ready / needs an account / needs user approval. Needs Vercel deploy, domain purchase (user approval + spend), security review (including the 0004 account tests), test orders, then gradual launch.
 
 ## Next engineering stages (after the roadmap above)
-1. Styling milestone (locked stack): migrate `app/globals.css` to Tailwind CSS + shadcn/ui. Do not start until the current build is verified — it is a styling-only pass, no behaviour change.
+1. ~~Styling milestone (locked stack)~~ — DONE 2026-12-07. Tailwind CSS 3.4 + shadcn-style components adopted (see the stack table). Remaining: migrate the remaining pages (category, checkout, seller, supplier, admin, orders) from custom classes to Tailwind utilities when they are next touched — styling-only, no behaviour change.
 2. Build seller onboarding and seller center. *(Seller center UI exists; onboarding + live seller records remain.)*
 3. Add marketplace payments/payouts with a supported provider and required verification.
 4. Build order placement to suppliers, tracking, refunds and returns.

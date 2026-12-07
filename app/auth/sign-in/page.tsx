@@ -9,6 +9,8 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
+import { Button } from "../../../components/ui/button";
+import { Input } from "../../../components/ui/input";
 import { useRouter, useSearchParams } from "next/navigation";
 import { supabase, isSupabaseConfigured } from "../../../lib/supabase";
 
@@ -78,9 +80,9 @@ function SignInForm() {
       {signedInAs ? (
         <>
           <p className="admin-note">Signed in as {signedInAs}.</p>
-          <button className="primary" onClick={signOut}>
+          <Button onClick={signOut}>
             Sign out
-          </button>
+          </Button>
         </>
       ) : (
         <>
@@ -92,7 +94,7 @@ function SignInForm() {
           <form className="form-grid" onSubmit={signIn}>
             <label className="form-field">
               Email
-              <input
+              <Input
                 type="email"
                 required
                 value={email}
@@ -102,7 +104,7 @@ function SignInForm() {
             </label>
             <label className="form-field">
               Password
-              <input
+              <Input
                 type="password"
                 required
                 value={password}
@@ -110,9 +112,9 @@ function SignInForm() {
                 placeholder="Your password"
               />
             </label>
-            <button className="primary" type="submit">
+            <Button type="submit">
               Sign in
-            </button>
+            </Button>
           </form>
           {error && <p className="admin-flag">⚠ {error}</p>}
         </>
