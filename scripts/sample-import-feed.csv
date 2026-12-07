@@ -1,0 +1,6 @@
+product_slug,supplier_name,supplier_sku,cost_cents,shipping_cents,delivery_days_min,delivery_days_max,stock_quantity,reliability_score,cancellation_rate,is_approved,supplier_product_id
+trunk-command-kit,Seed Supplier A,TRUNK-A-001,916,0,7,12,120,82,0.04,true,
+fur-free-home-kit,Seed Supplier C,FUR-C-001,890,80,2,4,220,95,0.01,true,
+seasonal-under-bed-storage-set,Seed Supplier B,UNDERBED-B-001,1150,150,8,14,4,67,0.13,true,
+closet-refresh-kit,Seed Supplier B,CLOSET-B-001,-5,100,9,14,3,70,0.10,false,
+no-such-product,Seed Supplier A,NOPE-001,100,0,1,2,10,80,0.01,true,

@@ -1,0 +1,54 @@
+// NED SPEND — add-to-cart button for product detail pages.
+//
+// Client component. The cart is shared with the homepage through
+// localStorage ("ned-spend-cart", a { slug: quantity } map) — the homepage
+// loads it on mount and saves it on change, so a product added here
+// shows up in the homepage cart drawer. No checkout is connected:
+// the cart is a shopping list only until Stripe/payments land.
+
+"use client";
+
+import { useState } from "react";
+import { Plus, Minus, ShoppingCart } from "lucide-react";
+
+import { readCart, writeCart } from "../../../lib/cart";
+
+export default function AddToCartButton({
+  slug,
+  name,
+  price,
+}: {
+  slug: string;
+  name: string;
+  price: number;
+}) {
+  const [qty, setQty] = useState(1);
+  const [notice, setNotice] = useState("");
+
+  const add = () => {
+    const cart = readCart();
+    cart[slug] = (cart[slug] ?? 0) + qty;
+    writeCart(cart);
+    setNotice(`Added ${qty} × ${name} to your cart.`);
+    setTimeout(() => setNotice(""), 3000);
+  };
+
+  return (
+    <div>
+      <div className="quantity detail-qty">
+        <button aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+          <Minus size={13} />
+        </button>
+        <span>{qty}</span>
+        <button aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(99, q + 1))}>
+          <Plus size={13} />
+        </button>
+        <span className="detail-line-total">${(price * qty).toFixed(2)}</span>
+      </div>
+      <button className="primary full detail-add" onClick={add}>
+        <ShoppingCart size={18} /> Add to cart
+      </button>
+      {notice && <p className="detail-notice">{notice} <a href="/">View cart on the homepage →</a></p>}
+    </div>
+  );
+}

@@ -1,0 +1,47 @@
+// NED SPEND — Supabase client helper.
+//
+// The site MUST build and run with no Supabase project connected: when
+// NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are absent
+// (no .env.local yet), `supabase` is null and callers fall back to the seed
+// catalog in lib/seed-catalog.ts. Nothing here ever needs a secret key —
+// the publishable key is safe to ship in the browser; never put a
+// service-role key in a NEXT_PUBLIC_ variable or commit .env.local.
+
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
+
+export const supabase: SupabaseClient | null = isSupabaseConfigured
+  ? createClient(supabaseUrl as string, supabasePublishableKey as string)
+  : null;
+
+export interface LiveProductRow {
+  id: string;
+  name: string;
+  slug: string;
+  price_cents: number;
+  compare_at_price_cents: number | null;
+  categories?: { name: string } | null;
+}
+
+/**
+ * Fetch active products from Supabase. Returns null when Supabase is not
+ * configured, when the query fails, or when the table is empty — in all
+ * those cases the caller keeps showing the seed catalog.
+ */
+export async function fetchActiveProducts(): Promise<LiveProductRow[] | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from("products")
+    .select("id, name, slug, price_cents, compare_at_price_cents, categories(name)")
+    .eq("status", "active");
+  if (error) {
+    console.warn("[NED SPEND] Supabase products fetch failed, using seed catalog:", error.message);
+    return null;
+  }
+  if (!data || data.length === 0) return null;
+  return data as unknown as LiveProductRow[];
+}
