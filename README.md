@@ -163,3 +163,8 @@ This is a working frontend prototype, not a live marketplace yet. The 6 bundles 
 6. Copy `.env.example` to `.env.local` and enter the project URL and publishable key from Supabase's Connect panel.
 7. Run `npm install`, then `npm run dev`, and open http://localhost:3000 — the storefront will load products from Supabase instead of the seed list.
 8. Never share secret keys or commit `.env.local` to Git.
+
+
+## Deploy note (2026-12-07)
+
+Vercel blocked the 2026-12-07 template-rebuild deploys (0ac2563, 87aaf08, de09283) because those commits were authored with nedspend689@gmail.com, which is not linked to any GitHub account. This commit is authored by the repo owner so Vercel deploys the same code. To avoid this, set the local git email to the GitHub account email: `git config user.email <GitHub account email>`.
