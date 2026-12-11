@@ -62,8 +62,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Truck, ShieldCheck, Headphones, X, Plus, Minus, ArrowRight, Sparkles, Package, Bookmark, Flame, Trophy, LifeBuoy, LayoutGrid, ShoppingBag, Lamp } from "lucide-react";
+import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Truck, ShieldCheck, X, Plus, Minus, ArrowRight, Package, Bookmark, LayoutGrid, ShoppingBag, Zap, BadgeCheck, RotateCcw } from "lucide-react";
 import { SEED_PRODUCTS } from "../lib/seed-catalog";
 import { getInventoryStatus, matchesQuery } from "../lib/catalog";
 import { readCart, MAX_CART_QTY } from "../lib/cart";
@@ -73,6 +72,7 @@ import { ProductCard, type ProductCardData } from "../components/product-card";
 import { SectionHeader } from "../components/section-header";
 import { BrandLogo } from "../components/brand-logo";
 import { CategoryArt, CategoryChip } from "../components/category-art";
+import { ProductArt } from "../components/product-art";
 import {
   DISPLAY_CATEGORIES,
   SIDEBAR_CATEGORIES,
@@ -209,8 +209,8 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   };
 
   return <main>
-    <div className="bg-gradient-to-r from-navy via-brand-dark to-brand py-2 text-center text-xs font-semibold tracking-wide text-white">NED SPEND <span className="px-2 text-white/50">•</span> Shop More. Spend Less. <span className="px-2 text-white/50">•</span> Supplier-direct deals, tracked delivery</div>
-    <header className="sticky top-0 z-20 flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-[max(32px,calc((100%-1240px)/2))] shadow-[0_2px_12px_rgba(23,63,112,0.05)] max-[900px]:gap-3.5 max-[900px]:px-5 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:gap-2.5 max-[640px]:px-3.5 max-[640px]:py-2.5">
+    <div className="bg-navy py-1.5 text-center text-[11px] font-semibold tracking-wide text-white">Shop More. Spend Less. <span className="px-1.5 text-white/40">|</span> Supplier-direct deals with tracked delivery</div>
+    <header className="sticky top-0 z-20 flex h-[72px] items-center gap-5 border-b border-brand-line bg-white px-[max(16px,calc((100%-1280px)/2))] max-[900px]:gap-3 max-[640px]:h-auto max-[640px]:min-h-[64px] max-[640px]:flex-wrap max-[640px]:gap-2 max-[640px]:px-3 max-[640px]:py-2">
       <button className="hidden items-center border-0 bg-transparent p-1.5 text-[#263d5c] max-[640px]:flex" aria-label="Open menu" onClick={() => setMobileMenu(!mobileMenu)}><Menu /></button>
       {/* Logo top left: teddy bear + wordmark, the only teddy bear on the page. */}
       <div className="mr-auto"><BrandLogo priority /></div>
@@ -232,7 +232,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
             {suggestions.map((p) => (
               <li key={p.id}>
                 <Link href={`/product/${p.id}`} className="flex items-center gap-3 rounded-[8px] px-2.5 py-2 text-left no-underline transition-colors hover:bg-brand-pale">
-                  <span className={`mini-art ${p.tone} !h-10 !w-10 shrink-0 !text-[19px]`} aria-hidden="true">{p.emoji}</span>
+                  <span className="h-10 w-12 shrink-0 overflow-hidden rounded-md border border-brand-line" aria-hidden="true"><ProductArt category={p.category} className="h-full w-full" /></span>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[13px] text-[#25344c]">{p.name}</b>
                     <small className="block text-[11px] text-muted">{p.category}</small>
@@ -252,13 +252,16 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     {/* Amazon-style menu bar: deep navy strip, icon links, and an
         All Categories dropdown panel with designed category chips. */}
     <div className="relative z-10">
-    <nav className={`flex min-h-12 items-center gap-1.5 bg-gradient-to-r from-navy via-[#123a6e] to-brand-dark px-[max(32px,calc((100%-1240px)/2))] text-[13px] font-semibold text-white shadow-[0_2px_10px_rgba(14,42,82,0.18)] max-[900px]:overflow-x-auto max-[900px]:px-3 ${mobileMenu ? "max-[640px]:flex max-[640px]:flex-wrap max-[640px]:gap-x-2 max-[640px]:gap-y-1 max-[640px]:px-3 max-[640px]:py-2" : "max-[640px]:hidden"}`} aria-label="Main navigation">
-      <button aria-expanded={categoriesOpen} className="flex shrink-0 items-center gap-2 rounded-full border-0 bg-white/12 px-3.5 py-1.5 font-extrabold text-white ring-1 ring-white/25 transition-all hover:bg-white/20 active:scale-[0.98]" onClick={() => setCategoriesOpen((o) => !o)}><LayoutGrid size={17} /> All Categories <ChevronDown size={14} className={`transition-transform ${categoriesOpen ? "rotate-180" : ""}`} /></button>
-      <button className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-white/90 transition-colors hover:bg-white/12 hover:text-white active:scale-[0.98]" onClick={() => scrollTo("deals")}><Flame size={16} className="text-[#ffb52e]" /> Hot Offers</button>
-      <button className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-white/90 transition-colors hover:bg-white/12 hover:text-white active:scale-[0.98]" onClick={() => scrollTo("new-arrivals")}><Sparkles size={16} className="text-[#7db8ff]" /> New Arrivals</button>
-      <button className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-white/90 transition-colors hover:bg-white/12 hover:text-white active:scale-[0.98]" onClick={() => scrollTo("best-sellers")}><Trophy size={16} className="text-[#ffb52e]" /> Best Sellers</button>
-      <button className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-white/90 transition-colors hover:bg-white/12 hover:text-white active:scale-[0.98]" onClick={() => showNotice("Help center is coming soon.")}><LifeBuoy size={16} className="text-[#7db8ff]" /> Help</button>
-      <span className="ml-auto hidden shrink-0 items-center gap-1.5 text-[11px] font-medium text-white/70 lg:flex"><Truck size={15} /> Supplier-direct delivery, tracked to your door</span>
+    <nav className={`flex min-h-[44px] items-center gap-1 border-b border-brand-line bg-white px-[max(16px,calc((100%-1280px)/2))] text-[13px] font-semibold text-ink max-[900px]:overflow-x-auto max-[900px]:px-3 ${mobileMenu ? "max-[640px]:flex max-[640px]:flex-wrap max-[640px]:gap-x-1 max-[640px]:px-3 max-[640px]:py-2" : "max-[640px]:hidden"}`} aria-label="Main navigation">
+      <button aria-expanded={categoriesOpen} className="flex shrink-0 items-center gap-2 self-stretch border-0 bg-brand px-4 font-bold text-white transition-colors hover:bg-brand-deep active:scale-[0.99]" onClick={() => setCategoriesOpen((o) => !o)}><LayoutGrid size={16} /> Browse Categories <ChevronDown size={14} className={`transition-transform ${categoriesOpen ? "rotate-180" : ""}`} /></button>
+      <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 text-brand-deep transition-colors hover:text-brand" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Home</button>
+      <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => scrollTo("products")}>Shop</button>
+      <button className="flex shrink-0 items-center gap-1 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => scrollTo("deals")}><Zap size={14} className="text-[#e62e04]" fill="#e62e04" /> Deals</button>
+      <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => scrollTo("new-arrivals")}>New Arrivals</button>
+      <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => scrollTo("best-sellers")}>Best Sellers</button>
+      <Link className="shrink-0 whitespace-nowrap px-3 py-2 text-ink no-underline transition-colors hover:text-brand-deep" href="/account/orders">Track Order</Link>
+      <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => showNotice("Contact support is coming soon.")}>Contact Us</button>
+      <span className="ml-auto hidden shrink-0 items-center gap-1.5 text-[11px] font-medium text-muted xl:flex"><Truck size={15} className="text-brand-deep" /> Supplier-direct delivery, tracked to your door</span>
     </nav>
     {categoriesOpen && (
       <div className="absolute inset-x-0 top-full border-b border-brand-line bg-white/98 shadow-lift backdrop-blur">
@@ -277,81 +280,91 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     )}
     </div>
 
-    <div className="mx-auto grid max-w-store grid-cols-[230px_minmax(0,1fr)] gap-7 px-8 max-[900px]:grid-cols-1 max-[900px]:gap-0 max-[900px]:px-5 max-[640px]:px-3">
-      <aside className="sticky top-[104px] h-fit self-start rounded-[14px] border border-brand-line bg-white p-[18px_14px] shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[900px]:hidden" aria-label="Product categories">
-        <h2 className="mb-3 font-display text-[15px] font-extrabold tracking-normal text-[#142a4c]">Shop by category</h2>
-        <ul className="m-0 list-none p-0">
+    <div className="mx-auto grid max-w-store grid-cols-[216px_minmax(0,1fr)] items-start gap-3 px-4 pb-4 pt-3 max-[900px]:grid-cols-1 max-[640px]:px-2">
+      <aside className="sticky top-[128px] overflow-hidden rounded-[10px] border border-brand-line bg-white max-[900px]:hidden" aria-label="Product categories">
+        <h2 className="m-0 flex items-center gap-2 bg-brand px-3.5 py-2.5 text-[13px] font-bold text-white"><Menu size={15} /> Browse Categories</h2>
+        <ul className="m-0 list-none p-1.5">
           {SIDEBAR_CATEGORIES.map((c) => (
             <li key={c.display}>
-              <button className={`flex w-full items-center gap-2 rounded-md border-0 px-2 py-2 text-left text-[13px] transition-colors active:scale-[0.99] ${category === c.supabase ? "bg-brand-soft font-bold text-brand" : "bg-transparent text-[#33445d] hover:bg-brand-pale hover:text-brand"}`} onClick={() => goToCategory(c.supabase)}>
-                <CategoryChip slug={DISPLAY_CATEGORIES.find((d) => d.supabase === c.supabase)?.slug ?? "car-accessories"} size={28} /> {c.display}
-                <span className="ml-auto text-[11px] text-[#8490a1]">{c.supabase === "All" ? products.length : products.filter((p) => p.category === c.supabase).length}</span>
+              <button className={`flex w-full items-center gap-2.5 rounded-md border-0 px-2 py-[7px] text-left text-[13px] transition-colors active:scale-[0.99] ${category === c.supabase ? "bg-brand-soft font-bold text-brand-deep" : "bg-transparent text-[#33445d] hover:bg-brand-pale hover:text-brand-deep"}`} onClick={() => goToCategory(c.supabase)}>
+                <CategoryChip slug={DISPLAY_CATEGORIES.find((d) => d.supabase === c.supabase)?.slug ?? "car-accessories"} size={26} /> {c.display}
+                <span className="ml-auto text-[11px] tabular-nums text-[#9aa7ba]">{c.supabase === "All" ? products.length : products.filter((p) => p.category === c.supabase).length}</span>
               </button>
             </li>
           ))}
         </ul>
-        <div className="mt-4 border-t border-brand-line pt-3.5 text-[11px] text-[#456184]">
-          <ShieldCheck size={16} /> <b>Secure shopping</b>
-          <p className="mt-1.5 leading-relaxed">Checkout will be enabled after payments are connected.</p>
+        <div className="border-t border-brand-line px-3.5 py-3 text-[11px] leading-relaxed text-muted">
+          <span className="flex items-center gap-1.5 font-bold text-ink"><ShieldCheck size={15} className="text-brand-deep" /> Secure shopping</span>
+          Checkout opens once payments are connected. No supplier order before payment is verified.
         </div>
       </aside>
 
-      <div className="min-w-0">
-        <section className="relative mt-7 grid min-h-[385px] grid-cols-2 overflow-hidden rounded-[24px] border border-[#dbe7fb] bg-gradient-to-br from-[#eaf3ff] via-[#f7faff] to-[#dbeafe] px-[66px] py-[45px] shadow-[0_18px_45px_rgba(23,63,112,0.10)] max-[900px]:px-[35px] max-[900px]:py-[35px] max-[900px]:grid-cols-[1fr_0.8fr] max-[640px]:mx-0 max-[640px]:mt-4 max-[640px]:block max-[640px]:min-h-[510px] max-[640px]:px-[22px] max-[640px]:py-[27px]">
-          <div className="relative z-[1]">
-            <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]"><Sparkles size={15} /> NED SPEND COLLECTION</div>
-            <h1 className="my-[18px] font-display text-[52px] font-extrabold leading-[1.08] tracking-[-2px] text-[#142a4c] max-[900px]:text-[43px] max-[640px]:text-[42px]">Discover More.<br /><em className="not-italic text-brand">Spend Less.</em></h1>
-            <p className="max-w-[440px] text-sm leading-relaxed text-[#5f6f85] max-[640px]:text-[13px]">Everyday finds and bundle deals from trusted suppliers, shipped direct to your door.{priceRange ? ` ${hasUnconfirmedStock ? "Catalog prices" : "In stock now"} from $${priceRange.min.toFixed(2)} to $${priceRange.max.toFixed(2)}.` : ""}</p>
-            <Button className="mt-3" onClick={() => scrollTo("products")}>Shop the collection <ArrowRight size={18} /></Button>
-            <div className="mt-[26px] flex gap-[23px] text-[11px] text-[#456184]"><span className="flex items-center gap-1.5"><ShieldCheck size={16} /> Secure shopping</span><span className="flex items-center gap-1.5"><Truck size={16} /> Order tracking</span></div>
-            {/* Shopco-style stat row — real catalog numbers only, no
-                invented counts: products in stock, departments with
-                products, and live deals. */}
-            <div className="mt-[26px] flex items-center gap-5 text-[#142a4c] max-[640px]:gap-3">
-              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{visibleProducts.length}</span><span className="mt-1 text-[11px] text-black/60">{hasUnconfirmedStock ? "Products in catalog" : "Products in stock"}</span></div>
-              <div className="h-10 w-px bg-black/10" aria-hidden="true" />
-              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{departments.filter((d) => d.count > 0).length}</span><span className="mt-1 text-[11px] text-black/60">Departments</span></div>
-              <div className="h-10 w-px bg-black/10" aria-hidden="true" />
-              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{deals.length}</span><span className="mt-1 text-[11px] text-black/60">Deals live now</span></div>
+      <div className="min-w-0"> 
+        {/* Hero — reference-template layout: copy left, real catalog
+            product tiles right, trust strip underneath. Prices and
+            discounts on the tiles are the catalog's own; illustration
+            tiles are labelled on the cards themselves. */}
+        <section className="overflow-hidden rounded-[10px] border border-brand-line bg-gradient-to-br from-[#eaf2fd] via-white to-[#dcebfb]">
+          <div className="grid grid-cols-[1.05fr_0.95fr] items-center gap-4 px-8 py-7 max-[900px]:px-5 max-[640px]:grid-cols-1 max-[640px]:px-4 max-[640px]:py-5">
+            <div>
+              <span className="text-[10px] font-extrabold uppercase tracking-[1.6px] text-brand-deep">Welcome to NED SPEND</span>
+              <h1 className="my-2 font-display text-[40px] font-extrabold leading-[1.08] tracking-[-1px] text-ink max-[900px]:text-[32px] max-[640px]:text-[30px]">Discover more.<br /><em className="not-italic text-brand-deep">Spend less.</em></h1>
+              <p className="m-0 max-w-[420px] text-[13px] leading-relaxed text-muted">Everyday finds and bundle deals from trusted suppliers, shipped direct to your door.{priceRange ? ` ${hasUnconfirmedStock ? "Catalog prices" : "In stock now"} from $${priceRange.min.toFixed(2)} to $${priceRange.max.toFixed(2)}.` : ""}</p>
+              <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                <Button onClick={() => scrollTo("products")}>Shop Now <ArrowRight size={16} /></Button>
+                <Button variant="outline" onClick={() => scrollTo("deals")}><Zap size={15} className="text-[#e62e04]" fill="#e62e04" /> Today&apos;s Deals</Button>
+              </div>
+              <div className="mt-5 flex items-center gap-5 text-ink">
+                <div className="flex flex-col"><span className="font-display text-[20px] font-extrabold leading-none">{visibleProducts.length}</span><span className="mt-0.5 text-[10.5px] text-muted">{hasUnconfirmedStock ? "Products in catalog" : "Products in stock"}</span></div>
+                <div className="h-8 w-px bg-ink/10" aria-hidden="true" />
+                <div className="flex flex-col"><span className="font-display text-[20px] font-extrabold leading-none">{departments.filter((d) => d.count > 0).length}</span><span className="mt-0.5 text-[10.5px] text-muted">Departments</span></div>
+                <div className="h-8 w-px bg-ink/10" aria-hidden="true" />
+                <div className="flex flex-col"><span className="font-display text-[20px] font-extrabold leading-none">{deals.length}</span><span className="mt-0.5 text-[10.5px] text-muted">Deals live now</span></div>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 items-end gap-2.5 max-[640px]:mt-1" aria-label="Featured products">
+              {(deals.length >= 3 ? deals : visibleProducts).slice(0, 3).map((p, i) => (
+                <Link key={p.id} href={`/product/${p.id}`} className={`group overflow-hidden rounded-[10px] border border-brand-line bg-white no-underline shadow-[0_8px_20px_rgba(20,36,58,0.10)] transition-transform hover:-translate-y-1 ${i === 1 ? "mb-5" : ""}`}>
+                  <span className="relative block aspect-[4/3] overflow-hidden">
+                    <ProductArt category={p.category} className="h-full w-full transition-transform duration-500 group-hover:scale-105" />
+                    {discountPercent(p) >= 1 && <span className="absolute left-0 top-1.5 rounded-r-full bg-[#e62e04] py-0.5 pl-1.5 pr-2 text-[10px] font-extrabold text-white">-{discountPercent(p)}%</span>}
+                  </span>
+                  <span className="block px-2 py-1.5">
+                    <span className="block truncate text-[11px] font-medium text-ink">{p.name}</span>
+                    <span className="text-[15px] font-extrabold tabular-nums text-[#e62e04]">${p.price.toFixed(2)}</span>
+                    {discountPercent(p) >= 1 && <del className="ml-1 text-[10px] tabular-nums text-[#9ba5b2]">${p.oldPrice.toFixed(2)}</del>}
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
-          <div className="hero-art" aria-hidden="true">
-            <div className="art-dots absolute inset-0 opacity-30" />
-            <div className="circle circle-one"></div><div className="circle circle-two"></div>
-            <div className="deal-card">
-              <span>FIND YOUR<br />NEXT FAVORITE</span>
-              <span className="grid h-[92px] w-[92px] place-items-center self-center overflow-hidden rounded-[20px] bg-white shadow-[0_10px_24px_rgba(0,0,0,0.18)]">
-                <Image src="/ned-spend-logo.png" alt="" width={92} height={92} className="h-full w-full object-cover" />
-              </span>
-              <strong>Everyday<br />discoveries</strong><small>SHOP NED SPEND</small>
-            </div>
-            <div className="float-item float-headphones"><Headphones size={30} strokeWidth={1.8} /></div>
-            <div className="float-item float-bag"><ShoppingBag size={30} strokeWidth={1.8} /></div>
-            <div className="float-item float-lamp"><Lamp size={30} strokeWidth={1.8} /></div>
+          {/* Trust strip — honest versions only. */}
+          <div className="grid grid-cols-4 divide-x divide-brand-line border-t border-brand-line bg-white max-[640px]:grid-cols-2 max-[640px]:divide-x-0">
+            {[
+              { icon: <Truck size={20} />, title: "Tracked delivery", sub: "Supplier ships direct, tracking in your account" },
+              { icon: <ShieldCheck size={20} />, title: "Secure shopping", sub: "Checkout opens once payments are connected" },
+              { icon: <Package size={20} />, title: "No payment, no order", sub: "Suppliers are contacted only after payment verifies" },
+              { icon: <RotateCcw size={20} />, title: "Returns", sub: "Policy published before launch" },
+            ].map((f) => (
+              <div key={f.title} className="flex items-center gap-2.5 px-4 py-3 max-[640px]:border-t max-[640px]:border-brand-line">
+                <span className="shrink-0 text-brand-deep">{f.icon}</span>
+                <span className="min-w-0"><b className="block text-[12px] text-ink">{f.title}</b><small className="block truncate text-[10.5px] text-muted max-[900px]:whitespace-normal">{f.sub}</small></span>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* OneStopShop-style feature banners: three honest service
-            cards — delivery updates, secure shopping, help. No invented
-            promises: support and tracking are labelled as coming. */}
-        <section className="mx-auto mb-[58px] mt-[22px] grid grid-cols-3 gap-4 max-[640px]:mx-3 max-[640px]:mb-[42px] max-[640px]:mt-[14px] max-[640px]:grid-cols-1">
-          {[
-            { icon: <Truck size={28} />, title: "Delivery updates", sub: "Follow your order journey" },
-            { icon: <ShieldCheck size={28} />, title: "Shopping with confidence", sub: "Secure shopping — checkout opens once payments are connected" },
-            { icon: <Headphones size={28} />, title: "Here to help", sub: "Customer support is coming" },
-          ].map((f) => (
-            <div key={f.title} className="flex items-center gap-4 rounded-[18px] border border-brand-line bg-white p-5 shadow-soft transition-all hover:-translate-y-0.5 hover:shadow-lift">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-brand to-brand-dark text-white shadow-primary">{f.icon}</span>
-              <span><b className="block text-[13px] text-[#263d5c]">{f.title}</b><small className="mt-1 block text-[11px] leading-relaxed text-[#8490a1]">{f.sub}</small></span>
-            </div>
-          ))}
-        </section>
+        {/* Commitments strip — what NED SPEND will not fake. */}
+        <div className="mt-3 flex items-center gap-2 rounded-[8px] bg-[#0a7d42] px-3.5 py-2 text-[12px] font-bold text-white">
+          <BadgeCheck size={16} className="shrink-0" />
+          <span className="truncate">NED SPEND Commitments</span>
+          <span className="ml-auto hidden text-[11px] font-medium text-white/90 sm:block">Genuine discounts · No fake reviews · Tracked orders</span>
+        </div>
 
-        {/* Quick discovery — Temu-style deal chips. Every chip filters
-            or scrolls using real catalog data; no fake trending terms. */}
-        <nav className="mb-10 flex gap-2 overflow-x-auto pb-1" aria-label="Quick discovery">
+        {/* Quick discovery chips — real catalog filters only. */}
+        <nav className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-0.5" aria-label="Quick discovery">
           {[
-            { label: "🔥 Today's Deals", action: () => scrollTo("deals") },
+            { label: "Today's Deals", action: () => scrollTo("deals") },
             { label: "Under $35", action: () => { setPriceBand("under35"); scrollTo("products"); } },
             { label: "$35–$50 deals", action: () => { setPriceBand("35to50"); scrollTo("products"); } },
             { label: "Home & Kitchen", action: () => goToCategory("Home & Kitchen") },
@@ -359,103 +372,77 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
             { label: "Car Accessories", action: () => goToCategory("Car Accessories") },
             { label: "New Arrivals", action: () => scrollTo("new-arrivals") },
           ].map((chip) => (
-            <button key={chip.label} onClick={chip.action} className="shrink-0 rounded-full border border-[#c3d6f7] bg-white px-4 py-2 text-xs font-bold text-[#1769C2] shadow-sm transition-all hover:border-brand hover:bg-brand-pale active:scale-[0.97]">{chip.label}</button>
+            <button key={chip.label} onClick={chip.action} className="shrink-0 rounded-full border border-brand-line bg-white px-3.5 py-1.5 text-[12px] font-bold text-brand-deep transition-all hover:border-brand hover:bg-brand-pale active:scale-[0.97]">{chip.label}</button>
           ))}
         </nav>
 
-        {/* How it works — the supplier-direct model, stated honestly:
-            you order, payment is verified first, then the supplier
-            ships direct to you, and tracking follows the order. No
-            promise the business cannot keep: no supplier is contacted
-            until payment is verified, and delivery times are the
-            supplier's own estimates shown on each product. */}
-        <section className="mb-12 rounded-[16px] border border-brand-line bg-white p-6 shadow-[0_1px_3px_rgba(26,63,112,0.05)]" aria-label="How NED SPEND works">
-          <h2 className="m-0 text-center font-display text-[22px] font-extrabold text-[#142a4c]">How NED SPEND works</h2>
-          <p className="mx-auto mt-1 max-w-[560px] text-center text-xs leading-relaxed text-muted">
-            A supplier-direct marketplace — NED SPEND takes your order, the supplier handles the product, packing and shipping.
-          </p>
-          <div className="mt-5 grid grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[640px]:grid-cols-1">
-            {[
-              { step: "1", icon: <ShoppingCart size={22} />, title: "You order", sub: "Pick a bundle and check out — your cart is a shopping list until payments are connected." },
-              { step: "2", icon: <ShieldCheck size={22} />, title: "Payment is verified", sub: "No supplier is contacted until your payment is confirmed. No charge, no supplier order before then." },
-              { step: "3", icon: <Truck size={22} />, title: "Supplier ships direct", sub: "The best eligible supplier packs and ships your order straight to your door." },
-              { step: "4", icon: <Package size={22} />, title: "Tracking to you", sub: "Follow your order from your account page, with delivery updates as the carrier reports them." },
-            ].map((s) => (
-              <div key={s.step} className="relative rounded-[12px] border border-brand-line bg-brand-pale p-4">
-                <span className="absolute right-3 top-3 grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] font-extrabold text-white">{s.step}</span>
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-brand shadow-[0_1px_3px_rgba(26,63,112,0.08)]">{s.icon}</span>
-                <b className="mt-3 block text-[13px] text-[#142a4c]">{s.title}</b>
-                <p className="m-0 mt-1 text-[11px] leading-relaxed text-muted">{s.sub}</p>
-              </div>
-            ))}
-          </div>
+        <section className="mt-3 rounded-[10px] border border-brand-line bg-white p-4 max-[640px]:p-3" id="deals">
+          <SectionHeader accent={<Zap size={19} className="text-[#e62e04]" fill="#e62e04" />} title="Lightning Deals" sub={biggestSaving > 0 ? `Genuine discounts only — save up to $${biggestSaving.toFixed(2)} vs compare-at price. No countdowns, no fake scarcity.` : "Genuine discounts only — compare-at price above the selling price."} viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
+          {deals.length > 0 ? <div className="scroll-row mt-3 grid grid-cols-4 gap-3 max-[900px]:grid-cols-3">{deals.map(productCard)}</div> : <div className="mt-6 rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center"><p className="m-0 font-display text-[17px] font-extrabold text-[#142a4c]">No deals right now</p><p className="mx-auto mt-1.5 max-w-[420px] text-xs leading-relaxed text-muted">Deals appear here when a product has a compare-at price above its selling price — no invented discounts.</p></div>}
         </section>
 
-        <section className="mb-12" id="deals">
-          <SectionHeader eyebrow="Deals & Offers" title="Today's Deals" sub={biggestSaving > 0 ? `Genuine discounts only — save up to $${biggestSaving.toFixed(2)} vs compare-at price.` : "Genuine discounts only — compare-at price above the selling price."} viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
-          {deals.length > 0 ? <div className="scroll-row mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <div className="mt-6 rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center"><p className="m-0 font-display text-[17px] font-extrabold text-[#142a4c]">No deals right now</p><p className="mx-auto mt-1.5 max-w-[420px] text-xs leading-relaxed text-muted">Deals appear here when a product has a compare-at price above its selling price — no invented discounts.</p></div>}
-        </section>
-
-        <section className="mb-12" id="departments">
-          <SectionHeader eyebrow="Popular Departments" title="Popular Departments" sub="Browse by department — counts are live from the catalog." />
-          <div className="mt-6 grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-2">
+        <section className="mt-3 rounded-[10px] border border-brand-line bg-white p-4 max-[640px]:p-3" id="departments">
+          <SectionHeader title="Shop by Category" sub="Browse by department — counts are live from the catalog." />
+          <div className="mt-3 grid grid-cols-4 gap-3 max-[640px]:grid-cols-4 max-[640px]:gap-2">
             {departments.map((d) => (
-              <Link key={d.display} className="group overflow-hidden rounded-[18px] border border-brand-line bg-white text-left no-underline shadow-soft transition-all hover:-translate-y-1 hover:border-[#8ab3f5] hover:shadow-lift active:translate-y-0" href={`/category/${d.slug}`}>
-                <CategoryArt slug={d.slug} iconSize={40} className="h-28 w-full" />
-                <span className="flex items-center justify-between gap-2 px-4 py-3">
-                  <span>
-                    <b className="block text-[13px] text-[#25344c]">{d.display}</b>
-                    <small className="text-[11px] text-[#8490a1]">{d.count === 0 ? "No products yet" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
-                  </span>
-                  <ArrowRight size={16} className="shrink-0 text-brand transition-transform group-hover:translate-x-0.5" />
+              <Link key={d.display} className="group overflow-hidden rounded-[10px] border border-brand-line bg-white text-center no-underline transition-all hover:-translate-y-0.5 hover:border-[#b9d2f2] hover:shadow-[0_10px_24px_rgba(20,36,58,0.10)]" href={`/category/${d.slug}`}>
+                <CategoryArt slug={d.slug} className="h-28 w-full max-[640px]:h-16" />
+                <span className="block px-2 py-2">
+                  <b className="block truncate text-[12.5px] text-ink max-[640px]:text-[11px]">{d.display}</b>
+                  <small className="text-[10.5px] text-muted">{d.count === 0 ? "Coming soon" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
                 </span>
               </Link>
             ))}
           </div>
         </section>
 
-        <section className="mb-12" id="new-arrivals">
-          <SectionHeader eyebrow="New Arrivals" title="New Arrivals" sub="Recently imported supplier products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${newArrivals.length} products`} />
-          <p className="mb-[18px] rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">Seed ordering — no arrival dates exist yet, so this lists the catalog in reverse order. Real recency needs an import date per product.</p>
-          <div className="scroll-row grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{newArrivals.map(productCard)}</div>
+        <section className="mt-3 rounded-[10px] border border-brand-line bg-white p-4 max-[640px]:p-3" id="new-arrivals">
+          <SectionHeader title="New Arrivals" sub="Recently imported supplier products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${newArrivals.length} products`} />
+          <p className="mb-2 mt-1 text-[11px] text-muted">No arrival dates yet — listed in reverse catalog order until import dates exist.</p>
+          <div className="scroll-row grid grid-cols-4 gap-3 max-[900px]:grid-cols-3">{newArrivals.map(productCard)}</div>
         </section>
 
-        <section className="mb-12" id="best-sellers">
-          <SectionHeader eyebrow="Best Sellers" title="Best Sellers" sub="Highest-selling products." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${bestSellers.length} products`} />
-          <p className="mb-[18px] rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">Seed ordering — no sales data exists yet, so this is sorted by available stock, highest first, not by sales. Real best-seller ranking needs order data.</p>
-          <div className="scroll-row grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{bestSellers.map(productCard)}</div>
+        <section className="mt-3 rounded-[10px] border border-brand-line bg-white p-4 max-[640px]:p-3" id="best-sellers">
+          <SectionHeader title="Best Sellers" sub="No sales data yet — sorted by availability until real orders exist." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${bestSellers.length} products`} />
+          
+          <div className="scroll-row grid grid-cols-4 gap-3 max-[900px]:grid-cols-3">{bestSellers.map(productCard)}</div>
         </section>
 
-        <section className="mb-12" id="collections">
-          <SectionHeader eyebrow="Featured Collections" title="Featured Collections" sub="Curated product groups from the catalog." />
-          {/* Vercel Commerce three-item grid pattern: one large tile
-              plus two half tiles, instead of three equal cards. */}
-          <div className="mt-6 grid grid-cols-1 gap-3.5 md:grid-cols-3 md:grid-rows-2">
-            {collections.map((c, i) => (
-              <button
-                key={c.name}
-                className={`group relative flex flex-col justify-end overflow-hidden rounded-[20px] border-0 p-0 text-left shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift ${i === 0 ? "min-h-[260px] md:col-span-2 md:row-span-2" : "min-h-[160px]"}`}
-                onClick={() => goToCategory(c.category)}
-              >
-                <CategoryArt slug={c.slug} iconSize={i === 0 ? 84 : 48} className="absolute inset-0 h-full w-full" />
-                <span className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" aria-hidden="true" />
-                <span className={`relative flex flex-col gap-1 ${i === 0 ? "p-7" : "p-5"}`}>
-                  <b className={i === 0 ? "font-display text-[26px] font-extrabold text-white" : "font-display text-[17px] font-extrabold text-white"}>{c.name}</b>
-                  <span className="text-xs leading-relaxed text-white/85">{c.blurb}</span>
-                  <small className="mt-1 inline-flex w-fit items-center gap-1 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-[#0b4cb8]">
-                    {c.items.length === 0 ? "No products yet" : `Shop ${c.items.length} product${c.items.length === 1 ? "" : "s"}`} <ArrowRight size={12} />
-                  </small>
+        <section className="mt-3 rounded-[10px] border border-brand-line bg-white p-4 max-[640px]:p-3" id="collections">
+          <SectionHeader title="Featured Collections" sub="Curated product groups from the catalog." />
+          <div className="mt-3 grid grid-cols-3 gap-3 max-[640px]:grid-cols-1">
+            {collections.map((c) => (
+              <button key={c.name} className="group overflow-hidden rounded-[10px] border border-brand-line bg-white p-0 text-left transition-all hover:-translate-y-0.5 hover:border-[#b9d2f2] hover:shadow-[0_10px_24px_rgba(20,36,58,0.10)]" onClick={() => goToCategory(c.category)}>
+                <CategoryArt slug={c.slug} className="h-36 w-full max-[640px]:h-28" />
+                <span className="block px-3.5 py-3">
+                  <b className="flex items-center justify-between font-display text-[15px] font-extrabold text-ink">{c.name} <ArrowRight size={15} className="text-brand-deep transition-transform group-hover:translate-x-0.5" /></b>
+                  <span className="mt-0.5 block text-[12px] leading-relaxed text-muted">{c.blurb}</span>
+                  <small className="mt-1.5 block text-[11px] font-bold text-brand-deep">{c.items.length === 0 ? "No products yet" : `Shop ${c.items.length} product${c.items.length === 1 ? "" : "s"}`}</small>
                 </span>
               </button>
             ))}
           </div>
+          {/* How it works — compact, honest supplier-direct steps. */}
+          <div className="mt-4 grid grid-cols-4 gap-3 border-t border-brand-line pt-3.5 max-[900px]:grid-cols-2">
+            {[
+              { icon: <ShoppingCart size={17} />, title: "1. You order", sub: "Cart is a shopping list until payments connect." },
+              { icon: <ShieldCheck size={17} />, title: "2. Payment verified", sub: "No supplier contacted before payment confirms." },
+              { icon: <Truck size={17} />, title: "3. Supplier ships direct", sub: "Best eligible supplier packs and ships to you." },
+              { icon: <Package size={17} />, title: "4. Tracking to you", sub: "Delivery updates in your account." },
+            ].map((s) => (
+              <div key={s.title} className="flex gap-2.5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-deep">{s.icon}</span>
+                <span><b className="block text-[12px] text-ink">{s.title}</b><small className="block text-[11px] leading-snug text-muted">{s.sub}</small></span>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <section className="mb-12" id="products">
-          <SectionHeader eyebrow="The Ned Spend Edit" title="Find something you love" sub="Explore popular picks across our favorite categories." count={`${filtered.length} products`} />
-          {!liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</p>}
-          {liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.{hasUnconfirmedStock ? " Supplier stock sync is stale, so availability is being confirmed — products stay listed, checkout stays off until stock and payments are verified." : ""}</p>}
-          <div className="flex gap-2.5 overflow-auto py-[23px]">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs transition-all active:scale-[0.97] ${category === c.supabase ? "border-brand bg-brand font-bold text-white shadow-primary" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}>{"slug" in c ? <CategoryChip slug={c.slug} size={24} /> : <LayoutGrid size={15} />}{c.display}</button>)}</div>
+        <section className="mt-3 rounded-[10px] border border-brand-line bg-white p-4 max-[640px]:p-3" id="products">
+          <SectionHeader title="Explore Your Interests" sub="Popular picks across our favorite categories." count={`${filtered.length} products`} />
+          {!liveCatalog && <p className="mt-2 rounded-md border border-[#f5d98a] bg-[#fff8e6] px-3 py-2 text-[11px] leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</p>}
+          {liveCatalog && <p className="mt-2 rounded-md border border-[#f5d98a] bg-[#fff8e6] px-3 py-2 text-[11px] leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.{hasUnconfirmedStock ? " Supplier stock sync is stale, so availability is being confirmed — products stay listed, checkout stays off until stock and payments are verified." : ""}</p>}
+          <div className="no-scrollbar flex gap-2 overflow-x-auto py-3">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs transition-all active:scale-[0.97] ${category === c.supabase ? "border-brand bg-brand font-bold text-white shadow-primary" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}>{"slug" in c ? <CategoryChip slug={c.slug} size={24} /> : <LayoutGrid size={15} />}{c.display}</button>)}</div>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {([
               ["all", "All prices"],
@@ -474,7 +461,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
               </select>
             </label>
           </div>
-          <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
+          <div className="grid grid-cols-4 gap-3 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2">
             {filtered.map(productCard)}
             {filtered.length === 0 && (
               <div className="col-span-full rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center">
@@ -488,8 +475,8 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       </div>
     </div>
 
-    <section className="mx-auto mb-[55px] flex max-w-store items-center justify-between rounded-[16px] border border-[#dbe7fb] bg-[#f1f6ff] px-[42px] py-[30px] shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[900px]:mx-5 max-[640px]:mx-3 max-[640px]:block max-[640px]:px-[23px] max-[640px]:py-[23px]"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]">A LITTLE MORE GOOD IN YOUR INBOX</span><h2 className="my-2 font-display text-2xl font-extrabold text-ink max-[640px]:text-[21px]">Deals, discoveries &amp; more.</h2><p className="m-0 text-xs text-muted">Stay in the loop as NED SPEND grows.</p></div><form className="flex w-[45%] gap-2 max-[640px]:mt-[18px] max-[640px]:w-full" onSubmit={(e) => { e.preventDefault(); showNotice("Thanks! Email sign-up will be connected soon."); }}><Input type="email" required placeholder="Enter your email address" className="h-[42px] flex-1" /><Button>Join us</Button></form></section>
-    <footer className="bg-gradient-to-b from-navy to-[#0a1f3f] px-[max(32px,calc((100%-1240px)/2))] py-10 text-white max-[640px]:px-4 max-[640px]:py-8">
+    <section className="mx-auto mb-4 flex max-w-store items-center justify-between gap-4 rounded-[10px] border border-brand-line bg-white px-6 py-5 max-[900px]:mx-4 max-[640px]:mx-2 max-[640px]:block max-[640px]:px-4"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand-deep">Deals in your inbox</span><h2 className="my-1 font-display text-[20px] font-extrabold text-ink">Deals, discoveries &amp; more.</h2><p className="m-0 text-[12px] text-muted">Stay in the loop as NED SPEND grows.</p></div><form className="flex w-[42%] gap-2 max-[640px]:mt-3 max-[640px]:w-full" onSubmit={(e) => { e.preventDefault(); showNotice("Thanks! Email sign-up will be connected soon."); }}><Input type="email" required placeholder="Enter your email address" className="h-[42px] flex-1" /><Button>Join us</Button></form></section>
+    <footer className="bg-gradient-to-b from-navy to-[#0a1f3f] px-[max(32px,calc((100%-1280px)/2))] py-10 text-white max-[640px]:px-4 max-[640px]:py-8">
       <div className="flex flex-wrap justify-between gap-8 max-[640px]:gap-[18px]">
         <div className="max-w-[260px]">
           <BrandLogo variant="footer" dark />
@@ -503,8 +490,8 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     </footer>
     {notice && <div className="fixed bottom-[76px] left-1/2 z-40 max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-center text-xs text-white shadow-lg md:bottom-6">{notice}</div>}
     {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><small>YOUR CART</small><h2>My Cart ({count})</h2></div><button className="icon-btn" aria-label="Close cart" onClick={() => setCartOpen(false)}><X /></button></div>
-      {count === 0 ? <div className="empty-cart"><span>🛍️</span><h3>Your cart is waiting</h3><p>Add something you love and it will show up here.</p><Button onClick={() => setCartOpen(false)}>Continue shopping</Button></div> : <>
-        <div className="cart-items">{products.filter((p) => cart[p.id] > 0).map((p) => <div className="cart-item" key={p.id}><div className={`mini-art ${p.tone}`}>{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><strong>${p.price.toFixed(2)}</strong><div className="quantity"><button aria-label={`Decrease quantity of ${p.name}`} onClick={() => change(p.id, -1)}><Minus size={13} /></button><span className="tabular-nums">{cart[p.id]}</span><button aria-label={`Increase quantity of ${p.name}`} onClick={() => change(p.id, 1)}><Plus size={13} /></button></div></div><button className="remove" onClick={() => setCart((c) => ({ ...c, [p.id]: 0 }))}>Remove</button></div>)}</div>
+      {count === 0 ? <div className="empty-cart"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-soft text-brand-deep"><ShoppingBag size={30} /></span><h3>Your cart is waiting</h3><p>Add something you love and it will show up here.</p><Button onClick={() => setCartOpen(false)}>Continue shopping</Button></div> : <>
+        <div className="cart-items">{products.filter((p) => cart[p.id] > 0).map((p) => <div className="cart-item" key={p.id}><div className="h-[52px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-brand-line"><ProductArt category={p.category} className="h-full w-full" /></div><div className="cart-desc"><b>{p.name}</b><strong>${p.price.toFixed(2)}</strong><div className="quantity"><button aria-label={`Decrease quantity of ${p.name}`} onClick={() => change(p.id, -1)}><Minus size={13} /></button><span className="tabular-nums">{cart[p.id]}</span><button aria-label={`Increase quantity of ${p.name}`} onClick={() => change(p.id, 1)}><Plus size={13} /></button></div></div><button className="remove" onClick={() => setCart((c) => ({ ...c, [p.id]: 0 }))}>Remove</button></div>)}</div>
         <div className="cart-summary"><div><span>Subtotal</span><b>${subtotal.toFixed(2)}</b></div><small>Shipping, taxes and payment options will be calculated at checkout.</small><Link className="primary full" href="/checkout">Continue to checkout</Link></div></>}
     </aside></div>}
   </main>;

@@ -1,12 +1,10 @@
 // NED SPEND — section header.
 //
-// Shopco's ProductListSec pattern (mohammadoftadeh/next-ecommerce-
-// shopco): a centered eyebrow, a big display title, a short subline,
-// and a pill "View all" button. Used by the homepage sections so
-// every shopping section reads the same way. The title is centered
-// like Shopco's; the section order on the homepage is unchanged.
+// Real-retail pattern (reference template + Temu/Amazon density):
+// left-aligned bold title with a short subline, count pill, and a
+// "View all ›" link on the right. No centered marketing headers.
 
-import { cn } from "../lib/utils";
+import { ChevronRight } from "lucide-react";
 
 export function SectionHeader({
   eyebrow,
@@ -15,41 +13,40 @@ export function SectionHeader({
   viewAllLabel,
   onViewAll,
   count,
+  accent,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   sub?: string;
   viewAllLabel?: string;
   onViewAll?: () => void;
   count?: string;
+  /** Optional leading icon node (e.g. lightning for deals). */
+  accent?: React.ReactNode;
 }) {
   return (
-    <div className="text-center">
-      <span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">
-        {eyebrow}
-      </span>
-      <h2 className="my-2 font-display text-[32px] font-extrabold capitalize tracking-[-0.8px] text-ink max-[640px]:text-[26px]">
-        {title}
-      </h2>
-      {sub && <p className="m-0 text-[13px] text-muted">{sub}</p>}
-      <div className="mt-3 flex items-center justify-center gap-3">
-        {viewAllLabel && onViewAll && (
-          <button
-            onClick={onViewAll}
-            className={cn(
-              "inline-block rounded-full border border-black/10 bg-white px-8 py-3",
-              "text-sm font-medium text-black transition-all hover:bg-brand hover:text-white hover:border-brand active:scale-[0.98]",
-            )}
-          >
-            {viewAllLabel}
-          </button>
-        )}
-        {count && (
-          <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold tabular-nums text-brand">
-            {count}
-          </span>
-        )}
+    <div className="flex items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h2 className="m-0 flex items-center gap-1.5 font-display text-[20px] font-extrabold tracking-[-0.3px] text-ink max-[640px]:text-[17px]">
+          {accent}
+          {title}
+          {count && (
+            <span className="ml-1 rounded-full bg-brand-soft px-2 py-0.5 text-[11px] font-bold tabular-nums text-brand-deep">
+              {count}
+            </span>
+          )}
+        </h2>
+        {sub && <p className="m-0 mt-0.5 truncate text-[12px] text-muted max-[640px]:whitespace-normal">{sub}</p>}
+        {eyebrow && eyebrow !== title && <span className="sr-only">{eyebrow}</span>}
       </div>
+      {viewAllLabel && onViewAll && (
+        <button
+          onClick={onViewAll}
+          className="flex shrink-0 items-center gap-0.5 border-0 bg-transparent p-1 text-[12px] font-bold text-brand-deep transition-colors hover:text-brand hover:underline active:scale-[0.97]"
+        >
+          {viewAllLabel} <ChevronRight size={14} />
+        </button>
+      )}
     </div>
   );
 }

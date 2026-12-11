@@ -104,6 +104,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             tag={product.tag}
             images={product.images}
             contents={product.contents}
+            category={product.category}
           />
           <div>
             <small className="text-[11px] font-bold uppercase tracking-[1.2px] text-brand">{product.category}</small>

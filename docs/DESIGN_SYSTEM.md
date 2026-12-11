@@ -351,3 +351,11 @@ and never reach client HTML.
   `.cart-drawer`, `.overlay`, tone classes, `.timeline`.
 - `components/ui/` — `button`, `badge`, `input`, `card`, `select`,
   `table`, `stock-badge`, `page-shell`.
+
+## Retail rebuild (2026-12-11, ChatGPT template screenshots)
+
+- Layout: white retail header (logo top-left, pill search, account/orders/cart), white nav row with blue "Browse Categories" button + Home/Shop/Deals/New Arrivals/Best Sellers/Track Order/Contact, left Browse Categories sidebar, hero "Discover more. Spend less." with real catalog product tiles right, honest trust strip, green NED SPEND Commitments strip, Lightning Deals (genuine discounts only, no countdowns/scarcity), Shop by Category tiles, dense product panels on light #F3F7FC background.
+- Palette: primary #1769C2, navy #14243A, light #F3F7FC, white; deal price red #e62e04.
+- Product tiles: original department illustrations (components/product-art.tsx) labelled "Supplier photo coming soon" until authorized supplier photos exist — no emoji art, no gradient icon blocks, no fake photos/ratings/sales.
+- Cards: Temu density — full-bleed tile, red split price, genuine -% badge, save line, delivery/stock line, compact add-to-cart + save heart. Mobile deal rows show two cards with peek.
+- Admin: sidebar nav (unbuilt sections disabled/"Soon"), icon stat cards, sales overview with honest flat empty chart, recent orders + system overview panels. Revenue never shown as profit.

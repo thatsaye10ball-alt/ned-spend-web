@@ -14,6 +14,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, ImageIcon, ZoomIn } from "lucide-react";
+import { ProductArt } from "./product-art";
 import {
   buildGallerySlots,
   clampGalleryIndex,
@@ -21,7 +22,7 @@ import {
   type GallerySlot,
 } from "../lib/product-gallery";
 
-function SlotFace({ slot, zoomed, large }: { slot: GallerySlot; zoomed: boolean; large?: boolean }) {
+function SlotFace({ slot, zoomed, category }: { slot: GallerySlot; zoomed: boolean; category?: string }) {
   if (slot.kind === "image") {
     return (
       <Image
@@ -35,21 +36,18 @@ function SlotFace({ slot, zoomed, large }: { slot: GallerySlot; zoomed: boolean;
   }
   if (slot.kind === "art") {
     return (
-      <span
-        aria-hidden="true"
-        className={`card-emoji ${large ? "!text-[120px] max-[640px]:!text-[90px]" : ""} ${zoomed ? "scale-150" : ""}`}
-      >
-        {slot.emoji}
+      <span className={`absolute inset-0 transition-transform duration-500 ${zoomed ? "scale-150" : ""}`}>
+        <ProductArt category={category ?? ""} className="h-full w-full" />
+        <span className="absolute bottom-3 left-3 rounded bg-navy/75 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
+          Supplier photo coming soon
+        </span>
       </span>
     );
   }
   return (
     <span className="relative flex max-w-[82%] flex-col items-center gap-2.5 text-center">
-      <span className="relative grid h-20 w-20 place-items-center overflow-hidden rounded-[22px] bg-white shadow-[0_12px_28px_rgba(23,63,112,0.14)] ring-1 ring-black/5">
-        <Image src="/ned-spend-logo.png" alt="" width={80} height={80} className="h-full w-full object-cover" />
-        <span className="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-brand text-white shadow">
-          <ImageIcon size={13} />
-        </span>
+      <span className="relative grid h-16 w-16 place-items-center rounded-full bg-white text-brand-deep shadow-[0_12px_28px_rgba(23,63,112,0.14)] ring-1 ring-black/5">
+        <ImageIcon size={26} />
       </span>
       <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#31527f] shadow-sm ring-1 ring-black/5">
         Photo coming soon
@@ -68,6 +66,7 @@ export function ProductGallery({
   tag,
   images,
   contents,
+  category,
 }: {
   name: string;
   emoji: string;
@@ -75,6 +74,7 @@ export function ProductGallery({
   tag?: string;
   images?: string[];
   contents?: string[];
+  category?: string;
 }) {
   const slots = buildGallerySlots({ name, emoji, images, contents });
   const [index, setIndex] = useState(0);
@@ -116,7 +116,7 @@ export function ProductGallery({
         onClick={() => setZoomed((z) => !z)}
       >
         {tag && <span className="product-tag">{tag}</span>}
-        <SlotFace slot={slot} zoomed={zoomed} large />
+        <SlotFace slot={slot} zoomed={zoomed} category={category} />
         {slot.kind === "placeholder" && (
           <span className="pointer-events-none absolute inset-3 rounded-[12px] border-2 border-dashed border-brand/30" aria-hidden="true" />
         )}
@@ -171,7 +171,7 @@ export function ProductGallery({
             {s.kind === "image" ? (
               <Image src={s.src} alt="" fill sizes="72px" className="object-cover" />
             ) : s.kind === "art" ? (
-              <span aria-hidden="true" className="text-[34px]">{s.emoji}</span>
+              <ProductArt category={category ?? ""} className="absolute inset-0 h-full w-full" />
             ) : (
               <span className="flex flex-col items-center gap-0.5 px-1 text-center text-brand">
                 <ImageIcon size={20} />

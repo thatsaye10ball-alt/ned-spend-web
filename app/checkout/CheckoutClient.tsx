@@ -40,6 +40,7 @@ import {
   formatCents,
 } from "../../lib/checkout-summary";
 import { Button } from "../../components/ui/button";
+import { ProductArt } from "../../components/product-art";
 import { Input } from "../../components/ui/input";
 import {
   PageShell,
@@ -156,7 +157,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
               <div className="overflow-hidden rounded-[14px] border border-brand-line bg-white">
                 {lines.map(({ product, qty }) => (
                   <div key={product.slug} className="flex items-center gap-3 border-b border-brand-line px-4 py-3 last:border-b-0">
-                    <span className={`mini-art ${product.tone}`}>{product.emoji}</span>
+                    <span className="h-[52px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-brand-line"><ProductArt category={product.category} className="h-full w-full" /></span>
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-[13px] text-[#172b4a]">{product.name}</b>
                       <small className="text-[11px] text-muted">{product.category}</small>

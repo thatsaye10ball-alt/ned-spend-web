@@ -10,42 +10,30 @@
      product cards, and the new components/ui primitives. Brand tokens
      live in tailwind.config.ts (brand #247DE8, white background). */
   :focus-visible {
-    outline: 2px solid #247de8;
+    outline: 2px solid #1769C2;
     outline-offset: 2px;
   }
   button:focus-visible,
   a:focus-visible,
   input:focus-visible,
   select:focus-visible {
-    outline: 2px solid #247de8;
+    outline: 2px solid #1769C2;
     outline-offset: 2px;
   }
 }
-:root{--blue:#247DE8;--deep:#1a5fb8;--ink:#17243a;--muted:#68758a;--line:#e7edf5;--pale:#f3f7ff}
+:root{--blue:#1769C2;--deep:#12579f;--ink:#14243A;--muted:#68758a;--line:#e7edf5;--pale:#F3F7FC}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
+body{margin:0;background:#F3F7FC;color:var(--ink);font-family:'DM Sans',Arial,sans-serif}
 button,input{font:inherit}
 button{cursor:pointer}
 .account,.cart-button,.icon-btn{display:flex;align-items:center;gap:8px;background:none;border:0;color:#263d5c}
-.primary{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:13px 19px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 14px #247de82b;transition:background .15s,transform .15s}
+.primary{border:0;border-radius:10px;background:var(--blue);color:#fff;padding:13px 19px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 5px 14px #1769c22b;transition:background .15s,transform .15s}
 .primary:hover{background:var(--deep)}
 .primary:active{transform:scale(.98)}
 .hero .primary{margin-top:12px}
-.hero-art{position:relative;min-height:290px}
-.circle{position:absolute;border-radius:50%}
-.circle-one{width:310px;height:310px;background:#d8e7ff;right:30px;top:-10px}
-.circle-two{width:230px;height:230px;border:1px solid #a9c8fa;right:70px;top:30px}
-.deal-card{position:absolute;right:105px;top:43px;width:205px;height:220px;background:linear-gradient(145deg,#247DE8,#1459b8);border-radius:20px;box-shadow:0 24px 44px #174f9c4d;color:white;padding:23px;transform:rotate(5deg);display:flex;flex-direction:column;justify-content:space-between}
-.deal-card span{font-size:9px;letter-spacing:1.5px;font-weight:800}
-.deal-card strong{font:800 25px/1.08 Manrope}
-.deal-card small{font-size:9px;letter-spacing:1px}
-.float-item{position:absolute;background:#fff;border-radius:15px;box-shadow:0 12px 30px #224c8526;width:65px;height:65px;display:grid;place-items:center;font-size:32px}
-.float-headphones{right:290px;top:20px}
-.float-bag{right:22px;top:100px}
-.float-lamp{right:285px;bottom:10px}
 h2{font:800 28px Manrope;letter-spacing:-.8px;margin:8px 0}
-.product-tag{position:absolute;left:12px;top:12px;background:#fff;color:#247DE8;border-radius:999px;padding:6px 10px;font-size:9px;font-weight:800;box-shadow:0 2px 8px #1e36501f;letter-spacing:.4px}
+.product-tag{position:absolute;left:12px;top:12px;background:#fff;color:#1769C2;border-radius:999px;padding:6px 10px;font-size:9px;font-weight:800;box-shadow:0 2px 8px #1e36501f;letter-spacing:.4px}
 .newsletter .primary{box-shadow:none}
 footer{border-top:1px solid var(--line);padding:25px max(calc((100% - 1240px)/2),32px);display:flex;align-items:center;justify-content:space-between;color:#8290a2;font-size:10px}
 .cart-drawer{width:min(440px,100%);height:100%;background:white;padding:25px;display:flex;flex-direction:column;box-shadow:-10px 0 35px #0002}
@@ -62,7 +50,7 @@ footer{border-top:1px solid var(--line);padding:25px max(calc((100% - 1240px)/2)
 .mini-art{width:65px;height:65px;flex-shrink:0;border-radius:8px;display:grid;place-items:center;font-size:29px}
 .cart-desc{flex:1;display:flex;flex-direction:column;gap:5px}
 .cart-desc b{font-size:12px}
-.cart-desc strong{font-size:13px;color:#247DE8}
+.cart-desc strong{font-size:13px;color:#1769C2}
 .quantity{display:flex;align-items:center;gap:12px;font-size:12px}
 .quantity button{border:1px solid #dce5f2;background:#fff;border-radius:4px;width:22px;height:22px;display:grid;place-items:center}
 .remove{border:0;background:none;color:#8a96a7;font-size:10px}
@@ -70,9 +58,9 @@ footer{border-top:1px solid var(--line);padding:25px max(calc((100% - 1240px)/2)
 .cart-summary>div{display:flex;justify-content:space-between;font-size:14px}
 .cart-summary small{display:block;color:#8793a4;font-size:10px;line-height:1.5;margin:9px 0 15px}
 .full{width:100%}
-@media(max-width:640px){.hero-art{height:205px;margin-top:5px}.circle-one{width:215px;height:215px;right:45px;top:0}.circle-two{width:165px;height:165px;right:70px;top:25px}.deal-card{width:145px;height:155px;right:85px;top:23px;padding:15px}.deal-card strong{font-size:19px}.float-headphones{right:235px;top:10px;width:50px;height:50px;font-size:24px}.float-bag{right:5px;top:70px;width:50px;height:50px;font-size:24px}.float-lamp{right:225px;bottom:0;width:50px;height:50px;font-size:24px}.newsletter .primary{padding:10px 13px}footer{padding:20px 14px;flex-wrap:wrap;gap:15px}footer>p{order:3;flex-basis:100%;margin:0}}
+@media(max-width:640px){footer{padding:20px 14px;flex-wrap:wrap;gap:15px}footer>p{order:3;flex-basis:100%;margin:0}}
 .detail-qty{margin:16px 0}
-.detail-line-total{margin-left:auto;font-weight:700;color:#247DE8}
+.detail-line-total{margin-left:auto;font-weight:700;color:#1769C2}
 .detail-notice{font-size:12px;color:#456184;margin-top:12px}
 /* Locked storefront design (2026-12-07): #247DE8 / #FFFFFF, clean professional look.
    Logo: teddy bear is IN public/ned-spend-logo.png, top left in the header only. */
@@ -87,7 +75,7 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
 
 /* Milestones 9 + 11 (2026-12-07): checkout, order tracking, returns. */
 .timeline{list-style:none;margin:0;padding:0}
-.timeline li{border-left:3px solid #247DE8;padding:2px 0 16px 16px;position:relative}
+.timeline li{border-left:3px solid #1769C2;padding:2px 0 16px 16px;position:relative}
 .timeline li b{display:block;font-size:13px;color:#172b4a}
 .timeline li span{font-size:11px;color:#68758a}
 .timeline li p{font-size:12px;color:#4a5a70;margin:4px 0 0;line-height:1.5}
@@ -109,11 +97,6 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
    image 1.1x over 500ms). Real supplier photographs slot into the
    same tile later; the seed emoji art is only a placeholder. */
 .card-art{position:relative;display:grid;place-items:center;background-image:radial-gradient(circle at 50% 28%,rgba(255,255,255,.75),rgba(255,255,255,0) 62%)}
-.card-emoji{font-size:84px;filter:drop-shadow(0 8px 8px #1e36501c);transition:transform .5s ease}
-.group:hover .card-emoji{transform:scale(1.1)}
-.card-art.detail{aspect:auto;height:340px;border-radius:16px}
-.card-art.detail .card-emoji{font-size:120px}
-@media(max-width:640px){.card-emoji{font-size:60px}.card-art.detail{height:240px}.card-art.detail .card-emoji{font-size:90px}}
 /* Vercel Commerce cart modal pattern: blurred backdrop, drawer
    slides in from the right. */
 .overlay{position:fixed;inset:0;background:#10213d66;backdrop-filter:blur(2px);z-index:30;display:flex;justify-content:flex-end;animation:fade-in .2s ease-out}
@@ -121,7 +104,7 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
 @keyframes slide-in{from{transform:translateX(100%)}to{transform:translateX(0)}}
 @keyframes fade-in{from{opacity:0}to{opacity:1}}
 .heart{position:absolute;right:12px;top:12px;border:0;background:#ffffffd9;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#68758a;box-shadow:0 2px 8px #1e36501f;transition:color .15s,transform .15s;z-index:1}
-.heart:hover{color:#247DE8;transform:scale(1.06)}
+.heart:hover{color:#1769C2;transform:scale(1.06)}
 
 /* App-like mobile shell (Temu/Amazon-app style, 2026-12-07): a fixed
    bottom tab bar on phones only. Body padding keeps the footer and
@@ -130,20 +113,20 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
 @media(max-width:767px){body{padding-bottom:62px}}
 
 /* App-like discovery rows: on phones the Deals / New Arrivals / Best
-   Sellers grids become horizontal swipe rows (scroll-snap, one card
-   ~72% wide) instead of a cramped 2-column grid — the Temu/Amazon
+   Sellers grids become horizontal swipe rows (scroll-snap, two cards
+   ~46% wide) instead of a cramped 2-column grid — the Temu/Amazon
    app pattern. On tablet/desktop the same sections stay grids. */
 @media(max-width:640px){
   .scroll-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   .scroll-row::-webkit-scrollbar{display:none}
-  .scroll-row>*{flex:0 0 72%;scroll-snap-align:start}
+  .scroll-row>*{flex:0 0 46%;scroll-snap-align:start}
 }
 
 /* UI polish pass (2026-12-11): brand selection colour, comfortable
    quantity steppers, heart press state, and reduced-motion respect.
    Gallery zoom/swipe lives in components/product-gallery.tsx; the
    sticky mobile add-to-cart bar is app/product/[slug]/StickyAddToCart.tsx. */
-::selection{background:#247DE8;color:#fff}
+::selection{background:#1769C2;color:#fff}
 .quantity button{width:28px;height:28px;border-radius:8px;transition:border-color .15s,color .15s,transform .1s}
 .quantity button:active{transform:scale(.94)}
 .heart:active{transform:scale(.92)}
@@ -157,9 +140,6 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
    pattern + pedestal on product card art (placeholder slots look
    designed until real supplier photos arrive), and icon float tiles
    in the hero. Design visuals only — never product photography. */
-.art-dots{background-image:radial-gradient(rgba(255,255,255,.55) 1.2px,transparent 1.3px);background-size:14px 14px}
-.card-art::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(36,125,232,.10) 1.2px,transparent 1.3px);background-size:16px 16px;pointer-events:none}
-.card-art::after{content:"";position:absolute;left:50%;bottom:14%;width:56%;height:18px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(23,63,112,.16),transparent 70%);pointer-events:none}
-.float-item{color:#247DE8}
+.float-item{color:#1769C2}
 .no-scrollbar{scrollbar-width:none}
 .no-scrollbar::-webkit-scrollbar{display:none}
