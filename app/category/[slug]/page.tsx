@@ -98,7 +98,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
           <CategoryArt slug={category.slug} iconSize={44} className="absolute -right-4 bottom-0 top-0 hidden w-[42%] opacity-95 sm:block" />
         </div>
         <SeedBanner>
-          {rows ? "Live catalog from Supabase. Supplier stock sync may be stale — supplier stock sync may be stale, so availability is checking; live checkout stays off during Stripe test setup." : "Seed catalog — these are sample listings from Dec 2026 research. Stock is unconfirmed, delivery figures are estimates, and live checkout stays off during Stripe test setup."}
+          {rows ? "Live catalog from Supabase. Supplier stock sync is stale, so availability is checking; live checkout stays off during Stripe test setup." : "Seed catalog — these are sample listings from Dec 2026 research. Stock is unconfirmed, delivery figures are estimates, and live checkout stays off during Stripe test setup."}
         </SeedBanner>
         <CategoryClient categorySlug={category.slug} categoryName={category.name} products={products} />
         <section className="mt-9">
