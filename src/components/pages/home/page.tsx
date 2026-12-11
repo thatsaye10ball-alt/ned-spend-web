@@ -3,6 +3,7 @@ import { HomeHero } from "./sections/hero";
 import { HomePromises } from "./sections/promises";
 import { HomeTrending } from "./sections/trending";
 import { HomeDeals } from "./sections/deals";
+import { HomeDepartments } from "./sections/departments";
 
 /**
  * @ployComponent
@@ -19,6 +20,7 @@ export function HomePage() {
       <HomePromises />
       <HomeTrending />
       <HomeDeals />
+      <HomeDepartments />
     </StoreShell>
   );
 }
