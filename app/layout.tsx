@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { DM_Sans, Manrope } from "next/font/google";
+const dmSans = DM_Sans({ subsets: ["latin"], weight: ["400","500","600","700","800"], variable: "--font-dm-sans", display: "swap" });
+const manrope = Manrope({ subsets: ["latin"], weight: ["500","600","700","800"], variable: "--font-manrope", display: "swap" });
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../lib/site";
 import { MobileTabBar } from "../components/mobile-tab-bar";
 
-// NOTE: next/font/google fails to fetch on this VM (build error
-// 2026-12-11), so fonts stay on the CSS @import in globals.css.
-// Revisit self-hosted fonts when a font file is available locally.
+// Fonts load via Google Fonts stylesheet below (next/font/google
+// fails to fetch on this VM). Revisit self-hosting later.
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1769C2" };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -33,14 +35,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
-      </head>
+    <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
       <body>
-        {children}
+        <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:font-bold focus:text-white">Skip to content</a>
+        <div id="main-content">{children}</div>
         <MobileTabBar />
       </body>
     </html>

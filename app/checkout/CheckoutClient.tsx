@@ -171,7 +171,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
               </h3>
               <div className="overflow-hidden rounded-[14px] border border-brand-line bg-white">
                 {lines.map(({ product, qty }) => (
-                  <div key={product.slug} className="flex items-center gap-3 border-b border-brand-line px-4 py-3 last:border-b-0">
+                  <div key={product.slug} className="flex flex-wrap items-center gap-3 border-b border-brand-line px-4 py-3 last:border-b-0">
                     <span className="h-[52px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-brand-line"><ProductArt category={product.category} className="h-full w-full" /></span>
                     <span className="min-w-0 flex-1">
                       <b className="block truncate text-[13px] text-[#172b4a]">{product.name}</b>
@@ -237,15 +237,6 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
                 <span>Total</span>
                 <b>{formatCents(summary.totalCents)}</b>
               </div>
-              <p className="my-3 text-[11px] leading-relaxed text-muted">
-                Smart-pricing check: at this total the store would pay an
-                estimated {formatCents(summary.paymentFeeEstimateCents)} in
-                payment processing (2.9%) and hold a{" "}
-                {formatCents(summary.expectedRefundEstimateCents)} refund
-                reserve (2%). Those are store costs, not charges to you —
-                the price already covers them and never drops below the
-                minimum-profit floor.
-              </p>
 
               <div className="my-4 rounded-lg border border-dashed border-[#d6e2f3] bg-brand-pale p-3.5 text-[#456184]">
                 <CreditCard size={18} />

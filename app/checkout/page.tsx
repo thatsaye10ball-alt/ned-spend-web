@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 
 import CheckoutClient, { type CheckoutProduct } from "./CheckoutClient";
 import { fetchActiveProducts } from "../../lib/supabase";
-import { SEED_PRODUCTS } from "../../lib/seed-products";
+import { mergeLiveCatalog } from "../../lib/live-catalog";
 import { siteMetadata } from "../../lib/site";
 
 export function generateMetadata() {
@@ -30,27 +30,12 @@ export function generateMetadata() {
   });
 }
 
-const seedAsCheckout: CheckoutProduct[] = SEED_PRODUCTS.map((p) => ({
-  slug: p.slug,
-  name: p.name,
-  priceCents: Math.round(p.price * 100),
-  emoji: p.emoji,
-  tone: p.tone,
-  category: p.category,
-}));
-
 export default async function CheckoutPage() {
   const rows = await fetchActiveProducts();
   const liveCatalog = rows !== null;
-  const products: CheckoutProduct[] = rows
-    ? rows.map((r) => ({
-        slug: r.slug,
-        name: r.name,
-        priceCents: r.price_cents,
-        emoji: "🛍️",
-        tone: "blue",
-        category: r.categories?.name ?? "Home & Kitchen",
-      }))
-    : seedAsCheckout;
+  const products: CheckoutProduct[] = mergeLiveCatalog(rows).map((p) => ({
+    slug: p.slug, name: p.name, priceCents: Math.round(p.price * 100),
+    emoji: p.emoji, tone: p.tone, category: p.category,
+  }));
   return <CheckoutClient initialProducts={products} liveCatalog={liveCatalog} />;
 }

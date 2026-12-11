@@ -85,7 +85,7 @@ export default function AddToCartButton({
       <Button className="h-12 w-full text-[15px]" onClick={add}>
         <ShoppingCart size={18} /> Add to cart
       </Button>
-      {notice && <p className="detail-notice" aria-live="polite">{notice} <a href="/">View cart on the homepage →</a></p>}
+      {notice && <p className="detail-notice" aria-live="polite">{notice} <a href="/checkout">Review your cart →</a></p>}
     </div>
   );
 }

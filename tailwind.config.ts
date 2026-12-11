@@ -23,8 +23,8 @@ const config: Config = {
         muted: "#68758a",
       },
       fontFamily: {
-        sans: ["'DM Sans'", "Arial", "sans-serif"],
-        display: ["Manrope", "'DM Sans'", "Arial", "sans-serif"],
+        sans: ["var(--font-dm-sans)", "'DM Sans'", "Arial", "sans-serif"],
+        display: ["var(--font-manrope)", "Manrope", "'DM Sans'", "Arial", "sans-serif"],
       },
       maxWidth: {
         store: "1280px",

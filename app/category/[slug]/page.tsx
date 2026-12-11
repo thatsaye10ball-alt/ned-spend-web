@@ -102,7 +102,7 @@ export default async function CategoryPage({ params }: { params: { slug: string 
       <footer className="flex items-center justify-between border-t border-brand-line px-8 py-6 text-[10px] text-[#8290a2] max-[640px]:flex-wrap max-[640px]:gap-4 max-[640px]:px-3.5">
         <BrandLogo variant="footer" />
         <p className="m-0">© 2026 NED SPEND. All rights reserved.</p>
-        <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link><Link href="/seller" className="text-[#5d6e84] no-underline hover:text-brand">Seller center</Link></div>
+        <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link><Link href="/help" className="text-[#5d6e84] no-underline hover:text-brand">Help</Link><Link href="/policies/returns" className="text-[#5d6e84] no-underline hover:text-brand">Returns</Link></div>
       </footer>
     </main>
   );
