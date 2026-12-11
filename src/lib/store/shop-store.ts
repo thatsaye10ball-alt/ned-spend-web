@@ -99,6 +99,25 @@ export function useShopHydrated(): boolean {
   return hydrated;
 }
 
+/** Non-persisted UI feedback: the product most recently added to the cart. */
+interface CartToastState {
+  lastAdded: { slug: string; at: number } | null;
+  show: (slug: string) => void;
+  dismiss: () => void;
+}
+
+export const useCartToast = create<CartToastState>()((set) => ({
+  lastAdded: null,
+  show: (slug) => set({ lastAdded: { slug, at: Date.now() } }),
+  dismiss: () => set({ lastAdded: null }),
+}));
+
+/** Adds to cart and shows the confirmation toast. Use this from buttons. */
+export function addToCart(slug: string, quantity = 1): void {
+  useShopStore.getState().add(slug, quantity);
+  useCartToast.getState().show(slug);
+}
+
 export function useCartCount(): number {
   const hydrated = useShopHydrated();
   const count = useShopStore((state) => state.cart.reduce((sum, line) => sum + line.quantity, 0));
