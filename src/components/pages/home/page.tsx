@@ -5,6 +5,7 @@ import { HomeTrending } from "./sections/trending";
 import { HomeDeals } from "./sections/deals";
 import { HomeDepartments } from "./sections/departments";
 import { HomeRecommended } from "./sections/recommended";
+import { HomeBestSellers } from "./sections/best-sellers";
 
 /**
  * @ployComponent
@@ -23,6 +24,7 @@ export function HomePage() {
       <HomeDeals />
       <HomeDepartments />
       <HomeRecommended />
+      <HomeBestSellers />
     </StoreShell>
   );
 }
