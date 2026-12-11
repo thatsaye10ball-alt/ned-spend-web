@@ -7,7 +7,7 @@
 import { NextResponse } from "next/server";
 import { fetchActiveProductsWithStock } from "../../../../lib/supabase";
 import { mergeLiveCatalog } from "../../../../lib/live-catalog";
-import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutMetadata, validCheckoutIdempotencyKey } from "../../../../lib/stripe-checkout";
+import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutMetadata, checkoutOrigin, validCheckoutIdempotencyKey } from "../../../../lib/stripe-checkout";
 import { getStripe } from "../../../../lib/stripe-server";
 
 export const runtime = "nodejs";
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   const { lines, errors } = validateCheckoutItems(body.items, catalog);
   if (errors.length) return NextResponse.json({ error: errors.join(" ") }, { status: 400 });
 
-  const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || new URL(req.url).origin;
+  const origin = checkoutOrigin(process.env, req.url);
   try {
     const idempotencyKey = validCheckoutIdempotencyKey(req.headers.get("idempotency-key"));
     const session = await stripe.checkout.sessions.create({

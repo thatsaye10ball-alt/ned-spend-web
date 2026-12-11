@@ -95,7 +95,7 @@ import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } fro
 import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
 import { OUTREACH_120, OUTREACH_120_COUNTS, validateOutreach120 } from "../lib/outreach-120";
-import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutTotals, checkoutMetadata, validCheckoutIdempotencyKey } from "../lib/stripe-checkout";
+import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutTotals, checkoutMetadata, checkoutOrigin, validCheckoutIdempotencyKey } from "../lib/stripe-checkout";
 import { validateSupabasePublicConfig } from "../lib/supabase-config";
 import { classifyStripeWebhookEvent, checkoutSessionPaymentConfirmed } from "../lib/stripe-webhook";
 import { decideTestRefund } from "../lib/refund";
@@ -1430,6 +1430,14 @@ test("stripe: checkout disabled unless test flag + sk_test/rk_test + whsec; live
   }
   assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_test_x" }).enabled, false);
   assert.strictEqual(stripeConfigStatus({ STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, false);
+});
+test("stripe: preview checkout returns to preview origin, production uses site URL", () => {
+  const preview = "https://ned-spend-web-git-preview-frontpage-2026-12-11-jamir-mitchell.vercel.app/api/checkout/session";
+  assert.strictEqual(checkoutOrigin({ VERCEL_ENV: "preview", NEXT_PUBLIC_SITE_URL: "https://ned-spend-web.vercel.app" }, preview),
+    "https://ned-spend-web-git-preview-frontpage-2026-12-11-jamir-mitchell.vercel.app");
+  assert.strictEqual(checkoutOrigin({ VERCEL_ENV: "production", NEXT_PUBLIC_SITE_URL: "https://ned-spend-web.vercel.app/" }, "https://ned-spend-web.vercel.app/api/checkout/session"),
+    "https://ned-spend-web.vercel.app");
+  assert.strictEqual(checkoutOrigin({ NEXT_PUBLIC_SITE_URL: "not a url" }, "http://localhost:3000/api/checkout/session"), "http://localhost:3000");
 });
 test("stripe: server price validation ignores client prices, rejects unknown/bad qty", () => {
   const catalog = [{ slug: "a", name: "A", priceCents: 4499, stockConfirmed: true, availableStock: 10 }, { slug: "b", name: "B", priceCents: 1000, stockConfirmed: true, availableStock: 2 }];

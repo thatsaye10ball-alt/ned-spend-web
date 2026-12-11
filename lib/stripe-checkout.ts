@@ -121,6 +121,19 @@ export function checkoutMetadata(lines: ValidatedLine[]): Record<string, string>
 
 /** Client retry key for Stripe session creation. Shape-checked only;
  *  Stripe deduplicates the create call for the same key+parameters. */
+/** Success/cancel origin. Preview deployments must return to the
+ *  preview URL the shopper is on, never to production just because
+ *  NEXT_PUBLIC_SITE_URL points there (2026-12-11 alignment fix). */
+export function checkoutOrigin(env: StripeEnv, requestUrl: string): string {
+  const requestOrigin = new URL(requestUrl).origin;
+  if (env.VERCEL_ENV === "preview" || env.VERCEL_ENV === "development") return requestOrigin;
+  const configured = env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "");
+  if (configured) {
+    try { return new URL(configured).origin; } catch { return requestOrigin; }
+  }
+  return requestOrigin;
+}
+
 export function validCheckoutIdempotencyKey(value: string | null): string | null {
   if (!value) return null;
   const clean = value.trim();

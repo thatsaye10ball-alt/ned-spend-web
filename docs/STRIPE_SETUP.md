@@ -11,6 +11,16 @@ enabled during onboarding; climate off.
 Code is ready and **checkout stays disabled** until test env vars are
 set. Live keys are refused by the code in this build.
 
+Update 2026-12-11: the 4 test vars were saved in Vercel **Preview +
+Development only** (no Production, no deploy). The sandbox webhook
+destination points at the production URL, which has no test vars
+(webhook = 503 there), and preview is SSO-protected so Stripe cannot
+reach a preview webhook. `SUPABASE_SERVICE_ROLE_KEY` is not in Vercel
+yet (webhook idempotency in-memory only). Full audit + the three
+webhook route options: `docs/CONNECT_EVERYTHING_2026-12-11.md`.
+Step 3 below (Production vars) is route A and needs explicit owner
+OK under the no-live-while-fixing rule.
+
 ## Owner steps (keys never in chat, never in code)
 1. Stripe Dashboard → toggle **Test mode** (top right / Developers).
 2. Developers → API keys: copy **test** publishable (`pk_test_…`) and
