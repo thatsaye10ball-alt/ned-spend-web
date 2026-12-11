@@ -20,6 +20,7 @@
 // key. No real charges, no live DB writes from the client, ever.
 
 import {
+  DEFAULT_MIN_MARGIN_PERCENT,
   selectBestSupplier,
   type SelectionResult,
   type SupplierOffer,
@@ -38,7 +39,7 @@ export interface OrderProduct {
   priceCents: number;
   /** Units available (product_availability.available_stock). */
   availableStock: number;
-  /** Minimum margin percent for this product. Default 50. */
+  /** Minimum margin percent for this product. Default 35 (user floor). */
   minMarginPercent?: number;
 }
 
@@ -214,7 +215,7 @@ export function buildOrder(
     }
     const offers = offersBySlug[line.slug] ?? [];
     const selection = selectBestSupplier(product.priceCents, offers, line.quantity, {
-      minMarginPercent: product.minMarginPercent ?? 50,
+      minMarginPercent: product.minMarginPercent ?? DEFAULT_MIN_MARGIN_PERCENT,
     });
     selections[line.slug] = selection;
     if (!selection.selected) {

@@ -1,10 +1,14 @@
 // NED SPEND — smart pricing helper (pure functions, no network, no DB).
 //
-// Spec (user plan, 2026-12-07): the selling price must cover supplier
-// cost + shipping/fulfillment, payment processing fees, expected
-// refunds/returns, and a minimum acceptable profit. Competitor prices
-// are considered only where reliable. Prices auto-adjust when supplier
-// costs change, and NEVER go below the minimum profit floor.
+// Spec (user plan, 2026-12-07; margin rule 2026-12-11): the selling
+// price must cover supplier cost + shipping/fulfillment, payment
+// processing fees, expected refunds/returns, a minimum acceptable
+// profit, AND a minimum margin of 35% of the selling price after
+// shipping/fees (50% when possible — a target, not the floor).
+// Lower-price Temu-style deals: wholesale ~$10–$35, retail $30–$100.
+// Competitor prices are considered only where reliable. Prices
+// auto-adjust when supplier costs change, and NEVER go below either
+// floor.
 //
 // Math: fees and refunds are a share of the selling price, so the price
 // must satisfy:
@@ -26,8 +30,15 @@ export interface PricingInputs {
   paymentFeeRate?: number;
   /** Expected refunds / returns as a fraction of the selling price. Default 0.02 (2%). */
   expectedRefundRate?: number;
+  /** Ad allocation as a fraction of the selling price (blueprint
+      pricing engine). Default 0.05 (5%). Margin is contribution
+      margin: after landed cost, shipping, fees, returns and ads. */
+  adAllocationRate?: number;
   /** Minimum acceptable profit per unit, in cents. Default 500 ($5). */
   minProfitCents?: number;
+  /** Minimum margin: profit after cost/shipping/fees/refunds as a
+      percent of the selling price. Default 35 (user floor). */
+  minMarginPercent?: number;
   /** Competitor price in cents, when a reliable one exists. Only used to cap the price — never below the floor. */
   competitorPriceCents?: number | null;
 }
@@ -37,12 +48,16 @@ export interface PricingResult {
   priceCents: number;
   /** The absolute floor: cost + shipping + min profit. Never price below this. */
   floorPriceCents: number;
+  /** Lowest price that still clears the margin floor after fees/refunds. */
+  marginFloorPriceCents: number;
   /** Total variable cost before fees: cost + shipping. */
   totalCostCents: number;
   /** Payment fee at the recommended price, in cents. */
   paymentFeeCents: number;
   /** Expected refund cost at the recommended price, in cents. */
   expectedRefundCents: number;
+  /** Ad allocation at the recommended price, in cents. */
+  adAllocationCents: number;
   /** Profit left at the recommended price after cost, shipping, fees and refunds, in cents. */
   profitCents: number;
   /** Profit as a share of the selling price, in percent. */
@@ -61,7 +76,11 @@ export interface PricingResult {
 
 export const DEFAULT_PAYMENT_FEE_RATE = 0.029;
 export const DEFAULT_REFUND_RATE = 0.02;
+export const DEFAULT_AD_ALLOCATION_RATE = 0.05;
 export const DEFAULT_MIN_PROFIT_CENTS = 500;
+/** User rule 2026-12-11: 35% margin minimum, 50% when possible. */
+export const DEFAULT_MIN_MARGIN_PERCENT = 35;
+export const TARGET_MARGIN_PERCENT = 50;
 
 // ---------------------------------------------------------------------------
 // Price-history trail (migration 0007, table public.price_history).
@@ -153,22 +172,39 @@ export function computeRetailPrice(inputs: PricingInputs, context?: PriceHistory
   const shipping = Math.max(0, Math.round(inputs.shippingCents));
   const feeRate = inputs.paymentFeeRate ?? DEFAULT_PAYMENT_FEE_RATE;
   const refundRate = inputs.expectedRefundRate ?? DEFAULT_REFUND_RATE;
+  const adRate = inputs.adAllocationRate ?? DEFAULT_AD_ALLOCATION_RATE;
   const minProfit = Math.max(0, Math.round(inputs.minProfitCents ?? DEFAULT_MIN_PROFIT_CENTS));
+  const minMargin = inputs.minMarginPercent ?? DEFAULT_MIN_MARGIN_PERCENT;
+  if (!(minMargin >= 0 && minMargin < 100)) {
+    throw new Error(`minMarginPercent must be 0–<100, got ${minMargin}`);
+  }
 
   const totalCost = cost + shipping;
   const floor = totalCost + minProfit;
-  const keptRate = 1 - feeRate - refundRate;
+  const keptRate = 1 - feeRate - refundRate - adRate;
   if (keptRate <= 0) {
     throw new Error(
-      `payment fee (${(feeRate * 100).toFixed(1)}%) + refund rate (${(refundRate * 100).toFixed(1)}%) must be below 100% of the price`,
+      `payment fee (${(feeRate * 100).toFixed(1)}%) + refund rate (${(refundRate * 100).toFixed(1)}%) + ad allocation (${(adRate * 100).toFixed(1)}%) must be below 100% of the price`,
     );
   }
-  const rawPrice = Math.ceil(floor / keptRate);
+  // Margin floor: profit = price*keptRate - totalCost must be at
+  // least minMargin% of price, so price >= totalCost / (keptRate -
+  // minMargin/100). When fees+refunds+margin leave no room, the
+  // margin floor is unreachable at any price — fail loudly instead
+  // of silently pricing below it.
+  const marginKeptRate = keptRate - minMargin / 100;
+  if (marginKeptRate <= 0) {
+    throw new Error(
+      `margin floor ${minMargin}% + fees/refunds/ads (${((feeRate + refundRate + adRate) * 100).toFixed(1)}%) leaves no room in the price`,
+    );
+  }
+  const marginFloor = Math.ceil(totalCost / marginKeptRate);
+  const rawPrice = Math.max(Math.ceil(floor / keptRate), marginFloor);
   let price = roundUpTo99(rawPrice);
   let cappedByCompetitor = false;
   if (inputs.competitorPriceCents != null && inputs.competitorPriceCents > 0) {
     const competitor = Math.round(inputs.competitorPriceCents);
-    if (competitor >= floor && competitor < price) {
+    if (competitor >= floor && competitor >= marginFloor && competitor < price) {
       price = competitor;
       cappedByCompetitor = true;
     }
@@ -178,21 +214,24 @@ export function computeRetailPrice(inputs: PricingInputs, context?: PriceHistory
 
   const paymentFee = Math.round(price * feeRate);
   const expectedRefund = Math.round(price * refundRate);
-  const profit = price - totalCost - paymentFee - expectedRefund;
+  const adAllocation = Math.round(price * adRate);
+  const profit = price - totalCost - paymentFee - expectedRefund - adAllocation;
   const margin = price > 0 ? (profit / price) * 100 : 0;
 
   return {
     priceCents: price,
     floorPriceCents: floor,
+    marginFloorPriceCents: marginFloor,
     totalCostCents: totalCost,
     paymentFeeCents: paymentFee,
     expectedRefundCents: expectedRefund,
+    adAllocationCents: adAllocation,
     profitCents: profit,
     marginPercent: margin,
     cappedByCompetitor,
     explanation: cappedByCompetitor
       ? `Priced at the competitor price $${(price / 100).toFixed(2)} (floor $${(floor / 100).toFixed(2)}), profit $${(profit / 100).toFixed(2)} after fees and refunds.`
-      : `Cost $${(cost / 100).toFixed(2)} + shipping $${(shipping / 100).toFixed(2)} + min profit $${(minProfit / 100).toFixed(2)} = floor $${(floor / 100).toFixed(2)}; price $${(price / 100).toFixed(2)} leaves $${(profit / 100).toFixed(2)} profit after fees and refunds.`,
+      : `Cost $${(cost / 100).toFixed(2)} + shipping $${(shipping / 100).toFixed(2)} + min profit $${(minProfit / 100).toFixed(2)} = floor $${(floor / 100).toFixed(2)}; ${minMargin}% margin floor $${(marginFloor / 100).toFixed(2)}; price $${(price / 100).toFixed(2)} leaves $${(profit / 100).toFixed(2)} profit (${margin.toFixed(1)}% margin) after fees and refunds.`,
     priceHistory: context
       ? buildPriceHistoryRecord({
           productId: context.productId,

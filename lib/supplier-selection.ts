@@ -45,7 +45,8 @@ export interface SupplierOffer {
 }
 
 export interface SelectionOptions {
-  /** Minimum gross margin on the selling price, before ads. Default 50. */
+  /** Minimum gross margin on the selling price, before ads. Default 35
+      (user rule 2026-12-11: 35% minimum, 50% when possible). */
   minMarginPercent?: number;
   /** Max age of synced data before it is treated as stale. Default 1440 (24h). */
   maxSyncAgeMinutes?: number;
@@ -85,7 +86,10 @@ export interface SelectionResult {
   exception: SelectionException | null;
 }
 
-export const DEFAULT_MIN_MARGIN_PERCENT = 50;
+/** User rule 2026-12-11: 35% margin minimum after shipping/fees, 50% when possible. */
+export const DEFAULT_MIN_MARGIN_PERCENT = 35;
+/** Preferred margin when pricing allows it — a target, not the floor. */
+export const TARGET_MARGIN_PERCENT = 50;
 export const DEFAULT_MAX_SYNC_AGE_MINUTES = 1440;
 
 export function totalCostCents(offer: SupplierOffer): number {

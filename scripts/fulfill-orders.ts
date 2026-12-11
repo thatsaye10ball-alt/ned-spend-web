@@ -47,7 +47,7 @@ function main(): void {
     name: p.name,
     priceCents: Math.round(p.price * 100),
     availableStock: p.availableStock,
-    minMarginPercent: 50,
+    minMarginPercent: 35, // user floor 2026-12-11 (50% target when possible)
   }));
   const offersBySlug: Record<string, SupplierOffer[]> = {};
   for (const data of SEED_SUPPLIER_DATA) {

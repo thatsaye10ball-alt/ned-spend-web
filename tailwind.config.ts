@@ -11,14 +11,14 @@ const config: Config = {
       colors: {
         brand: {
           DEFAULT: "#247DE8",
-          deep: "#1a5fb8",
+          deep: "#1769C2", // blueprint primary blue
           dark: "#1459b8",
-          pale: "#f3f7ff",
+          pale: "#F3F7FC", // blueprint light
           soft: "#edf4ff",
           line: "#e7edf5",
         },
-        ink: "#17243a",
-        navy: "#0e2a52",
+        ink: "#14243A", // blueprint navy
+        navy: "#14243A", // blueprint navy
         muted: "#68758a",
       },
       fontFamily: {

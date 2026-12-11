@@ -77,6 +77,14 @@ import {
 import { siteMetadata, siteUrl, SITE_URL } from "../lib/site";
 import { safeNextPath, authCallbackUrl } from "../lib/auth-redirect";
 import {
+  evaluateCandidate,
+  candidateToFeedRow,
+  buildImportReviewQueue,
+  supplierCanReceiveOrders,
+  nextSupplierStatus,
+  type SupplierCandidate,
+} from "../lib/supplier-candidates";
+import {
   categoryVisual,
   designedCategorySlugs,
   DEFAULT_CATEGORY_VISUAL,
@@ -142,7 +150,7 @@ test("no eligible supplier -> exception, never a blind pick", () => {
   assert.strictEqual(result.selected, null);
   assert.strictEqual(result.exception?.reason, "no_eligible_supplier");
 });
-test("margin below the 50% floor -> margin_below_floor exception", () => {
+test("margin below the 35% floor -> margin_below_floor exception", () => {
   const offers = [specOffer("a", "Supplier A", 2600, 100, 3, 90)];
   const result = selectBestSupplier(3000, offers, 1);
   assert.strictEqual(result.selected, null);
@@ -181,13 +189,14 @@ test("price rises when the supplier cost rises", () => {
   assert.ok(high.priceCents > low.priceCents);
 });
 test("adjustPriceOnCostChange keeps a price that still covers the new cost", () => {
-  const result = adjustPriceOnCostChange(5499, {
+  // $64.99 on $35 landed cost clears the 35% contribution-margin floor after fees/returns/ads.
+  const result = adjustPriceOnCostChange(6499, {
     costCents: 3000,
     shippingCents: 500,
     minProfitCents: 1500,
   });
   assert.strictEqual(result.changed, false);
-  assert.strictEqual(result.priceCents, 5499);
+  assert.strictEqual(result.priceCents, 6499);
 });
 test("adjustPriceOnCostChange raises a price the new cost breaks", () => {
   const result = adjustPriceOnCostChange(5499, {
@@ -239,7 +248,7 @@ test("adjustPriceOnCostChange with context records the change; unchanged price r
   assert.strictEqual(changed.priceHistory?.new_cost_cents, 4500);
 
   const unchanged = adjustPriceOnCostChange(
-    5499,
+    6499,
     { costCents: 3000, shippingCents: 500, minProfitCents: 1500 },
     { productId: "trunk-command-kit", oldCostCents: 3000 },
   );
@@ -1023,6 +1032,89 @@ test("category visuals are design art only — no photo URLs", () => {
     assert.ok(!JSON.stringify(v).includes("http"), slug);
     assert.ok(!JSON.stringify(v).includes(".png"), slug);
   }
+});
+
+
+console.log("\nMargin floor + supplier candidates (2026-12-11 rules)");
+test("smart pricing default clears the 35% contribution margin floor", () => {
+  const r = computeRetailPrice({ costCents: 1464, shippingCents: 0 });
+  assert.ok(r.marginPercent >= 35, `margin ${r.marginPercent}`);
+  assert.ok(r.priceCents >= r.marginFloorPriceCents);
+  assert.ok(r.adAllocationCents > 0);
+});
+test("competitor price below the margin floor is ignored", () => {
+  const r = computeRetailPrice({ costCents: 2763, shippingCents: 0, competitorPriceCents: 3999 });
+  assert.strictEqual(r.cappedByCompetitor, false);
+  assert.ok(r.marginPercent >= 35);
+});
+test("supplier selection: 40% margin offer is eligible under the 35% floor", () => {
+  const offers = [specOffer("a", "Supplier A", 1800, 100, 3, 90)];
+  const result = selectBestSupplier(3000, offers, 1);
+  assert.strictEqual(result.selected?.offer.supplierName, "Supplier A");
+});
+const cjCandidate: SupplierCandidate = {
+  name: "Trunk Cargo Organizer 40L",
+  supplier: "CJdropshipping",
+  wholesaleCents: 1464,
+  shippingCents: 0,
+  warehouse: "US Warehouse",
+  deliveryDaysMin: 3,
+  deliveryDaysMax: 7,
+  stockQuantity: 122,
+  retailCents: 3499,
+  photoPermissionConfirmed: false,
+  resalePermissionConfirmed: false,
+};
+test("candidate evaluation: CJ-style deal approves on margin, not publish-ready without permissions", () => {
+  const e = evaluateCandidate(cjCandidate);
+  assert.strictEqual(e.verdict, "approve");
+  assert.ok((e.marginPercent ?? 0) >= 35);
+  assert.strictEqual(e.publishReady, false);
+  const ready = evaluateCandidate({ ...cjCandidate, photoPermissionConfirmed: true, resalePermissionConfirmed: true });
+  assert.strictEqual(ready.publishReady, true);
+});
+test("candidate evaluation: hidden wholesale is review, never guessed", () => {
+  const e = evaluateCandidate({ ...cjCandidate, wholesaleCents: null });
+  assert.strictEqual(e.verdict, "review");
+  assert.strictEqual(e.marginPercent, null);
+});
+test("candidate evaluation: below-floor margin rejects", () => {
+  const e = evaluateCandidate({ ...cjCandidate, wholesaleCents: 3000, retailCents: 3499 });
+  assert.strictEqual(e.verdict, "reject");
+});
+test("candidate maps to importer feed row with warehouse + retail, unapproved", () => {
+  const row = candidateToFeedRow(cjCandidate);
+  assert.strictEqual(row.product_slug, "trunk-cargo-organizer-40l");
+  assert.strictEqual(row.warehouse, "US Warehouse");
+  assert.strictEqual(row.retail_price_cents, "3499");
+  assert.strictEqual(row.is_approved, "false");
+});
+test("import review queue splits publish-ready / review / rejected", () => {
+  const q = buildImportReviewQueue([
+    { ...cjCandidate, photoPermissionConfirmed: true, resalePermissionConfirmed: true },
+    { ...cjCandidate, name: "Hidden Price Item", wholesaleCents: null },
+    { ...cjCandidate, name: "Thin Margin Item", wholesaleCents: 3000 },
+  ]);
+  assert.strictEqual(q.publishReady.length, 1);
+  assert.strictEqual(q.needsReview.length, 1);
+  assert.strictEqual(q.rejected.length, 1);
+});
+test("supplier lifecycle: only approved + permissions can receive orders", () => {
+  const base = {
+    supplier: "CJdropshipping",
+    priceScore: null,
+    shippingSpeedScore: null,
+    reliabilityScore: null,
+    cancellationRate: null,
+    imagePermission: "confirmed" as const,
+    resalePermission: "confirmed" as const,
+    lastSyncedAt: null,
+  };
+  assert.strictEqual(supplierCanReceiveOrders({ ...base, status: "approved" }), true);
+  assert.strictEqual(supplierCanReceiveOrders({ ...base, status: "testing" }), false);
+  assert.strictEqual(supplierCanReceiveOrders({ ...base, status: "approved", imagePermission: "pending" }), false);
+  assert.strictEqual(nextSupplierStatus("contacted"), "under_review");
+  assert.strictEqual(nextSupplierStatus("approved"), null);
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

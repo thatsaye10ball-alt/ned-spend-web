@@ -25,12 +25,12 @@ that design — not a redesign. The live site implements this spec
 | Token | Hex | Use |
 | --- | --- | --- |
 | `brand` | `#247DE8` | Primary buttons, links, search border, discount badges, active states |
-| `brand.deep` | `#1a5fb8` | Primary button hover |
+| `brand.deep` | `#1769C2` | Blueprint primary blue; primary button hover |
 | `brand.dark` | `#1459b8` | Hero deal-card gradient end, logo wordmark |
-| `brand.pale` | `#f3f7ff` | Announcement bar, soft panels, collection tiles |
+| `brand.pale` | `#F3F7FC` | Announcement bar, soft panels, collection tiles |
 | `brand.soft` | `#edf4ff` | Active category / filter chips |
 | `brand.line` | `#e7edf5` | Borders, dividers |
-| `ink` | `#17243a` | Body text, headings |
+| `ink` | `#14243A` | Body text, headings |
 | `ink.heading` | `#142a4c` | Display headings |
 | `muted` | `#68758a` | Secondary text, captions |
 | `muted.light` | `#8490a1` | Category labels, counts |

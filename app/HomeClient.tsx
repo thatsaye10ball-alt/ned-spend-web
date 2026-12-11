@@ -99,6 +99,10 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   const [savedCount, setSavedCount] = useState(0);
   const [notice, setNotice] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
+  // Temu-style deal discovery: price bands + sort, all from real
+  // catalog prices (no invented discounts or scarcity).
+  const [priceBand, setPriceBand] = useState<"all" | "under35" | "35to50" | "50to100">("all");
+  const [sort, setSort] = useState<"featured" | "price-low" | "biggest-saving">("featured");
   // Search suggestions: real catalog products whose name matches what
   // the shopper typed — no invented trending terms.
   const suggestions = useMemo(() => {
@@ -110,19 +114,34 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   // seed catalog carries the full text; live products (no contents
   // in the client yet) match on name, blurb and category.
   const filtered = useMemo(() => {
-    const byCategory = category === "All" ? products : products.filter((p) => p.category === category);
-    if (query.trim() === "") return byCategory;
+    const inBand = (p: Product) =>
+      priceBand === "all" ? true
+      : priceBand === "under35" ? p.price < 35
+      : priceBand === "35to50" ? p.price >= 35 && p.price <= 50
+      : p.price > 50 && p.price <= 100;
+    const byCategory = (category === "All" ? products : products.filter((p) => p.category === category)).filter(inBand);
+    const sorted = [...byCategory].sort((a, b) =>
+      sort === "price-low" ? a.price - b.price
+      : sort === "biggest-saving" ? (b.oldPrice - b.price) - (a.oldPrice - a.price)
+      : 0,
+    );
+    if (query.trim() === "") return sorted;
     const seedById = new Map(SEED_PRODUCTS.map((s) => [s.slug, s]));
-    return byCategory.filter((p) => {
+    return sorted.filter((p) => {
       const seed = seedById.get(p.id);
       const haystack = seed
         ? [seed.name, seed.blurb, seed.category, ...seed.contents].join(" ")
         : [p.name, p.blurb ?? "", p.category].join(" ");
       return matchesQuery(haystack, query);
     });
-  }, [category, query, products]);
+  }, [category, query, products, priceBand, sort]);
   const inStockProducts = useMemo(() => products.filter(isInStock), [products]);
-  const deals = useMemo(() => inStockProducts.filter((p) => discountPercent(p) >= 1).sort((a, b) => discountPercent(b) - discountPercent(a)), [inStockProducts]);
+  const deals = useMemo(() => inStockProducts.filter((p) => discountPercent(p) >= 1).sort((a, b) => discountPercent(b) - discountPercent(a) || a.price - b.price), [inStockProducts]);
+  // Real catalog numbers only: biggest genuine saving + price range.
+  const biggestSaving = deals.reduce((m, p) => Math.max(m, p.oldPrice - p.price), 0);
+  const priceRange = inStockProducts.length
+    ? { min: Math.min(...inStockProducts.map((p) => p.price)), max: Math.max(...inStockProducts.map((p) => p.price)) }
+    : null;
   // No sales data yet — labelled on the page, sorted by stock (highest first).
   const bestSellers = useMemo(() => [...inStockProducts].sort((a, b) => (b.availableStock ?? 0) - (a.availableStock ?? 0)), [inStockProducts]);
   // No arrival dates yet — labelled on the page, reverse catalog order.
@@ -175,7 +194,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   };
 
   return <main>
-    <div className="bg-gradient-to-r from-navy via-brand-dark to-brand py-2 text-center text-xs font-semibold tracking-wide text-white">Welcome to NED SPEND <span className="px-2 text-white/50">•</span> Shop More. Spend Less.</div>
+    <div className="bg-gradient-to-r from-navy via-brand-dark to-brand py-2 text-center text-xs font-semibold tracking-wide text-white">NED SPEND <span className="px-2 text-white/50">•</span> Shop More. Spend Less. <span className="px-2 text-white/50">•</span> Supplier-direct deals, tracked delivery</div>
     <header className="sticky top-0 z-20 flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-[max(32px,calc((100%-1240px)/2))] shadow-[0_2px_12px_rgba(23,63,112,0.05)] max-[900px]:gap-3.5 max-[900px]:px-5 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:gap-2.5 max-[640px]:px-3.5 max-[640px]:py-2.5">
       <button className="hidden items-center border-0 bg-transparent p-1.5 text-[#263d5c] max-[640px]:flex" aria-label="Open menu" onClick={() => setMobileMenu(!mobileMenu)}><Menu /></button>
       {/* Logo top left: teddy bear + wordmark, the only teddy bear on the page. */}
@@ -267,7 +286,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <div className="relative z-[1]">
             <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]"><Sparkles size={15} /> NED SPEND COLLECTION</div>
             <h1 className="my-[18px] font-display text-[52px] font-extrabold leading-[1.08] tracking-[-2px] text-[#142a4c] max-[900px]:text-[43px] max-[640px]:text-[42px]">Discover More.<br /><em className="not-italic text-brand">Spend Less.</em></h1>
-            <p className="max-w-[440px] text-sm leading-relaxed text-[#5f6f85] max-[640px]:text-[13px]">Shop the collection — everyday essentials from trusted suppliers, with prices that make every dollar go further.</p>
+            <p className="max-w-[440px] text-sm leading-relaxed text-[#5f6f85] max-[640px]:text-[13px]">Everyday finds and bundle deals from trusted suppliers, shipped direct to your door.{priceRange ? ` In stock now from $${priceRange.min.toFixed(2)} to $${priceRange.max.toFixed(2)}.` : ""}</p>
             <Button className="mt-3" onClick={() => scrollTo("products")}>Shop the collection <ArrowRight size={18} /></Button>
             <div className="mt-[26px] flex gap-[23px] text-[11px] text-[#456184]"><span className="flex items-center gap-1.5"><ShieldCheck size={16} /> Secure shopping</span><span className="flex items-center gap-1.5"><Truck size={16} /> Order tracking</span></div>
             {/* Shopco-style stat row — real catalog numbers only, no
@@ -313,6 +332,22 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           ))}
         </section>
 
+        {/* Quick discovery — Temu-style deal chips. Every chip filters
+            or scrolls using real catalog data; no fake trending terms. */}
+        <nav className="mb-10 flex gap-2 overflow-x-auto pb-1" aria-label="Quick discovery">
+          {[
+            { label: "🔥 Today's Deals", action: () => scrollTo("deals") },
+            { label: "Under $35", action: () => { setPriceBand("under35"); scrollTo("products"); } },
+            { label: "$35–$50 deals", action: () => { setPriceBand("35to50"); scrollTo("products"); } },
+            { label: "Home & Kitchen", action: () => goToCategory("Home & Kitchen") },
+            { label: "Pet Supplies", action: () => goToCategory("Pet Supplies") },
+            { label: "Car Accessories", action: () => goToCategory("Car Accessories") },
+            { label: "New Arrivals", action: () => scrollTo("new-arrivals") },
+          ].map((chip) => (
+            <button key={chip.label} onClick={chip.action} className="shrink-0 rounded-full border border-[#c3d6f7] bg-white px-4 py-2 text-xs font-bold text-[#1769C2] shadow-sm transition-all hover:border-brand hover:bg-brand-pale active:scale-[0.97]">{chip.label}</button>
+          ))}
+        </nav>
+
         {/* How it works — the supplier-direct model, stated honestly:
             you order, payment is verified first, then the supplier
             ships direct to you, and tracking follows the order. No
@@ -342,7 +377,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         </section>
 
         <section className="mb-12" id="deals">
-          <SectionHeader eyebrow="Deals & Offers" title="Deals & Offers" sub="Discounted products — compare-at price above the selling price." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
+          <SectionHeader eyebrow="Deals & Offers" title="Today's Deals" sub={biggestSaving > 0 ? `Genuine discounts only — save up to $${biggestSaving.toFixed(2)} vs compare-at price.` : "Genuine discounts only — compare-at price above the selling price."} viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
           {deals.length > 0 ? <div className="scroll-row mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <div className="mt-6 rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center"><p className="m-0 font-display text-[17px] font-extrabold text-[#142a4c]">No deals right now</p><p className="mx-auto mt-1.5 max-w-[420px] text-xs leading-relaxed text-muted">Deals appear here when a product has a compare-at price above its selling price — no invented discounts.</p></div>}
         </section>
 
@@ -406,13 +441,31 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           {!liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</p>}
           {liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.</p>}
           <div className="flex gap-2.5 overflow-auto py-[23px]">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs transition-all active:scale-[0.97] ${category === c.supabase ? "border-brand bg-brand font-bold text-white shadow-primary" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}>{"slug" in c ? <CategoryChip slug={c.slug} size={24} /> : <LayoutGrid size={15} />}{c.display}</button>)}</div>
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            {([
+              ["all", "All prices"],
+              ["under35", "Under $35"],
+              ["35to50", "$35–$50"],
+              ["50to100", "$50–$100"],
+            ] as const).map(([band, label]) => (
+              <button key={band} onClick={() => setPriceBand(band)} aria-pressed={priceBand === band} className={`rounded-full border px-3.5 py-1.5 text-xs transition-all active:scale-[0.97] ${priceBand === band ? "border-[#1769C2] bg-[#1769C2] font-bold text-white" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}>{label}</button>
+            ))}
+            <label className="ml-auto flex items-center gap-2 text-xs font-semibold text-[#4a5a70]">
+              Sort
+              <select value={sort} onChange={(e) => setSort(e.target.value as typeof sort)} className="h-9 rounded-full border border-[#e1e9f4] bg-white px-3 text-xs font-semibold text-[#25344c]" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: low to high</option>
+                <option value="biggest-saving">Biggest saving</option>
+              </select>
+            </label>
+          </div>
           <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
             {filtered.map(productCard)}
             {filtered.length === 0 && (
               <div className="col-span-full rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center">
                 <p className="m-0 font-display text-[17px] font-extrabold text-[#142a4c]">No products match that search</p>
                 <p className="mx-auto mt-1.5 max-w-[420px] text-xs leading-relaxed text-muted">Try another term or category — the catalog grows as suppliers are connected.</p>
-                <Button variant="outline" className="mt-4" onClick={() => { setQuery(""); setCategory("All"); }}>Clear search &amp; filters</Button>
+                <Button variant="outline" className="mt-4" onClick={() => { setQuery(""); setCategory("All"); setPriceBand("all"); setSort("featured"); }}>Clear search &amp; filters</Button>
               </div>
             )}
           </div>

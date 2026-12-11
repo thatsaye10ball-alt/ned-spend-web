@@ -43,23 +43,23 @@ export const seedProducts: Product[] = SEED_PRODUCTS.map((p) => ({
   deliveryDaysMax: p.deliveryDaysMax,
 }));
 
-// Locked design categories → Supabase category names (migration 0001).
-// "More" expands to the remaining Supabase category, Pet Supplies.
+// Blueprint category priority (2026-12-11): Home & Kitchen, Pet,
+// Car, Sports/Fitness, Accessories/Clothing, Electronics gadgets,
+// then Beauty and Toys.
 export const DISPLAY_CATEGORIES = [
-  { display: "Electronics", supabase: "Electronics & Accessories", slug: "electronics-accessories", emoji: "🎧" },
-  { display: "Home", supabase: "Home & Kitchen", slug: "home-kitchen", emoji: "🏠" },
-  { display: "Fashion", supabase: "Fashion & Accessories", slug: "fashion-accessories", emoji: "👟" },
-  { display: "Beauty", supabase: "Beauty & Personal Care", slug: "beauty-personal-care", emoji: "✨" },
-  { display: "Sports", supabase: "Sports & Fitness", slug: "sports-fitness", emoji: "🏃" },
-  { display: "Toys", supabase: "Toys & Games", slug: "toys-games", emoji: "🧩" },
-  { display: "Automotive", supabase: "Car Accessories", slug: "car-accessories", emoji: "🚗" },
+  { display: "Home & Kitchen", supabase: "Home & Kitchen", slug: "home-kitchen", emoji: "🏠" },
   { display: "Pet Supplies", supabase: "Pet Supplies", slug: "pet-supplies", emoji: "🐾" },
+  { display: "Automotive", supabase: "Car Accessories", slug: "car-accessories", emoji: "🚗" },
+  { display: "Sports & Fitness", supabase: "Sports & Fitness", slug: "sports-fitness", emoji: "🏃" },
+  { display: "Fashion & Accessories", supabase: "Fashion & Accessories", slug: "fashion-accessories", emoji: "👟" },
+  { display: "Electronics Gadgets", supabase: "Electronics & Accessories", slug: "electronics-accessories", emoji: "🎧" },
+  { display: "Beauty", supabase: "Beauty & Personal Care", slug: "beauty-personal-care", emoji: "✨" },
+  { display: "Toys & Games", supabase: "Toys & Games", slug: "toys-games", emoji: "🧩" },
 ] as const;
 
 export const SIDEBAR_CATEGORIES = [
   { display: "All Categories", supabase: "All", emoji: "✦" },
-  ...DISPLAY_CATEGORIES.slice(0, 7),
-  { display: "More", supabase: "Pet Supplies", emoji: "➕" },
+  ...DISPLAY_CATEGORIES,
 ];
 
 export const toneForCategory: Record<string, string> = {

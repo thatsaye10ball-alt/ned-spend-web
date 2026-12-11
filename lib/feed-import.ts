@@ -20,7 +20,10 @@
 //   product_slug, supplier_name, supplier_sku, cost_cents, shipping_cents,
 //   delivery_days_min, delivery_days_max, stock_quantity
 // Optional: reliability_score (50), cancellation_rate (0),
-//   is_approved (false), supplier_product_id (empty)
+//   is_approved (false), supplier_product_id (empty),
+//   warehouse (""), retail_price_cents (empty) — candidate-intake
+//   fields from lib/supplier-candidates.ts; retail is the proposed
+//   selling price, re-checked by smart pricing before publish.
 
 export interface FeedRow {
   line: number;
@@ -36,6 +39,10 @@ export interface FeedRow {
   cancellationRate: number;
   isApproved: boolean;
   supplierProductId: string;
+  /** Warehouse location as shown by the supplier, e.g. "US Warehouse". */
+  warehouse: string;
+  /** Proposed retail price in cents, or null when not supplied. */
+  retailPriceCents: number | null;
 }
 
 export interface RejectedRow {
@@ -153,6 +160,8 @@ export function validateFeedRow(cells: Record<string, string>, line: number): Fe
     cancellationRate: cancellation,
     isApproved: approvedRaw === "true",
     supplierProductId: (cells.supplier_product_id ?? "").trim(),
+    warehouse: (cells.warehouse ?? "").trim(),
+    retailPriceCents: parseOptionalInt(cells.retail_price_cents ?? "", "retail_price_cents", line),
   };
 }
 
