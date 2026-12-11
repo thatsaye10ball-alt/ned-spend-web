@@ -8,21 +8,22 @@ import type { LiveProductRow } from "./supabase";
 import { emojiForCategory, toneForCategory } from "./storefront-products";
 
 export function mergeLiveCatalog(rows: LiveProductRow[] | null): SeedProduct[] {
-  if (!rows) return SEED_PRODUCTS;
+  if (!rows) return SEED_PRODUCTS.map((p) => ({ ...p, stockConfirmed: false }));
   return rows.map((r) => {
     const seed = SEED_PRODUCTS.find((p) => p.slug === r.slug);
     const category = (r.categories?.name ?? seed?.category ?? "Home & Kitchen") as SeedProduct["category"];
     if (seed) {
       return { ...seed, name: r.name, category, price: r.price_cents / 100,
         compareAtPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
-        availableStock: r.available_stock !== undefined && r.available_stock > 0 ? r.available_stock : seed.availableStock };
+        availableStock: r.available_stock !== undefined && r.available_stock > 0 ? r.available_stock : seed.availableStock,
+        stockConfirmed: false }; // seed bundles: stock is illustrative until a real supplier feed syncs, never shown as a count
     }
     return { slug: r.slug, name: r.name, category, price: r.price_cents / 100,
       compareAtPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
       emoji: emojiForCategory[category] ?? "🛍️",
       tone: (toneForCategory[category] ?? "blue") as SeedProduct["tone"],
       blurb: r.description ?? "Supplier-direct product. Full details confirmed at listing.",
-      contents: [], availableStock: r.available_stock ?? 0,
+      contents: [], availableStock: r.available_stock ?? 0, stockConfirmed: (r.available_stock ?? 0) > 0,
       deliveryDaysMin: 0, deliveryDaysMax: 0 };
   });
 }

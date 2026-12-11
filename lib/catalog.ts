@@ -79,10 +79,13 @@ export interface InventoryStatusInfo {
   detail: string;
 }
 
-export function getInventoryStatus(product: Pick<SeedProduct, "slug" | "availableStock">): InventoryStatusInfo {
+export function getInventoryStatus(product: Pick<SeedProduct, "slug" | "availableStock" | "stockConfirmed">): InventoryStatusInfo {
   const sync = getSyncState(product.slug);
-  if (product.availableStock <= 0) {
+  if (product.availableStock <= 0 && product.stockConfirmed !== false) {
     return { status: "out_of_stock", label: "Out of stock", detail: "No units available from any supplier right now." };
+  }
+  if (product.stockConfirmed === false) {
+    return { status: "checking", label: "Availability checking", detail: "Stock is unconfirmed until the supplier feed syncs — no stock count is shown." };
   }
   if (sync === "stale") {
     return {

@@ -45,6 +45,8 @@ export interface SeedProduct {
   flags?: string[];
   /** Units available across seed suppliers (illustrative, not live). */
   availableStock: number;
+  /** True only from fresh supplier sync; seed figures are unconfirmed. */
+  stockConfirmed?: boolean;
   /** Fastest delivery estimate in days (illustrative, not live). */
   deliveryDaysMin: number;
   deliveryDaysMax: number;

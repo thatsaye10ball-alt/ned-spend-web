@@ -1409,4 +1409,13 @@ test("stripe: server price validation ignores client prices, rejects unknown/bad
   assert.strictEqual(checkoutMetadata(ok.lines).mode, "test");
 });
 
+test("product page: unconfirmed seed stock shows Availability checking, never a count", () => {
+  const st = getInventoryStatus({ slug: "fur-free-home-kit", availableStock: 376, stockConfirmed: false });
+  assert.strictEqual(st.status, "checking");
+  assert.strictEqual(st.label, "Availability checking");
+  assert.ok(!st.detail.includes("376"));
+  const merged = mergeLiveCatalog([{ id: "1", name: "Fur-Free Home Kit", slug: "fur-free-home-kit", price_cents: 3999, compare_at_price_cents: 4376, categories: { name: "Pet Supplies" }, available_stock: 0 } as never]);
+  assert.strictEqual(merged[0].stockConfirmed, false);
+});
+
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

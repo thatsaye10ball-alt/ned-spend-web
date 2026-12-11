@@ -14,7 +14,7 @@
 import { BrandLogo } from "../../../components/brand-logo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight, Star, BadgeCheck } from "lucide-react";
+import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight, Star } from "lucide-react";
 import { SEED_PRODUCTS } from "../../../lib/seed-products";
 import { fetchActiveProductsWithStock } from "../../../lib/supabase";
 import { mergeLiveCatalog } from "../../../lib/live-catalog";
@@ -29,6 +29,7 @@ import { StockBadge } from "../../../components/ui/stock-badge";
 import { ProductCard, type ProductCardData } from "../../../components/product-card";
 import { FlagNote, SeedBanner } from "../../../components/ui/page-shell";
 import { siteMetadata } from "../../../lib/site";
+import { stripeTestEnabled } from "../../../lib/stripe-server";
 
 export function generateStaticParams() {
   return SEED_PRODUCTS.map((p) => ({ slug: p.slug }));
@@ -50,8 +51,10 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
   const product = catalog.find((p) => p.slug === params.slug);
   if (!product) notFound();
 
-  const inStock = product.availableStock > 0;
-  const lowStock = inStock && product.availableStock < 10;
+  const stockConfirmed = product.stockConfirmed === true;
+  const inStock = !stockConfirmed || product.availableStock > 0;
+  const lowStock = stockConfirmed && inStock && product.availableStock < 10;
+  const stripeTest = stripeTestEnabled();
   const status = getInventoryStatus(product);
   const discount = discountPercent(product.price, product.compareAtPrice);
   // "You may also like" — other seed products, link-only cards
@@ -83,7 +86,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
       <header className="flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-8 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:px-3.5">
         <BrandLogo priority />
       </header>
-      <div className="mx-auto max-w-store px-4 pb-16 pt-6 max-[767px]:pb-36 sm:px-8">
+      <div className="mx-auto max-w-store px-4 pb-16 pt-6 max-[767px]:pb-44 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm">
           <Link href="/" className="inline-flex items-center gap-1 text-brand no-underline hover:underline">
             <ArrowLeft size={14} /> All products
@@ -99,9 +102,9 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
           <span className="font-bold text-[#25344c]" aria-current="page">{product.name}</span>
         </nav>
         <SeedBanner>
-          Pre-launch listing — stock and delivery figures are estimates until supplier sync is live, and checkout is not connected yet.
+          Pre-launch listing — availability and delivery are being confirmed with the supplier. Stripe test checkout is being set up; no real payment is taken yet.
         </SeedBanner>
-        <div className="mt-[18px] grid grid-cols-1 gap-9 max-[640px]:gap-[18px] md:grid-cols-2">
+        <div className="mt-[18px] grid grid-cols-1 items-start gap-9 max-[640px]:gap-[18px] md:grid-cols-2 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_300px]">
           <ProductGallery
             name={product.name}
             emoji={product.emoji}
@@ -122,7 +125,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 <span className="w-full text-[10px] font-extrabold uppercase tracking-[1.2px] text-muted">Selling price</span>
                 <strong className="text-[36px] font-extrabold tabular-nums tracking-[-0.5px] text-[#172b4a]">${product.price.toFixed(2)}</strong>
                 {product.compareAtPrice > product.price && (
-                  <span className="text-sm text-muted">Regular <del className="tabular-nums">${product.compareAtPrice.toFixed(2)}</del></span>
+                  <span className="text-sm text-muted">List price <del className="tabular-nums">${product.compareAtPrice.toFixed(2)}</del></span>
                 )}
                 {discount >= 1 && (
                   <span className="rounded-full bg-[#ff3333]/10 px-2.5 py-1 text-[11px] font-bold text-[#ff3333]">
@@ -130,23 +133,17 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                   </span>
                 )}
                 {product.compareAtPrice > product.price && (
-                  <span className="rounded-full bg-[#e7f6ec] px-2.5 py-1 text-[11px] font-bold text-[#1d7a3a]">
-                    You save ${(product.compareAtPrice - product.price).toFixed(2)} (
-                    {discount}% off)
-                  </span>
+                  <span className="text-sm font-bold text-[#1d7a3a]">Save ${(product.compareAtPrice - product.price).toFixed(2)}</span>
                 )}
               </div>
-              {discount >= 1 && (
-                <p className="m-0 mt-2 flex items-center gap-1.5 text-[11px] font-bold text-[#1d7a3a]">
-                  <BadgeCheck size={14} /> Verified discount — {discount}% below the regular price, calculated from the prices above.
-                </p>
-              )}
+
               <div className="mt-3 flex flex-col gap-2 text-xs text-[#456184]">
                 <span className="flex flex-wrap items-center gap-2">
                   <StockBadge info={status} />
-                  {inStock && (
-                    <span>{lowStock ? `Only ${product.availableStock} left in stock` : `${product.availableStock} in stock`}</span>
+                  {stockConfirmed && inStock && (
+                    <span>{lowStock ? `Only ${product.availableStock} left in stock` : "In stock"}</span>
                   )}
+                  {!stockConfirmed && <span>Availability checking — confirmed before any order ships</span>}
                 </span>
                 {status.status === "checking" && <FlagNote>⚠ {status.detail}</FlagNote>}
                 <span className="flex items-center gap-1.5">
@@ -156,22 +153,31 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                     : "Currently out of stock"}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck size={15} className="shrink-0 text-brand" /> Secure shopping — checkout will be enabled after payments are connected.
+                  <ShieldCheck size={15} className="shrink-0 text-brand" /> {stripeTest ? "Secure checkout via Stripe (test mode — no real money)." : "Secure shopping — Stripe test checkout being set up; payment stays disabled until test keys are configured."}
                 </span>
               </div>
             </div>
-            {inStock ? (
-              <div className="grid grid-cols-[1fr_auto] items-start gap-2.5">
-                <AddToCartButton slug={product.slug} name={product.name} price={product.price} />
-                <WishlistButton slug={product.slug} name={product.name} />
-              </div>
-            ) : (
-              <Button className="mt-1 w-full" disabled>
-                Out of stock
-              </Button>
-            )}
           </div>
+          <aside id="buy-box" className="rounded-[14px] border border-brand-line bg-white p-4 shadow-[0_1px_3px_rgba(26,63,112,0.05)] md:col-span-2 xl:col-span-1">
+            <strong className="text-[26px] font-extrabold tabular-nums text-[#172b4a]">${product.price.toFixed(2)}</strong>
+            <p className="m-0 mt-1 flex items-center gap-1.5 text-xs text-[#456184]"><Truck size={14} className="text-brand" /> {product.deliveryDaysMax > 0 ? `Delivery estimate ${product.deliveryDaysMin}–${product.deliveryDaysMax} days, supplier-direct` : "Delivery estimate confirmed at checkout, supplier-direct"}</p>
+            <p className="m-0 mt-1 text-xs font-bold text-[#1d7a3a]">{stockConfirmed ? (inStock ? "In stock" : "Out of stock") : "Availability checking"}</p>
+            <div className="mt-3">
+              {inStock ? <AddToCartButton slug={product.slug} name={product.name} price={product.price} stripeTestEnabled={stripeTest} /> : <Button className="w-full" disabled>Out of stock</Button>}
+            </div>
+            <div className="mt-2"><WishlistButton slug={product.slug} name={product.name} /></div>
+            <p className="m-0 mt-3 flex items-center gap-1.5 text-[11px] text-muted"><ShieldCheck size={13} className="text-brand" /> {stripeTest ? "Secure checkout via Stripe (test mode)." : "Stripe test checkout being set up."}</p>
+          </aside>
         </div>
+        <section className="mt-10">
+          <h2 className="my-2 font-display text-xl font-extrabold text-ink">About this item</h2>
+          <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[13px] leading-relaxed text-muted">
+            <li>{product.blurb}</li>
+            {product.contents.length > 0 && <li>Includes: {product.contents.join(", ")}.</li>}
+            <li>Shipped direct from the supplier — NED SPEND never handles the package; tracking shows in your account once shipped.</li>
+            <li>No fake ratings or reviews: feedback appears only from verified purchases.</li>
+          </ul>
+        </section>
         {product.contents.length > 0 && (<section className="mt-10">
           <h2 className="my-2 font-display text-xl font-extrabold text-ink">What&apos;s in the bundle</h2>
           <ul className="mt-3 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
@@ -192,15 +198,16 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
           ))}
         </section>)}
         <section className="mt-10">
-          <h2 className="my-2 font-display text-xl font-extrabold text-ink">Specifications</h2>
+          <h2 className="my-2 font-display text-xl font-extrabold text-ink">Product details</h2>
           <dl className="mt-3 overflow-hidden rounded-[14px] border border-brand-line bg-white text-[13px]">
             {[
-              ["Department", product.category],
-              ["SKU", product.slug],
-              ["What you get", `${product.contents.length} item${product.contents.length === 1 ? "" : "s"}: ${product.contents.join(", ")}`],
-              ["Options", "Pack size 1, 2 or 3 at the same unit price — no variants on this listing yet"],
-              ["Shipping estimate", product.deliveryDaysMax > 0 ? `${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier (estimate, confirmed at checkout)` : "Confirmed at checkout, shipped direct from the supplier"],
-              ["Stock", inStock ? `${product.availableStock} available (seed figure, confirming with supplier)` : "Out of stock"],
+              ["Quantity", "1 bundle"],
+              ["What's included", product.contents.length ? product.contents.join(", ") : "Confirmed at listing"],
+              ["Dimensions", "Confirm with supplier — not listed yet"],
+              ["Materials", "Confirm with supplier — not listed yet"],
+              ["Specifications", `${product.category} · SKU ${product.slug}`],
+              ["Shipping", product.deliveryDaysMax > 0 ? `Estimate ${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier; confirmed at checkout` : "Confirmed at checkout, shipped direct from the supplier"],
+              ["Stock", stockConfirmed ? (inStock ? "In stock" : "Out of stock") : "Availability checking — unconfirmed until supplier sync"],
               ["Returns", "Request from your account order page; reviewed before any refund is marked complete"],
             ].map(([k, v], i) => (
               <div key={k} className={`grid grid-cols-[160px_1fr] gap-3 px-4 py-3 max-[640px]:grid-cols-[110px_1fr] ${i % 2 ? "bg-brand-pale/60" : ""}`}>
@@ -242,8 +249,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               <b className="mt-3 block text-[13px] text-[#142a4c]">Returns, reviewed fairly</b>
               <p className="m-0 mt-1 text-[12px] leading-relaxed text-muted">
                 Returns are requested from your account&apos;s order page once an order exists and go
-                to pending review — no order can be placed yet, because checkout opens only after
-                payments are connected.
+                to pending review once an order exists. Stripe test checkout is being set up; no real payment is taken yet.
               </p>
             </div>
           </div>
