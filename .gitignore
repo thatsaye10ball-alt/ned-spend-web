@@ -51,3 +51,13 @@ wrangler.toml
 .ploy-work/**/*.gif
 .ploy-work/**/*.zip
 .ploy-work/**/*.html
+logs/
+lost+found/
+.ploy/
+.ploy-work/**/*.avif
+.ploy-work/**/*.pdf
+.ploy-work/**/*.har
+.ploy-work/**/*.webm
+.ploy-work/**/*.mp4
+.ploy-work/**/lock/
+.ploy-work/**/*.lock
