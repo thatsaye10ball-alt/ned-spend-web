@@ -329,7 +329,7 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
                   <ChevronDown className="hidden size-3.5 opacity-60 lg:block" aria-hidden="true" />
                 </a>
               ))}
-              <a href="/c/home-kitchen?sort=new" className="shrink-0 rounded-button px-3.5 py-2 text-sm font-semibold hover:bg-ploy-neutral-primary-s3">
+              <a href="/search?sort=new" className="shrink-0 rounded-button px-3.5 py-2 text-sm font-semibold hover:bg-ploy-neutral-primary-s3">
                 New arrivals
               </a>
               <a href="/sellers" className="shrink-0 rounded-button px-3.5 py-2 text-sm font-semibold hover:bg-ploy-neutral-primary-s3">
