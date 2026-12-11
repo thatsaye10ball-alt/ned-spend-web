@@ -1,4 +1,4 @@
--- NED SPEND migration 0008 — pre-launch RLS hardening. NOT APPLIED.
+-- NED SPEND migration 0008 — pre-launch RLS hardening. APPLIED + VERIFIED 2026-12-11.
 -- Apply in Supabase SQL Editor only after review + backup, then test
 -- with separate customer/seller/admin accounts (see docs/GO_LIVE_CHECKLIST.md).
 --
@@ -52,3 +52,33 @@ begin
   return new;
 end;
 $$;
+
+-- 4. Return requests: order_item_id must belong to the same order.
+-- (0007 checked the order was the customer's, but not that the item
+-- row belonged to that order.)
+drop policy if exists "customers open own return requests" on public.returns;
+create policy "customers open own return requests" on public.returns
+for insert to authenticated
+with check (
+  customer_user_id = auth.uid()
+  and status = 'pending_review'
+  and refund_cents is null
+  and admin_note is null
+  and reviewed_at is null
+  and exists (select 1 from public.orders o
+              where o.id = returns.order_id
+                and o.customer_user_id = auth.uid())
+  and (
+    order_item_id is null
+    or exists (select 1 from public.order_items oi
+               where oi.id = returns.order_item_id
+                 and oi.order_id = returns.order_id)
+  )
+);
+
+-- Verification after applying (SQL Editor):
+--   select polname, polrelid::regclass from pg_policy
+--   where polname in ('seller can create own products',
+--     'verified purchasers create own reviews',
+--     'customers open own return requests');
+--   -- expect 3 rows. Then run docs/RLS_TEST_PLAN.md account matrix.

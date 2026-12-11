@@ -12,10 +12,10 @@ until every "must" item is checked.
 - [ ] Business setup: entity/EIN/bank, seller's permit/sales-tax, bookkeeping. Counsel review of policies (drafts at /policies/*), supplier/seller contracts. Accountant before significant sales.
 
 ## Must — database/security
-- [ ] Apply supabase/migrations/0008_prelaunch_hardening.sql after review/backup (seller self-publish + fake-review holes). NOT applied by the audit.
+- [x] Migrations 0008 + 0009 applied and verified 2026-12-11 (3 RLS policies + stripe_webhook_events, RLS on, anon/authenticated revoked). Free plan has no scheduled backups — upgrade/backup decision still open. See docs/RLS_TEST_PLAN.md.
 - [ ] RLS test with separate customer/seller/admin accounts: customer sees only own orders; seller cannot publish/approve self or read supplier costs/other sellers; anon cannot read supplier_products, orders, profiles; admin can.
-- [ ] Confirm migrations 0001–0007 actually applied live (order_events/returns code degrades honestly if 0007 missing).
-- [ ] CSP header added + tested against Supabase/Stripe origins (baseline headers already set in next.config.mjs).
+- [x] Migrations 0001–0009 applied live (0001–0007 + seed 2026-12-07; 0008/0009 verified 2026-12-11).
+- [ ] CSP report-only header verified in browser against Supabase/Stripe/Google, then enforced (baseline headers in next.config.mjs).
 
 ## Must — suppliers/products
 - [ ] Written photo + resale permission per supplier/product (CJ/Alibaba unconfirmed; TopDawg terms still verify per product). Candidates stay draft-only until then.

@@ -140,7 +140,7 @@ export default function CategoryClient({
         <div className="rounded-[20px] border border-dashed border-[#b9d2f2] bg-white px-6 py-14 text-center shadow-soft">
           <p className="m-0 font-display text-[24px] font-extrabold text-ink">{categoryName ?? "This department"} is coming soon</p>
           <p className="mx-auto mt-2 max-w-[520px] text-[13px] leading-relaxed text-muted">We are lining up approved suppliers, authorized product photos, verified prices and US shipping before listing anything here. No placeholder products, no fake stock.</p>
-          <a href="/#departments" className="mt-5 inline-flex rounded-full bg-brand px-5 py-2.5 text-[13px] font-bold text-white no-underline shadow-primary">Browse departments with products</a>
+          <a href="/categories" className="mt-5 inline-flex rounded-full bg-brand px-5 py-2.5 text-[13px] font-bold text-white no-underline shadow-primary">Browse departments with products</a>
         </div>
       ) : filtered.length === 0 ? (
         <p className="py-11 text-center text-[#7c899c]">No products match those filters. Try another search term or price range.</p>

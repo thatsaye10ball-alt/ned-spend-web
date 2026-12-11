@@ -65,6 +65,16 @@ export function isKnownCarrier(value: string): value is Carrier {
   return value === "ups" || value === "fedex" || value === "usps" || value === "dhl";
 }
 
+/** Only https tracking links are rendered; stored supplier data must
+ *  never become a javascript:/data:/plain-http link on an order page. */
+export function safeTrackingUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch { return null; }
+}
+
 export function normalizeTrackingNumber(value: string): string {
   return value.trim().toUpperCase().replace(/[\s-]/g, "");
 }

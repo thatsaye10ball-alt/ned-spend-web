@@ -4,7 +4,7 @@
 // with tracking numbers, and the status timeline from order_events
 // (migration 0007). No fake tracking numbers: a shipment with no
 // tracking number says so, and a missing timeline says the timeline is
-// unavailable until migration 0007 is applied — it never invents events.
+// unavailable if the query fails — it never invents events.
 //
 // Styling: Tailwind utilities + shared ui components (PageShell, Table).
 // The timeline keeps the bespoke .timeline class in globals.css.
@@ -28,6 +28,7 @@ import {
   InfoNote,
 } from "../../../components/ui/page-shell";
 import { siteMetadata } from "../../../lib/site";
+import { safeTrackingUrl } from "../../../lib/tracking";
 
 export function generateMetadata({ params }: { params: { id: string } }) {
   return siteMetadata({
@@ -165,8 +166,8 @@ export default async function OrderDetailPage({
               <TableRow key={s.id}>
                 <TableCell>{s.carrier ?? "—"}</TableCell>
                 <TableCell>
-                  {s.tracking_url && s.tracking_number ? (
-                    <a href={s.tracking_url} target="_blank" rel="noreferrer" className="text-brand no-underline hover:underline">
+                  {safeTrackingUrl(s.tracking_url) && s.tracking_number ? (
+                    <a href={safeTrackingUrl(s.tracking_url) as string} target="_blank" rel="noreferrer" className="text-brand no-underline hover:underline">
                       {s.tracking_number}
                     </a>
                   ) : (
@@ -184,10 +185,8 @@ export default async function OrderDetailPage({
       <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Status timeline</h3>
       {!eventsAvailable ? (
         <InfoNote>
-          The timeline is unavailable until migration 0007
-          (supabase/migrations/0007_tracking_returns_audit.sql) is applied
-          to the live database — the order_events table does not exist yet.
-          No events are shown because none could be verified.
+          The timeline could not be loaded right now, so no events are
+          shown — none could be verified.
         </InfoNote>
       ) : events.length === 0 ? (
         <PageNote>
@@ -208,10 +207,9 @@ export default async function OrderDetailPage({
       <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Returns</h3>
       {!returnsAvailable ? (
         <InfoNote>
-          Filed returns cannot be listed yet — the returns table from
-          migration 0007 is not applied to the live database. A request
-          made now is saved as a local draft on this device (see below),
-          not filed.
+          Filed returns could not be loaded right now. A request made
+          now is saved as a local draft on this device (see below),
+          not filed, until it can be verified.
         </InfoNote>
       ) : returns.length === 0 ? (
         <PageNote>No returns requested for this order.</PageNote>

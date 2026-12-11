@@ -70,7 +70,7 @@ export const seedProducts: Product[] = SEED_PRODUCTS.map((p) => ({
 // Car, Sports/Fitness, Accessories/Clothing, Electronics gadgets,
 // then Beauty and Toys.
 export const DISPLAY_CATEGORIES = [
-  { display: "Home & Living", supabase: "Home & Kitchen", slug: "home-kitchen", subtitle: "Kitchen, storage, decor", emoji: "🏠" },
+  { display: "Home & Kitchen", supabase: "Home & Kitchen", slug: "home-kitchen", subtitle: "Kitchen, storage, decor", emoji: "🏠" },
   { display: "Pet Supplies", supabase: "Pet Supplies", slug: "pet-supplies", subtitle: "Pet accessories and essentials", emoji: "🐾" },
   { display: "Car Accessories", supabase: "Car Accessories", slug: "car-accessories", subtitle: "Organizers, cleaning, convenience", emoji: "🚗" },
   { display: "Sports & Fitness", supabase: "Sports & Fitness", slug: "sports-fitness", subtitle: "Training and outdoor gear", emoji: "🏃" },

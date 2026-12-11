@@ -7,20 +7,11 @@
 // reconciliation is proven and the owner enables them.
 import { NextResponse } from "next/server";
 import { stripeConfigStatus } from "../../../../lib/stripe-checkout";
-import { getStripe, claimWebhookEvent } from "../../../../lib/stripe-server";
+import { getStripe, claimWebhookEvent, finishWebhookEvent } from "../../../../lib/stripe-server";
+import { classifyStripeWebhookEvent, checkoutSessionPaymentConfirmed } from "../../../../lib/stripe-webhook";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-
-const HANDLED = new Set([
-  "checkout.session.completed",
-  "checkout.session.async_payment_succeeded",
-  "checkout.session.async_payment_failed",
-  "checkout.session.expired",
-  "payment_intent.succeeded",
-  "payment_intent.payment_failed",
-  "charge.refunded",
-]);
 
 export async function POST(req: Request) {
   const stripe = getStripe();
@@ -40,11 +31,24 @@ export async function POST(req: Request) {
 
   const claim = await claimWebhookEvent(event.id, event.type);
   if (claim === "duplicate") return NextResponse.json({ received: true, duplicate: true });
-
-  if (HANDLED.has(event.type)) {
-    const obj = event.data.object as { id?: string; amount_total?: number; currency?: string };
-    // Minimal log: ids/type/amount only, never card or personal data.
-    console.log("[NED SPEND] Stripe test webhook:", event.type, event.id, obj.id ?? "", obj.amount_total ?? "");
+  if (claim === "unavailable") {
+    return NextResponse.json({ error: "Webhook idempotency store unavailable; retry." }, { status: 503 });
   }
-  return NextResponse.json({ received: true, duplicate: false, type: event.type });
+  try {
+    const action = classifyStripeWebhookEvent(event.type);
+    const obj = event.data.object as { id?: string; amount_total?: number; payment_status?: string };
+    const paymentConfirmed = checkoutSessionPaymentConfirmed({
+      type: event.type, paymentStatus: obj.payment_status,
+    });
+    // Minimal log: ids/type/action only, never card or personal data.
+    // Record/reconcile only — no supplier order, no automatic refund.
+    console.log("[NED SPEND] Stripe test webhook:", event.type, event.id, action,
+      paymentConfirmed ? "payment_confirmed" : "payment_not_confirmed");
+    await finishWebhookEvent(event.id, true);
+    return NextResponse.json({ received: true, duplicate: false, type: event.type, action, paymentConfirmed });
+  } catch (e) {
+    await finishWebhookEvent(event.id, false);
+    console.error("[NED SPEND] Stripe webhook handling failed:", e instanceof Error ? e.message : "unknown");
+    return NextResponse.json({ error: "Webhook handling failed; retry." }, { status: 500 });
+  }
 }

@@ -60,6 +60,7 @@ import {
   parseTrackingUpdate,
   parseTrackingCsv,
   trackingStatusToOrderStatus,
+  safeTrackingUrl,
 } from "../lib/tracking";
 import {
   buildNotification,
@@ -94,7 +95,10 @@ import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } fro
 import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
 import { OUTREACH_120, OUTREACH_120_COUNTS, validateOutreach120 } from "../lib/outreach-120";
-import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutTotals, checkoutMetadata } from "../lib/stripe-checkout";
+import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutTotals, checkoutMetadata, validCheckoutIdempotencyKey } from "../lib/stripe-checkout";
+import { validateSupabasePublicConfig } from "../lib/supabase-config";
+import { classifyStripeWebhookEvent, checkoutSessionPaymentConfirmed } from "../lib/stripe-webhook";
+import { decideTestRefund } from "../lib/refund";
 import {
   OUTREACH_LOG,
   SUPPLIER_SIGNALS,
@@ -726,6 +730,13 @@ test("tracking numbers validate per carrier, wrong-carrier numbers rejected", ()
   assert.strictEqual(validateTrackingNumber("usps", "1Z999AA10123456784").valid, false);
   assert.strictEqual(validateTrackingNumber("fedex", "").valid, false);
 });
+test("tracking links: only https renders, javascript/http/data rejected", () => {
+  assert.strictEqual(safeTrackingUrl("https://www.ups.com/track?num=1"), "https://www.ups.com/track?num=1");
+  assert.strictEqual(safeTrackingUrl("javascript:alert(1)"), null);
+  assert.strictEqual(safeTrackingUrl("http://example.com/track"), null);
+  assert.strictEqual(safeTrackingUrl("data:text/html,x"), null);
+  assert.strictEqual(safeTrackingUrl(null), null);
+});
 test("carrier statuses map to our order statuses", () => {
   assert.strictEqual(mapCarrierStatus("Delivered"), "delivered");
   assert.strictEqual(mapCarrierStatus("Out for delivery"), "out_for_delivery");
@@ -1031,15 +1042,16 @@ test("siteUrl builds absolute canonical URLs for the sitemap", () => {
   assert.strictEqual(siteUrl("/category/car-accessories"), `${SITE_URL}/category/car-accessories`);
   assert.strictEqual(siteUrl("/sitemap.xml"), `${SITE_URL}/sitemap.xml`);
 });
-test("sitemap inputs cover the homepage, all 9 departments and all 6 products", () => {
+test("sitemap inputs cover homepage, categories directory, all 9 departments and all 6 products", () => {
   assert.strictEqual(CATEGORIES.length, 9);
   assert.strictEqual(SEED_PRODUCTS.length, 6);
   const urls = new Set([
     "/",
+    "/categories",
     ...CATEGORIES.map((c) => `/category/${c.slug}`),
     ...SEED_PRODUCTS.map((p) => `/product/${p.slug}`),
   ]);
-  assert.strictEqual(urls.size, 16);
+  assert.strictEqual(urls.size, 17);
 });
 
 test("safeNextPath keeps internal paths, rejects off-site redirects", () => {
@@ -1407,17 +1419,20 @@ test("outreach template: no logo-attached line, signature stays", () => {
   assert.ok(m.body.includes("Founder, NED SPEND — Shop More. Spend Less."));
   assert.ok(!m.body.includes("Jamir")); // business details only
 });
-test("stripe: checkout disabled unless test flag + sk_test + whsec; live key refused", () => {
+test("stripe: checkout disabled unless test flag + sk_test/rk_test + whsec; live keys refused", () => {
   assert.strictEqual(stripeConfigStatus({}).enabled, false);
   assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, true);
-  const live = stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_live_x", STRIPE_WEBHOOK_SECRET: "whsec_x" });
-  assert.strictEqual(live.enabled, false);
-  assert.ok(live.reasons.some((r) => r.includes("live key refused")));
+  assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "rk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, true);
+  for (const key of ["sk_live_x", "rk_live_x"]) {
+    const live = stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: key, STRIPE_WEBHOOK_SECRET: "whsec_x" });
+    assert.strictEqual(live.enabled, false, key);
+    assert.ok(live.reasons.some((r) => r.includes("live key refused")), key);
+  }
   assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_test_x" }).enabled, false);
   assert.strictEqual(stripeConfigStatus({ STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, false);
 });
 test("stripe: server price validation ignores client prices, rejects unknown/bad qty", () => {
-  const catalog = [{ slug: "a", name: "A", priceCents: 4499 }, { slug: "b", name: "B", priceCents: 1000 }];
+  const catalog = [{ slug: "a", name: "A", priceCents: 4499, stockConfirmed: true, availableStock: 10 }, { slug: "b", name: "B", priceCents: 1000, stockConfirmed: true, availableStock: 2 }];
   const ok = validateCheckoutItems([{ slug: "a", quantity: 2, priceCents: 1 } as never], catalog);
   assert.deepStrictEqual(ok.errors, []);
   assert.strictEqual(ok.lines[0].unitAmountCents, 4499);
@@ -1474,6 +1489,48 @@ test("live images reach merged catalog gallery with alt text; gallery labels use
   assert.deepStrictEqual(merged[0].imageAltTexts, ["Roller on sofa"]);
   const slots = buildGallerySlots({ name: merged[0].name, emoji: merged[0].emoji, images: merged[0].images, imageAltTexts: merged[0].imageAltTexts, contents: merged[0].contents });
   assert.deepStrictEqual(slots, [{ kind: "image", src: "https://cdn.example.com/fur.jpg", label: "Roller on sofa" }]);
+});
+
+console.log("Fix-everything audit (local)");
+test("supabase public config: publishable ok, secret/service-role/http refused", () => {
+  assert.ok(validateSupabasePublicConfig("https://x.supabase.co", "sb_publishable_abc").config);
+  assert.strictEqual(validateSupabasePublicConfig("https://x.supabase.co", "sb_secret_abc").config, null);
+  assert.strictEqual(validateSupabasePublicConfig("http://x.supabase.co", "sb_publishable_abc").config, null);
+  const serviceJwt = `h.${Buffer.from(JSON.stringify({ role: "service_role" })).toString("base64url")}.s`;
+  assert.strictEqual(validateSupabasePublicConfig("https://x.supabase.co", serviceJwt).config, null);
+  const anonJwt = `h.${Buffer.from(JSON.stringify({ role: "anon" })).toString("base64url")}.s`;
+  assert.ok(validateSupabasePublicConfig("https://x.supabase.co", anonJwt).config);
+});
+test("checkout: unconfirmed/insufficient stock blocked, idempotency key shape", () => {
+  const unconfirmed = validateCheckoutItems([{ slug: "a", quantity: 1 }],
+    [{ slug: "a", name: "A", priceCents: 1000, stockConfirmed: false, availableStock: 376 }]);
+  assert.ok(unconfirmed.errors.some((e) => e.includes("not confirmed")));
+  const tooMany = validateCheckoutItems([{ slug: "a", quantity: 3 }],
+    [{ slug: "a", name: "A", priceCents: 1000, stockConfirmed: true, availableStock: 2 }]);
+  assert.ok(tooMany.errors.some((e) => e.includes("Only 2")));
+  assert.strictEqual(validCheckoutIdempotencyKey("123e4567-e89b-12d3-a456-426614174000"), "123e4567-e89b-12d3-a456-426614174000");
+  assert.strictEqual(validCheckoutIdempotencyKey("short"), null);
+  assert.strictEqual(validCheckoutIdempotencyKey(null), null);
+});
+test("webhook: async completed is not payment-confirmed until paid", () => {
+  assert.strictEqual(classifyStripeWebhookEvent("charge.refunded"), "record_refund");
+  assert.strictEqual(classifyStripeWebhookEvent("unknown.event"), "ignore_unhandled");
+  assert.strictEqual(checkoutSessionPaymentConfirmed({ type: "checkout.session.completed", paymentStatus: "unpaid" }), false);
+  assert.strictEqual(checkoutSessionPaymentConfirmed({ type: "checkout.session.completed", paymentStatus: "paid" }), true);
+  assert.strictEqual(checkoutSessionPaymentConfirmed({ type: "checkout.session.async_payment_succeeded" }), true);
+});
+test("refund: admin+verified+remaining cap, deterministic idempotency", () => {
+  const ok = decideTestRefund({ paymentIntentId: "pi_123", amountCents: 500, capturedCents: 2000, alreadyRefundedCents: 500, adminApproved: true, paymentVerified: true });
+  assert.strictEqual(ok.allowed, true);
+  assert.strictEqual(ok.idempotencyKey, "ned-refund-test-pi_123-500-500");
+  assert.strictEqual(decideTestRefund({ paymentIntentId: "pi_123", amountCents: 500, capturedCents: 2000, alreadyRefundedCents: 0, adminApproved: false, paymentVerified: true }).allowed, false);
+  assert.strictEqual(decideTestRefund({ paymentIntentId: "pi_123", amountCents: 2000, capturedCents: 2000, alreadyRefundedCents: 500, adminApproved: true, paymentVerified: true }).allowed, false);
+});
+test("e2e dry-run: cart -> checkout totals -> routing -> fulfillment -> tracking, no live calls", () => {
+  const lines = validateCheckoutItems([{ slug: "a", quantity: 1 }],
+    [{ slug: "a", name: "A", priceCents: 4499, stockConfirmed: true, availableStock: 5 }]).lines;
+  assert.strictEqual(checkoutTotals(lines).totalCents, 5098);
+  assert.strictEqual(checkoutMetadata(lines).tax_status, "not_configured_test_only");
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

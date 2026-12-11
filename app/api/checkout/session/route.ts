@@ -1,13 +1,13 @@
 // POST /api/checkout/session — create a Stripe Checkout Session (test
 // mode only). Client sends slugs + quantities only; prices are
 // validated server-side from the catalog. Disabled (503) unless
-// STRIPE_TEST_MODE=true + sk_test_ key + webhook secret are present.
+// STRIPE_TEST_MODE=true + sk_test_/rk_test_ key + webhook secret are present.
 // No supplier order is placed here or anywhere on payment yet:
 // automatic purchasing stays OFF until test orders/refunds/reconcile.
 import { NextResponse } from "next/server";
-import { fetchActiveProducts } from "../../../../lib/supabase";
+import { fetchActiveProductsWithStock } from "../../../../lib/supabase";
 import { mergeLiveCatalog } from "../../../../lib/live-catalog";
-import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutMetadata } from "../../../../lib/stripe-checkout";
+import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutMetadata, validCheckoutIdempotencyKey } from "../../../../lib/stripe-checkout";
 import { getStripe } from "../../../../lib/stripe-server";
 
 export const runtime = "nodejs";
@@ -26,15 +26,24 @@ export async function POST(req: Request) {
   try { body = await req.json(); } catch {
     return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
   }
-  const rows = await fetchActiveProducts();
+  const rows = await fetchActiveProductsWithStock();
+  if (!rows) {
+    return NextResponse.json(
+      { error: "Live catalog unavailable — checkout is blocked rather than charging from seed data. Nothing was charged." },
+      { status: 503 },
+    );
+  }
   const catalog = mergeLiveCatalog(rows).map((p) => ({
     slug: p.slug, name: p.name, priceCents: Math.round(p.price * 100),
+    stockConfirmed: p.stockConfirmed === true,
+    availableStock: p.stockConfirmed ? p.availableStock : 0,
   }));
   const { lines, errors } = validateCheckoutItems(body.items, catalog);
   if (errors.length) return NextResponse.json({ error: errors.join(" ") }, { status: 400 });
 
   const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || new URL(req.url).origin;
   try {
+    const idempotencyKey = validCheckoutIdempotencyKey(req.headers.get("idempotency-key"));
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
       line_items: buildStripeLineItems(lines),
@@ -43,7 +52,7 @@ export async function POST(req: Request) {
       shipping_address_collection: { allowed_countries: ["US"] },
       metadata: checkoutMetadata(lines),
       payment_intent_data: { metadata: checkoutMetadata(lines) },
-    });
+    }, idempotencyKey ? { idempotencyKey: `ned-checkout-${idempotencyKey}` } : undefined);
     if (!session.url) return NextResponse.json({ error: "Stripe did not return a checkout URL." }, { status: 502 });
     return NextResponse.json({ url: session.url, sessionId: session.id, mode: "test" });
   } catch (e) {

@@ -12,8 +12,7 @@
 // with an empty cart there is no badge at all.
 //
 // Routes only — no behaviour change: Home → /, Categories → the
-// departments section on the homepage (or a category page when
-// already on one), Cart → /checkout (the cart summary lives there),
+// /categories directory (distinct from Home), Cart → /checkout,
 // Account → /account/orders (sign-in prompt when not signed in).
 
 "use client";
@@ -21,14 +20,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Home, LayoutGrid, ShoppingCart, UserRound } from "lucide-react";
+import { Home, Menu, ShoppingCart, UserRound } from "lucide-react";
 import { readCart } from "../lib/cart";
 
 const TABS = [
   { label: "Home", href: "/", icon: Home },
-  { label: "Categories", href: "/#departments", icon: LayoutGrid },
-  { label: "Checkout", href: "/checkout", icon: ShoppingCart },
   { label: "Account", href: "/account/orders", icon: UserRound },
+  { label: "Cart", href: "/checkout", icon: ShoppingCart },
+  { label: "Menu", href: "/categories", icon: Menu },
 ] as const;
 
 export function MobileTabBar() {
@@ -54,7 +53,7 @@ export function MobileTabBar() {
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
-    if (href === "/#departments") return pathname.startsWith("/category");
+    if (href === "/categories") return pathname === "/categories" || pathname.startsWith("/category/");
     if (href === "/checkout") return pathname === "/checkout";
     return pathname.startsWith("/account") || pathname.startsWith("/auth");
   };
@@ -77,7 +76,7 @@ export function MobileTabBar() {
           >
             <span className="relative">
               <Icon size={22} />
-              {label === "Checkout" && count !== null && count > 0 && (
+              {label === "Cart" && count !== null && count > 0 && (
                 <b className="absolute -right-2.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-[#ffb52e] px-1 text-[10px] leading-none text-[#132b50]">
                   {count > 99 ? "99+" : count}
                 </b>

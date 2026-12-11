@@ -14,12 +14,12 @@
 
 import { createBrowserClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabasePublicConfigFromEnv } from "./supabase-config";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const publicConfig = supabasePublicConfigFromEnv(process.env);
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
+export const isSupabaseConfigured = publicConfig !== null;
 
-export const supabaseBrowser: SupabaseClient | null = isSupabaseConfigured
-  ? createBrowserClient(supabaseUrl as string, supabasePublishableKey as string)
+export const supabaseBrowser: SupabaseClient | null = publicConfig
+  ? createBrowserClient(publicConfig.url, publicConfig.publishableKey)
   : null;

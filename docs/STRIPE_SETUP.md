@@ -14,7 +14,7 @@ set. Live keys are refused by the code in this build.
 ## Owner steps (keys never in chat, never in code)
 1. Stripe Dashboard → toggle **Test mode** (top right / Developers).
 2. Developers → API keys: copy **test** publishable (`pk_test_…`) and
-   secret (`sk_test_…`).
+   secret (`sk_test_…`) or restricted test key (`rk_test_…`).
 3. Vercel → ned-spend-web → Settings → Environment Variables (Production):
    - `STRIPE_TEST_MODE=true`
    - `STRIPE_SECRET_KEY=` test secret
@@ -29,23 +29,31 @@ set. Live keys are refused by the code in this build.
    `payment_intent.succeeded`, `payment_intent.payment_failed`,
    `charge.refunded`. Copy the signing secret (`whsec_…`) into Vercel
    as `STRIPE_WEBHOOK_SECRET`.
-5. Apply `supabase/migrations/0009_stripe_webhook_events.sql` in the
-   Supabase SQL Editor (durable webhook idempotency).
+5. Migration 0009 (durable webhook idempotency) was applied and
+   verified 2026-12-11 — no action needed.
 6. Redeploy Vercel (env vars need a new deployment).
-7. Test: add a product → checkout → Pay with Stripe test card
-   `4242 4242 4242 4242`, any future date/CVC. Expect success page,
-   webhook 200 in Stripe Dashboard, duplicate resend = `duplicate:true`.
-   Test cancel path too. No supplier order is placed in test mode.
+7. Test: use a product with **fresh confirmed stock** (unconfirmed/
+   seed stock is blocked by design) → checkout → Pay with Stripe test
+   card `4242 4242 4242 4242`, any future date/CVC. Expect success
+   page, webhook 200, duplicate resend = `duplicate:true`, async
+   unpaid session is NOT payment-confirmed. Test cancel path too.
+   No supplier order is placed in test mode.
+8. Refund test: signed-in admin calls `POST /api/admin/refunds` with
+   paymentIntentId, amountCents, capturedCents, alreadyRefundedCents,
+   `adminApproved:true`, `paymentVerified:true`. Over-remaining and
+   unapproved refunds must refuse; repeat call must not double-refund
+   (deterministic idempotency key).
 
 ## What the code does
 - `POST /api/checkout/session`: slugs+quantities only from client;
-  prices validated server-side from the catalog; flat $5.99 shipping
-  estimate line; tax $0 until Stripe Tax deliberately enabled.
+  prices + fresh confirmed stock validated server-side; live-catalog
+  outage blocks instead of seed charging; Idempotency-Key supported;
+  flat $5.99 shipping estimate line; tax $0 until Stripe Tax enabled.
 - `POST /api/stripe/webhook`: raw-body signature verification,
   live-mode events refused, event id claimed once (idempotency),
   minimal logging. No order creation / supplier purchasing / refunds
   yet — unlock only after test order + refund + reconciliation pass
   and owner approves live mode.
 - `/checkout/success`, `/checkout/cancel` pages.
-- Disabled (503 + honest UI) unless test flag + `sk_test_` +
+- Disabled (503 + honest UI) unless test flag + `sk_test_`/`rk_test_` +
   `whsec_` all present.

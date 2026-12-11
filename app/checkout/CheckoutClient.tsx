@@ -31,7 +31,7 @@
 
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CreditCard, Lock, Package, ShieldAlert } from "lucide-react";
 import { readCart, writeCart, clampQty } from "../../lib/cart";
@@ -79,6 +79,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
   const [draftRef, setDraftRef] = useState<string | null>(null);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  const checkoutAttempt = useRef<{ signature: string; key: string } | null>(null);
 
   useEffect(() => {
     setCart(readCart());
@@ -130,9 +131,13 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
     if (draft.errors.length) { setBlocked(false); return; }
     setPaying(true); setPayError(null); setBlocked(false);
     try {
+      const signature = lines.map((l) => `${l.product.slug}x${l.qty}`).sort().join(",");
+      if (checkoutAttempt.current?.signature !== signature) {
+        checkoutAttempt.current = { signature, key: crypto.randomUUID() };
+      }
       const res = await fetch("/api/checkout/session", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Idempotency-Key": checkoutAttempt.current.key },
         // Slugs + quantities only — server validates prices from catalog.
         body: JSON.stringify({ items: lines.map((l) => ({ slug: l.product.slug, quantity: l.qty })) }),
       });

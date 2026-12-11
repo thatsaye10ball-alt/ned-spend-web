@@ -9,16 +9,16 @@
 // from the page itself, and public pages stay public.
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { supabasePublicConfigFromEnv } from "./lib/supabase-config";
 
 export async function middleware(request: NextRequest) {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const config = supabasePublicConfigFromEnv(process.env);
   const response = NextResponse.next({ request });
 
   // No Supabase configured (local seed-only mode): nothing to refresh.
-  if (!url || !key) return response;
+  if (!config) return response;
 
-  const supabase = createServerClient(url, key, {
+  const supabase = createServerClient(config.url, config.publishableKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();

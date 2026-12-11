@@ -18,7 +18,7 @@ import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight, Star } f
 import { SEED_PRODUCTS } from "../../../lib/seed-products";
 import { fetchActiveProductsWithStock } from "../../../lib/supabase";
 import { mergeLiveCatalog } from "../../../lib/live-catalog";
-import { getInventoryStatus } from "../../../lib/catalog";
+import { getInventoryStatus, categorySlugForProduct } from "../../../lib/catalog";
 import { discountPercent } from "../../../lib/product-display";
 import AddToCartButton from "./AddToCartButton";
 import StickyAddToCart from "./StickyAddToCart";
@@ -91,11 +91,11 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
       <div className="mx-auto max-w-store px-4 pb-16 pt-6 max-[767px]:pb-44 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm">
           <Link href="/" className="inline-flex items-center gap-1 text-brand no-underline hover:underline">
-            <ArrowLeft size={14} /> All products
+            <ArrowLeft size={14} /> Home
           </Link>
           <ChevronRight size={14} className="text-[#9ba5b2]" aria-hidden="true" />
           <Link
-            href={`/category/${product.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+            href={`/category/${categorySlugForProduct(product)}`}
             className="text-brand no-underline hover:underline"
           >
             {product.category}

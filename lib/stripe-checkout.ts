@@ -1,7 +1,8 @@
 // NED SPEND — Stripe test-mode checkout logic (pure, no secrets).
 // Checkout is DISABLED unless ALL of: STRIPE_TEST_MODE=true,
-// STRIPE_SECRET_KEY is a test key (sk_test_…), STRIPE_WEBHOOK_SECRET
-// is set (whsec_…). A live key (sk_live_…) is refused outright in
+// STRIPE_SECRET_KEY is a test key (sk_test_… or restricted
+// rk_test_…), STRIPE_WEBHOOK_SECRET is set (whsec_…). Live keys
+// (sk_live_… / rk_live_…) are refused outright in
 // this build — live checkout needs a separate owner-approved change
 // after test orders, refunds and reconciliation pass.
 import { FLAT_SHIPPING_CENTS } from "./checkout-summary";
@@ -16,8 +17,8 @@ export function stripeConfigStatus(env: StripeEnv): StripeConfigStatus {
   if (env.STRIPE_TEST_MODE !== "true") reasons.push("STRIPE_TEST_MODE is not true");
   const key = env.STRIPE_SECRET_KEY ?? "";
   if (!key) reasons.push("STRIPE_SECRET_KEY missing");
-  else if (key.startsWith("sk_live_")) reasons.push("live key refused: test mode only");
-  else if (!key.startsWith("sk_test_")) reasons.push("STRIPE_SECRET_KEY is not a test key");
+  else if (key.startsWith("sk_live_") || key.startsWith("rk_live_")) reasons.push("live key refused: test mode only");
+  else if (!key.startsWith("sk_test_") && !key.startsWith("rk_test_")) reasons.push("STRIPE_SECRET_KEY is not a test key");
   const wh = env.STRIPE_WEBHOOK_SECRET ?? "";
   if (!wh) reasons.push("STRIPE_WEBHOOK_SECRET missing");
   else if (!wh.startsWith("whsec_")) reasons.push("STRIPE_WEBHOOK_SECRET malformed");
@@ -26,7 +27,12 @@ export function stripeConfigStatus(env: StripeEnv): StripeConfigStatus {
   return { enabled: reasons.length === 0, reasons };
 }
 
-export interface CatalogPrice { slug: string; name: string; priceCents: number }
+export interface CatalogPrice {
+  slug: string; name: string; priceCents: number;
+  /** Payment requires fresh supplier-confirmed stock, never seed figures. */
+  stockConfirmed?: boolean;
+  availableStock?: number;
+}
 export interface RequestedItem { slug?: unknown; quantity?: unknown }
 export interface ValidatedLine { slug: string; name: string; unitAmountCents: number; quantity: number }
 
@@ -52,6 +58,14 @@ export function validateCheckoutItems(
   for (const [slug, quantity] of merged) {
     const p = bySlug.get(slug)!;
     if (!Number.isInteger(p.priceCents) || p.priceCents <= 0) { errors.push(`Product ${slug} has no valid price.`); continue; }
+    if (p.stockConfirmed !== true || !Number.isInteger(p.availableStock) || (p.availableStock ?? 0) <= 0) {
+      errors.push(`Availability for ${p.name} is not confirmed yet — checkout is blocked until a supplier feed confirms stock.`);
+      continue;
+    }
+    if (quantity > (p.availableStock as number)) {
+      errors.push(`Only ${p.availableStock} confirmed in stock for ${p.name}.`);
+      continue;
+    }
     lines.push({ slug, name: p.name, unitAmountCents: p.priceCents, quantity });
   }
   if (lines.length === 0 && errors.length === 0) errors.push("Cart is empty.");
@@ -98,6 +112,17 @@ export function checkoutMetadata(lines: ValidatedLine[]): Record<string, string>
     items: lines.map((l) => `${l.slug}x${l.quantity}`).join(",").slice(0, 490),
     subtotal_cents: String(subtotalCents),
     shipping_cents: String(shippingCents),
+    shipping_status: "flat_estimate_not_carrier_quote",
+    tax_cents: "0",
+    tax_status: "not_configured_test_only",
     total_cents: String(totalCents),
   };
+}
+
+/** Client retry key for Stripe session creation. Shape-checked only;
+ *  Stripe deduplicates the create call for the same key+parameters. */
+export function validCheckoutIdempotencyKey(value: string | null): string | null {
+  if (!value) return null;
+  const clean = value.trim();
+  return /^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$/.test(clean) ? clean : null;
 }

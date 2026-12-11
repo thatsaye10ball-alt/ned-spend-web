@@ -9,14 +9,14 @@
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { ProductImageRow } from "./product-images";
+import { supabasePublicConfigFromEnv } from "./supabase-config";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const publicConfig = supabasePublicConfigFromEnv(process.env);
 
-export const isSupabaseConfigured = Boolean(supabaseUrl && supabasePublishableKey);
+export const isSupabaseConfigured = publicConfig !== null;
 
-export const supabase: SupabaseClient | null = isSupabaseConfigured
-  ? createClient(supabaseUrl as string, supabasePublishableKey as string)
+export const supabase: SupabaseClient | null = publicConfig
+  ? createClient(publicConfig.url, publicConfig.publishableKey)
   : null;
 
 export interface LiveProductRow {

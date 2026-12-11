@@ -20,7 +20,10 @@ export function mergeLiveCatalog(rows: LiveProductRow[] | null): SeedProduct[] {
       return { ...seed, name: r.name, category, images, imageAltTexts, price: r.price_cents / 100,
         compareAtPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
         availableStock: r.available_stock !== undefined && r.available_stock > 0 ? r.available_stock : seed.availableStock,
-        stockConfirmed: false }; // seed bundles: stock is illustrative until a real supplier feed syncs, never shown as a count
+        // product_availability only counts fresh-sync offers, so a
+        // positive figure is confirmed; 0/missing stays unconfirmed
+        // and the seed figure is never shown or sold against.
+        stockConfirmed: r.available_stock !== undefined && r.available_stock > 0 };
     }
     return { slug: r.slug, name: r.name, category, price: r.price_cents / 100,
       compareAtPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,

@@ -38,7 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
       <body>
         <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-brand focus:px-4 focus:py-2 focus:font-bold focus:text-white">Skip to content</a>
-        <div id="main-content">{children}</div>
+        <div id="main-content" className="pb-[84px] md:pb-0">{children}</div>
         <MobileTabBar />
       </body>
     </html>
