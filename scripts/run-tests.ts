@@ -1380,11 +1380,16 @@ test("outreach 120: 20 per platform, unique, ordered, template has logo + IDs", 
   assert.strictEqual(OUTREACH_120.length, 120);
   assert.strictEqual(OUTREACH_120_COUNTS.readyToSend + OUTREACH_120_COUNTS.confirmContactFirst, 120);
   const m = buildOutreachMessage("Pet Stores USA", { category: "Pet Supplies", platform: "Doba" });
-  for (const s of ["Retailer ID 10886691", "teddy logo", "$10–$35", "35% margin floor", "never see or touch a package"]) {
+  for (const s of ["Retailer ID 10886691", "Shop More. Spend Less.", "$10–$35", "35% margin floor", "never see or touch a package"]) {
     assert.ok(m.body.includes(s), s);
   }
 });
 
+test("outreach template: no logo-attached line, signature stays", () => {
+  const m = buildOutreachMessage("Pet Stores USA", { category: "Pet Supplies", platform: "Doba" });
+  assert.ok(!m.body.toLowerCase().includes("logo attached"));
+  assert.ok(m.body.includes("Founder, NED SPEND — Shop More. Spend Less."));
+});
 test("stripe: checkout disabled unless test flag + sk_test + whsec; live key refused", () => {
   assert.strictEqual(stripeConfigStatus({}).enabled, false);
   assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, true);

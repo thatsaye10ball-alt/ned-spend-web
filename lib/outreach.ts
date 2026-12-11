@@ -34,8 +34,7 @@ export const PLATFORM_ACCOUNT_IDS: Record<string, string> = {
 };
 
 /** Professional template with everything a supplier needs + logo
- *  signature block (attach teddy logo image at bottom when channel
- *  supports attachments). Personalize supplier/category/platform. */
+ *  signature block (logo image in signature where channel supports it). Personalize supplier/category/platform. */
 export function buildOutreachMessage(
   supplier: string,
   opts: { category?: string; platform?: string } = {},
@@ -66,7 +65,6 @@ export function buildOutreachMessage(
       "Jamir Mitchell",
       "Founder, NED SPEND — Shop More. Spend Less.",
       "https://ned-spend-web.vercel.app · Nedspend689@gmail.com",
-      "[NED SPEND teddy logo attached]",
     ].join("\n"),
   };
 }
