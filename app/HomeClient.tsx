@@ -62,10 +62,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Truck, ShieldCheck, X, Plus, Minus, ArrowRight, Package, Bookmark, LayoutGrid, ShoppingBag, Zap, BadgeCheck, RotateCcw } from "lucide-react";
+import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Truck, ShieldCheck, X, Plus, ArrowRight, Package, Bookmark, LayoutGrid, Zap, BadgeCheck, RotateCcw } from "lucide-react";
 import { SEED_PRODUCTS } from "../lib/seed-catalog";
 import { getInventoryStatus, matchesQuery } from "../lib/catalog";
 import { readCart, MAX_CART_QTY } from "../lib/cart";
+import { readWishlist, toggleWishlist } from "../lib/wishlist";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import { ProductCard, type ProductCardData } from "../components/product-card";
@@ -73,6 +74,7 @@ import { SectionHeader } from "../components/section-header";
 import { BrandLogo } from "../components/brand-logo";
 import { CategoryArt, CategoryChip } from "../components/category-art";
 import { ProductArt } from "../components/product-art";
+import { CartDrawer } from "../components/cart-drawer";
 import {
   DISPLAY_CATEGORIES,
   SIDEBAR_CATEGORIES,
@@ -104,6 +106,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   const [mobileMenu, setMobileMenu] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
+  useEffect(() => { const sync = () => setSavedCount(readWishlist().length); sync(); window.addEventListener("ned-spend-wishlist", sync); window.addEventListener("focus", sync); return () => { window.removeEventListener("ned-spend-wishlist", sync); window.removeEventListener("focus", sync); }; }, []);
   const [notice, setNotice] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   // Temu-style deal discovery: price bands + sort, all from real
@@ -161,13 +164,12 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     { name: "Home Storage", blurb: "Seasonal storage and closet resets.", category: "Home & Kitchen", slug: "home-kitchen" },
   ].map((c) => ({ ...c, items: visibleProducts.filter((p) => p.category === c.category) })), [visibleProducts]);
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
-  const subtotal = products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0);
   const add = (id: string) => setCart((c) => ({ ...c, [id]: Math.min(MAX_CART_QTY, (c[id] || 0) + 1) }));
   const change = (id: string, n: number) => setCart((c) => ({ ...c, [id]: Math.max(0, Math.min(MAX_CART_QTY, (c[id] || 0) + n)) }));
   const showNotice = (s: string) => { setNotice(s); setTimeout(() => setNotice(""), 2600); };
   const goToCategory = (supabaseName: string) => { setCategory(supabaseName); setMobileMenu(false); document.getElementById("products")?.scrollIntoView({ behavior: "smooth" }); };
   const scrollTo = (id: string) => { setMobileMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: "smooth" }); };
-  const saveProduct = (id: string) => { setSavedCount((n) => n + 1); showNotice(`Saved to your list (item ${id}). Saved items list is coming soon.`); };
+  const saveProduct = (id: string) => { const next = toggleWishlist(id); setSavedCount(next.length); showNotice(next.includes(id) ? "Saved — see Saved items." : "Removed from saved items."); };
 
   const productCard = (p: Product) => {
     const data: ProductCardData = {
@@ -245,9 +247,9 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         )}
       </form>
       <Link className="hidden items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[#263d5c] no-underline transition-colors hover:bg-brand-pale lg:flex" href="/account/orders"><Package size={20} /><span><small className="block text-[10px] text-[#78869a]">Returns</small><strong className="text-xs text-[#1d2c43]">Orders</strong></span></Link>
-      <button className="hidden items-center gap-2 rounded-xl border-0 bg-transparent px-2.5 py-2 text-left text-[#263d5c] transition-colors hover:bg-brand-pale lg:flex" onClick={() => showNotice("Saved items are coming soon.")}><Bookmark size={20} /><span><small className="block text-[10px] text-[#78869a]">Saved</small><strong className="text-xs text-[#1d2c43]">{savedCount > 0 ? `${savedCount} saved` : "Saved items"}</strong></span></button>
+      <Link className="hidden items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[#263d5c] no-underline transition-colors hover:bg-brand-pale lg:flex" href="/wishlist"><Bookmark size={20} /><span><small className="block text-[10px] text-[#78869a]">Saved</small><strong className="text-xs text-[#1d2c43]">{savedCount > 0 ? `${savedCount} saved` : "Saved items"}</strong></span></Link>
       <Link className="hidden items-center gap-2 rounded-xl px-2.5 py-2 text-left text-[#263d5c] no-underline transition-colors hover:bg-brand-pale md:flex" href="/auth/sign-in"><UserRound size={20} /><span><small className="block text-[10px] text-[#78869a]">Hello, sign in</small><strong className="text-xs text-[#1d2c43]">Account</strong></span></Link>
-      <button className="relative flex items-center gap-2 rounded-xl border-0 bg-transparent px-2.5 py-2 font-bold text-[#263d5c] transition-colors hover:bg-brand-pale" onClick={() => setCartOpen(true)}><ShoppingCart size={25} />{cartLoaded && <b className="absolute -top-2 left-[15px] grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#ffb52e] text-[11px] text-[#132b50]">{count}</b>}<span className="max-[640px]:hidden">Cart</span></button>
+      <button aria-label={`Open cart, ${count} items`} className="relative flex items-center gap-2 rounded-xl border-0 bg-transparent px-2.5 py-2 font-bold text-[#263d5c] transition-colors hover:bg-brand-pale" onClick={() => setCartOpen(true)}><ShoppingCart size={25} />{cartLoaded && <b className="absolute -top-2 left-[15px] grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#ffb52e] text-[11px] text-[#132b50]">{count}</b>}<span className="max-[640px]:hidden">Cart</span></button>
     </header>
     {/* Amazon-style menu bar: deep navy strip, icon links, and an
         All Categories dropdown panel with designed category chips. */}
@@ -260,7 +262,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => scrollTo("new-arrivals")}>New Arrivals</button>
       <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => scrollTo("best-sellers")}>Best Sellers</button>
       <Link className="shrink-0 whitespace-nowrap px-3 py-2 text-ink no-underline transition-colors hover:text-brand-deep" href="/account/orders">Track Order</Link>
-      <button className="shrink-0 whitespace-nowrap border-0 bg-transparent px-3 py-2 transition-colors hover:text-brand-deep" onClick={() => showNotice("Contact support is coming soon.")}>Contact Us</button>
+      <Link className="shrink-0 whitespace-nowrap px-3 py-2 text-ink no-underline transition-colors hover:text-brand-deep" href="/help">Contact Us</Link>
       <span className="ml-auto hidden shrink-0 items-center gap-1.5 text-[11px] font-medium text-muted xl:flex"><Truck size={15} className="text-brand-deep" /> Supplier-direct delivery, tracked to your door</span>
     </nav>
     {categoriesOpen && (
@@ -344,7 +346,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
               { icon: <Truck size={20} />, title: "Tracked delivery", sub: "Supplier ships direct, tracking in your account" },
               { icon: <ShieldCheck size={20} />, title: "Secure shopping", sub: "Checkout opens once payments are connected" },
               { icon: <Package size={20} />, title: "No payment, no order", sub: "Suppliers are contacted only after payment verifies" },
-              { icon: <RotateCcw size={20} />, title: "Returns", sub: "Policy published before launch" },
+              { icon: <RotateCcw size={20} />, title: "Returns", sub: "Reviewed fairly — see returns policy" },
             ].map((f) => (
               <div key={f.title} className="flex items-center gap-2.5 px-4 py-3 max-[640px]:border-t max-[640px]:border-brand-line">
                 <span className="shrink-0 text-brand-deep">{f.icon}</span>
@@ -476,7 +478,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       </div>
     </div>
 
-    <section className="mx-auto mb-4 flex max-w-store items-center justify-between gap-4 rounded-[10px] border border-brand-line bg-white px-6 py-5 max-[900px]:mx-4 max-[640px]:mx-2 max-[640px]:block max-[640px]:px-4"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand-deep">Deals in your inbox</span><h2 className="my-1 font-display text-[20px] font-extrabold text-ink">Deals, discoveries &amp; more.</h2><p className="m-0 text-[12px] text-muted">Stay in the loop as NED SPEND grows.</p></div><form className="flex w-[42%] gap-2 max-[640px]:mt-3 max-[640px]:w-full" onSubmit={(e) => { e.preventDefault(); showNotice("Thanks! Email sign-up will be connected soon."); }}><Input type="email" required placeholder="Enter your email address" className="h-[42px] flex-1" /><Button>Join us</Button></form></section>
+    <section className="mx-auto mb-4 flex max-w-store items-center justify-between gap-4 rounded-[10px] border border-brand-line bg-white px-6 py-5 max-[900px]:mx-4 max-[640px]:mx-2 max-[640px]:block max-[640px]:px-4"><div><span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand-deep">Deals in your inbox</span><h2 className="my-1 font-display text-[20px] font-extrabold text-ink">Deals, discoveries &amp; more.</h2><p className="m-0 text-[12px] text-muted">Stay in the loop as NED SPEND grows.</p></div><form className="flex w-[42%] gap-2 max-[640px]:mt-3 max-[640px]:w-full" onSubmit={(e) => { e.preventDefault(); (e.target as HTMLFormElement).reset(); showNotice("Email sign-up is not connected yet — your email was not saved."); }}><Input type="email" required aria-label="Email address for deals" placeholder="Enter your email address" className="h-[42px] flex-1" /><Button>Join us</Button></form></section>
     <footer className="bg-gradient-to-b from-navy to-[#0a1f3f] px-[max(32px,calc((100%-1280px)/2))] py-10 text-white max-[640px]:px-4 max-[640px]:py-8">
       <div className="flex flex-wrap justify-between gap-8 max-[640px]:gap-[18px]">
         <div className="max-w-[260px]">
@@ -484,16 +486,23 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <p className="mt-3 text-[11px] leading-relaxed text-white/60">Everyday essentials from trusted suppliers, shipped direct to your door and tracked in your account.</p>
         </div>
         <div className="flex min-w-[140px] flex-col gap-2"><b className="text-xs uppercase tracking-wide text-white">Shop</b>{DISPLAY_CATEGORIES.slice(0, 4).map((c) => <Link key={c.display} className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href={`/category/${c.slug}`}>{c.display}</Link>)}<Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/category/car-accessories">Automotive</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/">All Categories</Link></div>
-        <div className="flex min-w-[140px] flex-col gap-2"><b className="text-xs uppercase tracking-wide text-white">Customer service</b><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Contact support is coming soon.")}>Contact us</button><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Shipping information will be published before launch.")}>Shipping</button><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Returns information will be published before launch.")}>Returns</button><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Help center is coming soon.")}>Help</button></div>
-        <div className="flex min-w-[140px] flex-col gap-2"><b className="text-xs uppercase tracking-wide text-white">Policies</b><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Policies will be published before launch.")}>Privacy policy</button><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Policies will be published before launch.")}>Terms of service</button><button className="border-0 bg-transparent p-0 text-left text-[12px] text-white/65 transition-colors hover:text-white" onClick={() => showNotice("Policies will be published before launch.")}>Returns &amp; refunds</button><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/seller">Seller center</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/supplier">Supplier dashboard</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/admin/inventory">Inventory (admin, seed data)</Link></div>
+        <div className="flex min-w-[140px] flex-col gap-2"><b className="text-xs uppercase tracking-wide text-white">Customer service</b><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/help">Contact us</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/policies/shipping">Shipping</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/policies/returns">Returns</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/help">Help</Link></div>
+        <div className="flex min-w-[140px] flex-col gap-2"><b className="text-xs uppercase tracking-wide text-white">Policies</b><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/policies/privacy">Privacy policy</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/policies/terms">Terms of service</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/policies/returns">Returns &amp; refunds</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/seller">Seller center</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/supplier">Supplier dashboard</Link><Link className="text-[12px] text-white/65 no-underline transition-colors hover:text-white" href="/admin/inventory">Inventory (admin, seed data)</Link></div>
       </div>
       <p className="mt-8 border-t border-white/10 pt-5 text-[11px] text-white/45">© 2026 NED SPEND. All rights reserved.</p>
     </footer>
-    {notice && <div className="fixed bottom-[76px] left-1/2 z-40 max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-center text-xs text-white shadow-lg md:bottom-6">{notice}</div>}
-    {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><small>YOUR CART</small><h2>My Cart ({count})</h2></div><button className="icon-btn" aria-label="Close cart" onClick={() => setCartOpen(false)}><X /></button></div>
-      {count === 0 ? <div className="empty-cart"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-brand-soft text-brand-deep"><ShoppingBag size={30} /></span><h3>Your cart is waiting</h3><p>Add something you love and it will show up here.</p><Button onClick={() => setCartOpen(false)}>Continue shopping</Button></div> : <>
-        <div className="cart-items">{products.filter((p) => cart[p.id] > 0).map((p) => <div className="cart-item" key={p.id}><div className="h-[52px] w-[64px] shrink-0 overflow-hidden rounded-[8px] border border-brand-line"><ProductArt category={p.category} className="h-full w-full" /></div><div className="cart-desc"><b>{p.name}</b><strong>${p.price.toFixed(2)}</strong><div className="quantity"><button aria-label={`Decrease quantity of ${p.name}`} onClick={() => change(p.id, -1)}><Minus size={13} /></button><span className="tabular-nums">{cart[p.id]}</span><button aria-label={`Increase quantity of ${p.name}`} onClick={() => change(p.id, 1)}><Plus size={13} /></button></div></div><button className="remove" onClick={() => setCart((c) => ({ ...c, [p.id]: 0 }))}>Remove</button></div>)}</div>
-        <div className="cart-summary"><div><span>Subtotal</span><b>${subtotal.toFixed(2)}</b></div><small>Shipping, taxes and payment options will be calculated at checkout.</small><Link className="primary full" href="/checkout">Continue to checkout</Link></div></>}
-    </aside></div>}
+    {notice && <div role="status" aria-live="polite" className="fixed bottom-[76px] left-1/2 z-40 max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-center text-xs text-white shadow-lg md:bottom-6">{notice}</div>}
+    {/* DoorDash-style cart drawer (original NED SPEND branding):
+        slide-in right panel desktop, full-screen sheet mobile,
+        store header, pill steppers, sticky summary footer. */}
+    <CartDrawer
+      open={cartOpen}
+      onClose={() => setCartOpen(false)}
+      onShopNow={() => { setCartOpen(false); scrollTo("products"); }}
+      cart={cart}
+      products={products}
+      onChangeQty={change}
+      onRemove={(id) => setCart((c) => ({ ...c, [id]: 0 }))}
+    />
   </main>;
 }

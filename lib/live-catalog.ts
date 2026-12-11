@@ -1,0 +1,28 @@
+// Merge live Supabase rows with seed detail so category/product pages
+// show the same catalog as the homepage. Live price wins; seed detail
+// (contents, delivery estimate) fills gaps for the 6 seed bundles.
+// A future published product with no seed entry still renders (empty
+// contents, no invented delivery/stock) instead of 404ing.
+import { SEED_PRODUCTS, type SeedProduct } from "./seed-products";
+import type { LiveProductRow } from "./supabase";
+import { emojiForCategory, toneForCategory } from "./storefront-products";
+
+export function mergeLiveCatalog(rows: LiveProductRow[] | null): SeedProduct[] {
+  if (!rows) return SEED_PRODUCTS;
+  return rows.map((r) => {
+    const seed = SEED_PRODUCTS.find((p) => p.slug === r.slug);
+    const category = (r.categories?.name ?? seed?.category ?? "Home & Kitchen") as SeedProduct["category"];
+    if (seed) {
+      return { ...seed, name: r.name, category, price: r.price_cents / 100,
+        compareAtPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
+        availableStock: r.available_stock !== undefined && r.available_stock > 0 ? r.available_stock : seed.availableStock };
+    }
+    return { slug: r.slug, name: r.name, category, price: r.price_cents / 100,
+      compareAtPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
+      emoji: emojiForCategory[category] ?? "🛍️",
+      tone: (toneForCategory[category] ?? "blue") as SeedProduct["tone"],
+      blurb: r.description ?? "Supplier-direct product. Full details confirmed at listing.",
+      contents: [], availableStock: r.available_stock ?? 0,
+      deliveryDaysMin: 0, deliveryDaysMax: 0 };
+  });
+}

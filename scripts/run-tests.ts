@@ -90,6 +90,15 @@ import {
   PILOT_TOTAL,
   type SupplierCandidate,
 } from "../lib/supplier-candidates";
+import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } from "../lib/candidate-data";
+import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
+import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
+import { CONNECTIONS } from "../lib/connections";
+import { prepareOrderDraft, validateAddress } from "../lib/checkout-draft";
+import { parseWishlist } from "../lib/wishlist";
+import { POLICIES, getPolicy } from "../lib/policies";
+import { mergeLiveCatalog } from "../lib/live-catalog";
+import { buildCartSummary, formatMoney } from "../lib/cart-summary";
 import {
   categoryVisual,
   designedCategorySlugs,
@@ -1187,6 +1196,126 @@ test("blueprint part 2: product score 80+ launch, 65-79 review, <65 reject, crit
   assert.strictEqual(critical.verdict, "reject");
   const clamped = scoreProduct({ demand: 99, profit: 20, supplier: 15, delivery: 15, quality: 10, competition: 10, photo: 5, returnCompliance: 5 });
   assert.strictEqual(clamped.total, 100);
+});
+
+test("website-first: researched candidates loaded DRAFT, none publish-ready", () => {
+  assert.strictEqual(RESEARCHED_CANDIDATES.length, 200);
+  assert.deepStrictEqual(candidatesBySupplier(), { CJdropshipping: 40, Printful: 40, Wholesale2B: 40, TopDawg: 40, Doba: 40 });
+  const byCat = candidatesByCategory();
+  assert.strictEqual(Object.values(byCat).reduce((a, b) => a + b, 0), 200);
+  assert.ok(byCat["Home & Kitchen"] > 0 && byCat["Pet Supplies"] > 0 && byCat["Car Accessories"] > 0);
+  assert.strictEqual(new Set(RESEARCHED_CANDIDATES.map((c) => `${c.supplier}|${c.name}`)).size, 200, "no duplicate candidates");
+  assert.strictEqual(SUPPLIER_RECORDS.reduce((a, r) => a + r.candidatesImported, 0), 200);
+  assert.strictEqual(DEPARTMENTS.length, 9);
+  assert.ok(SUPPLIER_RECORDS.every((r) => r.status !== "approved"), "no supplier approved yet");
+  assert.ok(RESEARCHED_CANDIDATES.every((c) => c.status === "draft"));
+  const by = candidatesBySupplier();
+  for (const k of ["CJdropshipping", "Printful", "Wholesale2B", "TopDawg", "Doba"]) assert.ok(by[k] > 0, k);
+  const q = buildImportReviewQueue(RESEARCHED_CANDIDATES);
+  assert.strictEqual(q.publishReady.length, 0);
+  assert.strictEqual(q.needsReview.length + q.rejected.length, RESEARCHED_CANDIDATES.length);
+  // CJ margins clear the floor but permissions block publish
+  const cj = q.needsReview.filter((r) => r.candidate.supplier === "CJdropshipping");
+  assert.ok(cj.length > 0 && cj.every((r) => !r.evaluation.publishReady));
+});
+test("website-first: outreach queue prepared, sending OFF, template professional", () => {
+  assert.strictEqual(OUTREACH_SENDING_ENABLED, false);
+  assert.ok(OUTREACH_QUEUE.length >= 6);
+  const m = buildOutreachMessage("CJdropshipping");
+  assert.ok(m.subject.includes("CJdropshipping"));
+  for (const ask of ["commercial image permission", "API or CSV", "Tracking", "resell", "never see or touch a package"]) {
+    assert.ok(m.body.includes(ask), ask);
+  }
+});
+test("website-first: connection checklist honest (Stripe pending user, Supabase live)", () => {
+  const stripe = CONNECTIONS.find((c) => c.name.includes("Stripe"));
+  assert.strictEqual(stripe?.status, "pending_user");
+  assert.strictEqual(CONNECTIONS.find((c) => c.name.includes("Supabase"))?.status, "live");
+  assert.ok(CONNECTIONS.every((c) => c.unblockedBy.length > 0));
+});
+test("website-first: checkout order draft validates, never places order", () => {
+  const addr = { name: "Test Buyer", line1: "1 Main St", city: "Sacramento", state: "CA", postalCode: "95835" };
+  const ok = prepareOrderDraft([{ priceCents: 3499, quantity: 2 }], addr, new Date("2026-12-11T12:00:00Z"));
+  assert.strictEqual(ok.status, "payment_disabled");
+  assert.strictEqual(ok.subtotalCents, 6998);
+  assert.strictEqual(ok.totalCents, 6998 + 599);
+  assert.ok(ok.draftReference?.startsWith("DRAFT-"));
+  const bad = prepareOrderDraft([], { ...addr, name: "" });
+  assert.strictEqual(bad.status, "invalid");
+  assert.ok(bad.errors.length >= 2);
+  assert.strictEqual(validateAddress(addr).length, 0);
+});
+
+test("pre-live: wishlist parse is corrupt-proof and dedupes", () => {
+  assert.deepStrictEqual(parseWishlist(null), []);
+  assert.deepStrictEqual(parseWishlist("not json"), []);
+  assert.deepStrictEqual(parseWishlist('{"a":1}'), []);
+  assert.deepStrictEqual(parseWishlist('["a","a","",7,"b"]'), ["a", "b"]);
+});
+test("pre-live: policy pages exist for every footer link", () => {
+  for (const slug of ["shipping", "returns", "privacy", "terms"]) {
+    assert.ok(getPolicy(slug)?.sections.length, slug);
+  }
+  assert.strictEqual(getPolicy("nope"), undefined);
+  assert.strictEqual(new Set(POLICIES.map((p) => p.slug)).size, POLICIES.length);
+});
+test("pre-live: checkout address validation rejects bad ZIP/state/country", () => {
+  const addr = { name: "T", line1: "1 Main", city: "Sacramento", state: "California", postalCode: "9583" };
+  const errs = validateAddress(addr);
+  assert.ok(errs.some((e) => e.includes("2-letter")), errs.join());
+  assert.ok(errs.some((e) => e.includes("ZIP")), errs.join());
+  assert.ok(validateAddress({ ...addr, state: "CA", postalCode: "95835", country: "CA" }).some((e) => e.includes("US shipping")));
+  const badQty = prepareOrderDraft([{ priceCents: 100, quantity: 100 }], { ...addr, state: "CA", postalCode: "95835" });
+  assert.strictEqual(badQty.status, "invalid");
+});
+test("pre-live: live catalog merge keeps seed detail, adds new products, no 404", () => {
+  const rows = [
+    { id: "1", name: "Trunk Command Kit", slug: "trunk-command-kit", price_cents: 3999, compare_at_price_cents: 4799, categories: { name: "Car Accessories" }, available_stock: 12 },
+    { id: "2", name: "New Supplier Item", slug: "new-item", price_cents: 2999, compare_at_price_cents: null, description: "Real desc", categories: { name: "Pet Supplies" }, available_stock: 0 },
+  ];
+  const merged = mergeLiveCatalog(rows as never);
+  assert.strictEqual(merged[0].price, 39.99);
+  assert.ok(merged[0].contents.length > 0);
+  assert.strictEqual(merged[1].blurb, "Real desc");
+  assert.strictEqual(merged[1].deliveryDaysMax, 0);
+  assert.strictEqual(mergeLiveCatalog(null).length, SEED_PRODUCTS.length);
+});
+test("pre-live: post-login redirect cannot leave the site", () => {
+  assert.strictEqual(safeNextPath("/admin/inventory"), "/admin/inventory");
+  for (const evil of ["https://evil.example", "//evil.example", "/\\evil", "javascript:alert(1)", null]) {
+    assert.strictEqual(safeNextPath(evil as never), "/");
+  }
+});
+
+
+test("cart drawer: subtotal, genuine savings only, delivery range", () => {
+  const products = [
+    { id: "a", price: 39.99, oldPrice: 44.58, deliveryDaysMin: 3, deliveryDaysMax: 7 },
+    { id: "b", price: 41.99, oldPrice: 41.99, deliveryDaysMin: 5, deliveryDaysMax: 9 },
+    { id: "c", price: 10, oldPrice: 9 },
+  ];
+  const s = buildCartSummary({ a: 2, b: 1 }, products);
+  assert.strictEqual(s.count, 3);
+  assert.strictEqual(s.subtotalCents, 3999 * 2 + 4199);
+  // Only a's compare-at counts; b has none, c is not in the cart.
+  assert.strictEqual(s.savingsCents, 459 * 2);
+  assert.strictEqual(s.deliveryEstimate, "3\u20139 days");
+  assert.deepStrictEqual(s.unknownSlugs, []);
+  assert.strictEqual(formatMoney(s.subtotalCents), "$121.97");
+});
+test("cart drawer: unknown slug named, missing delivery never guessed", () => {
+  const s = buildCartSummary(
+    { gone: 2, a: 1 },
+    [{ id: "a", price: 20, oldPrice: 20 }],
+  );
+  assert.strictEqual(s.count, 3);
+  assert.strictEqual(s.subtotalCents, 2000);
+  assert.strictEqual(s.savingsCents, 0);
+  assert.deepStrictEqual(s.unknownSlugs, ["gone"]);
+  assert.strictEqual(s.deliveryEstimate, null);
+  const empty = buildCartSummary({}, []);
+  assert.strictEqual(empty.count, 0);
+  assert.strictEqual(empty.deliveryEstimate, null);
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

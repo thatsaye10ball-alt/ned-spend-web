@@ -15,7 +15,9 @@ import { BrandLogo } from "../../../components/brand-logo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight, Star, BadgeCheck } from "lucide-react";
-import { SEED_PRODUCTS, getSeedProduct } from "../../../lib/seed-products";
+import { SEED_PRODUCTS } from "../../../lib/seed-products";
+import { fetchActiveProductsWithStock } from "../../../lib/supabase";
+import { mergeLiveCatalog } from "../../../lib/live-catalog";
 import { getInventoryStatus } from "../../../lib/catalog";
 import { discountPercent } from "../../../lib/product-display";
 import AddToCartButton from "./AddToCartButton";
@@ -32,8 +34,9 @@ export function generateStaticParams() {
   return SEED_PRODUCTS.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const product = getSeedProduct(params.slug);
+export const dynamic = "force-dynamic";
+export async function generateMetadata({ params }: { params: { slug: string } }) {
+  const product = mergeLiveCatalog(await fetchActiveProductsWithStock()).find((p) => p.slug === params.slug);
   if (!product) return siteMetadata({ title: "Product not found", description: "That product does not exist on NED SPEND.", path: "/" });
   return siteMetadata({
     title: product.name,
@@ -42,8 +45,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   });
 }
 
-export default function ProductDetailPage({ params }: { params: { slug: string } }) {
-  const product = getSeedProduct(params.slug);
+export default async function ProductDetailPage({ params }: { params: { slug: string } }) {
+  const catalog = mergeLiveCatalog(await fetchActiveProductsWithStock());
+  const product = catalog.find((p) => p.slug === params.slug);
   if (!product) notFound();
 
   const inStock = product.availableStock > 0;
@@ -53,7 +57,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
   // "You may also like" — other seed products, link-only cards
   // (OneStopShop's hideButtonActions pattern: no add-to-cart here,
   // the shopper goes to the product page to add it).
-  const related: ProductCardData[] = SEED_PRODUCTS.filter((p) => p.slug !== product.slug)
+  const related: ProductCardData[] = catalog.filter((p) => p.slug !== product.slug)
     .slice(0, 4)
     .map((p) => ({
       id: p.slug,
@@ -95,7 +99,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <span className="font-bold text-[#25344c]" aria-current="page">{product.name}</span>
         </nav>
         <SeedBanner>
-          Seed catalog — this is a sample listing from Dec 2026 research. Stock and delivery figures are estimates, not live supplier data, and checkout is not connected yet.
+          Pre-launch listing — stock and delivery figures are estimates until supplier sync is live, and checkout is not connected yet.
         </SeedBanner>
         <div className="mt-[18px] grid grid-cols-1 gap-9 max-[640px]:gap-[18px] md:grid-cols-2">
           <ProductGallery
@@ -148,7 +152,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                 <span className="flex items-center gap-1.5">
                   <Truck size={15} className="shrink-0 text-brand" />
                   {inStock
-                    ? `Estimated delivery ${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier`
+                    ? product.deliveryDaysMax > 0 ? `Estimated delivery ${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier` : "Shipped direct from the supplier — delivery estimate confirmed at checkout"
                     : "Currently out of stock"}
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -168,7 +172,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             )}
           </div>
         </div>
-        <section className="mt-10">
+        {product.contents.length > 0 && (<section className="mt-10">
           <h2 className="my-2 font-display text-xl font-extrabold text-ink">What&apos;s in the bundle</h2>
           <ul className="mt-3 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
             {product.contents.map((item) => (
@@ -186,7 +190,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           {product.flags?.map((flag) => (
             <FlagNote key={flag}>⚠ {flag}</FlagNote>
           ))}
-        </section>
+        </section>)}
         <section className="mt-10">
           <h2 className="my-2 font-display text-xl font-extrabold text-ink">Specifications</h2>
           <dl className="mt-3 overflow-hidden rounded-[14px] border border-brand-line bg-white text-[13px]">
@@ -195,7 +199,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               ["SKU", product.slug],
               ["What you get", `${product.contents.length} item${product.contents.length === 1 ? "" : "s"}: ${product.contents.join(", ")}`],
               ["Options", "Pack size 1, 2 or 3 at the same unit price — no variants on this listing yet"],
-              ["Shipping estimate", `${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier (seed estimate, confirmed at listing)`],
+              ["Shipping estimate", product.deliveryDaysMax > 0 ? `${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier (estimate, confirmed at checkout)` : "Confirmed at checkout, shipped direct from the supplier"],
               ["Stock", inStock ? `${product.availableStock} available (seed figure, confirming with supplier)` : "Out of stock"],
               ["Returns", "Request from your account order page; reviewed before any refund is marked complete"],
             ].map(([k, v], i) => (
@@ -227,8 +231,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               </span>
               <b className="mt-3 block text-[13px] text-[#142a4c]">Shipped direct to you</b>
               <p className="m-0 mt-1 text-[12px] leading-relaxed text-muted">
-                Estimated delivery {product.deliveryDaysMin}–{product.deliveryDaysMax} days from the
-                supplier. No supplier is contacted until payment is verified, and tracking shows in
+                {product.deliveryDaysMax > 0 ? `Estimated delivery ${product.deliveryDaysMin}–${product.deliveryDaysMax} days from the supplier.` : "Delivery estimate is confirmed at checkout."} No supplier is contacted until payment is verified, and tracking shows in
                 your account once an order ships.
               </p>
             </div>
@@ -262,7 +265,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
       <footer className="flex items-center justify-between border-t border-brand-line px-8 py-6 text-[10px] text-[#8290a2] max-[640px]:flex-wrap max-[640px]:gap-4 max-[640px]:px-3.5">
         <BrandLogo variant="footer" />
         <p className="m-0">© 2026 NED SPEND. All rights reserved.</p>
-        <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link></div>
+        <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link><Link href="/policies/shipping" className="text-[#5d6e84] no-underline hover:text-brand">Shipping</Link><Link href="/policies/returns" className="text-[#5d6e84] no-underline hover:text-brand">Returns</Link><Link href="/help" className="text-[#5d6e84] no-underline hover:text-brand">Help</Link></div>
       </footer>
       {inStock && (
         <StickyAddToCart

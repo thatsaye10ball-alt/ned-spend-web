@@ -24,6 +24,7 @@ export interface LiveProductRow {
   slug: string;
   price_cents: number;
   compare_at_price_cents: number | null;
+  description?: string | null;
   categories?: { name: string } | null;
   /** Units available across eligible suppliers (from product_availability). */
   available_stock?: number;
@@ -38,7 +39,7 @@ export async function fetchActiveProducts(): Promise<LiveProductRow[] | null> {
   if (!supabase) return null;
   const { data, error } = await supabase
     .from("products")
-    .select("id, name, slug, price_cents, compare_at_price_cents, categories(name)")
+    .select("id, name, slug, price_cents, compare_at_price_cents, description, categories(name)")
     .eq("status", "active");
   if (error) {
     console.warn("[NED SPEND] Supabase products fetch failed, using seed catalog:", error.message);

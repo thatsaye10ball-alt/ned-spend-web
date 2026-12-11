@@ -26,6 +26,7 @@ export function generateMetadata() {
     title: "Checkout",
     description: "Review your NED SPEND cart and check out. Payment is verified before any supplier is contacted.",
     path: "/checkout",
+    noindex: true,
   });
 }
 

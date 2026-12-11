@@ -1,14 +1,16 @@
-// Next.js config.
-//
-// optimizePackageImports: lucide-react ships one icon per module, but
-// without this Next bundles the whole icon set into the shared chunk.
-// Scoping the import to the icons actually used keeps First Load JS
-// down (measured on the 2026-12-07 optimization pass).
-
+// Next.js config. optimizePackageImports keeps First Load JS down;
+// security headers are baseline hardening (no CSP yet — add one only
+// after testing against Supabase/Stripe origins at payment launch).
 const nextConfig = {
-  experimental: {
-    optimizePackageImports: ["lucide-react"],
+  experimental: { optimizePackageImports: ["lucide-react"] },
+  poweredByHeader: false,
+  async headers() {
+    return [{ source: "/(.*)", headers: [
+      { key: "X-Content-Type-Options", value: "nosniff" },
+      { key: "X-Frame-Options", value: "DENY" },
+      { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+      { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+    ]}];
   },
 };
-
 export default nextConfig;

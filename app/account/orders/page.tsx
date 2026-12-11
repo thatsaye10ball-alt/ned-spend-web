@@ -32,6 +32,7 @@ export function generateMetadata() {
     title: "Your orders",
     description: "Track your NED SPEND orders and request returns from your account.",
     path: "/account/orders",
+    noindex: true,
   });
 }
 

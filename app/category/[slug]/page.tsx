@@ -15,7 +15,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { BrandLogo } from "../../../components/brand-logo";
 import { CategoryArt, CategoryChip } from "../../../components/category-art";
-import { SEED_PRODUCTS } from "../../../lib/seed-products";
+import { fetchActiveProductsWithStock } from "../../../lib/supabase";
+import { mergeLiveCatalog } from "../../../lib/live-catalog";
 import { CATEGORIES, getCategoryBySlug, categorySlugForProduct } from "../../../lib/catalog";
 import CategoryClient from "./CategoryClient";
 import { SeedBanner } from "../../../components/ui/page-shell";
@@ -35,11 +36,14 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   });
 }
 
-export default function CategoryPage({ params }: { params: { slug: string } }) {
+export const dynamic = "force-dynamic";
+export const dynamicParams = false; // fixed 8 categories: unknown slug = real 404
+export default async function CategoryPage({ params }: { params: { slug: string } }) {
   const category = getCategoryBySlug(params.slug);
   if (!category) notFound();
 
-  const products = SEED_PRODUCTS.filter((p) => categorySlugForProduct(p) === category.slug).map((p) => ({
+  const rows = await fetchActiveProductsWithStock();
+  const products = mergeLiveCatalog(rows).filter((p) => categorySlugForProduct(p) === category.slug).map((p) => ({
     slug: p.slug,
     name: p.name,
     category: p.category,
@@ -81,8 +85,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           </div>
         </div>
         <SeedBanner>
-          Seed catalog — these are sample listings from Dec 2026 research. Stock and delivery figures are
-          estimates, not live supplier data, and checkout is not connected yet.
+          {rows ? "Live catalog from Supabase. Supplier stock sync may be stale — availability is confirmed before checkout, and checkout is not connected yet." : "Seed catalog — these are sample listings from Dec 2026 research. Stock and delivery figures are estimates, not live supplier data, and checkout is not connected yet."}
         </SeedBanner>
         <CategoryClient categorySlug={category.slug} products={products} />
         <section className="mt-9">

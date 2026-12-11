@@ -20,12 +20,14 @@ export const SITE_OG_IMAGE = "/ned-spend-logo.png";
 
 export interface SiteMetadataInput {
   /** Page title without the site name (the template appends it). */
-  title: string;
+  title: string | { absolute: string };
   description: string;
   /** Path from the site root, e.g. "/category/car-accessories". */
   path: string;
   /** Open Graph image path. Defaults to the logo. */
   ogImage?: string;
+  /** Gated/private pages: keep out of search indexes. */
+  noindex?: boolean;
 }
 
 /**
@@ -40,17 +42,18 @@ export function siteMetadata(input: SiteMetadataInput): Metadata {
     title: input.title,
     description: input.description,
     alternates: { canonical: url },
+    ...(input.noindex ? { robots: { index: false, follow: false } } : {}),
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      title: `${input.title} | ${SITE_NAME}`,
+      title: typeof input.title === "string" ? `${input.title} | ${SITE_NAME}` : input.title.absolute,
       description: input.description,
       url,
       images: [{ url: image, alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${input.title} | ${SITE_NAME}`,
+      title: typeof input.title === "string" ? `${input.title} | ${SITE_NAME}` : input.title.absolute,
       description: input.description,
       images: [image],
     },

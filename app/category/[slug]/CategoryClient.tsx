@@ -17,12 +17,12 @@
 import { useMemo, useState } from "react";
 import { filterProducts, getInventoryStatus } from "../../../lib/catalog";
 import type { SeedProduct } from "../../../lib/seed-products";
-import { readCart } from "../../../lib/cart";
+import { readCart, writeCart, MAX_CART_QTY } from "../../../lib/cart";
+import { toggleWishlist } from "../../../lib/wishlist";
 import { Input } from "../../../components/ui/input";
 import { Select } from "../../../components/ui/select";
 import { ProductCard, type ProductCardData } from "../../../components/product-card";
 
-const CART_KEY = "ned-spend-cart";
 
 type Sort = "featured" | "price-asc" | "price-desc" | "name";
 
@@ -61,12 +61,8 @@ export default function CategoryClient({
 
   const addToCart = (slug: string, name: string) => {
     const cart = readCart();
-    cart[slug] = (cart[slug] ?? 0) + 1;
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    } catch {
-      // Storage blocked — the notice still confirms the add locally.
-    }
+    cart[slug] = Math.min(MAX_CART_QTY, (cart[slug] ?? 0) + 1);
+    writeCart(cart);
     setNotice(`Added ${name} to your cart.`);
     setTimeout(() => setNotice(""), 2600);
   };
@@ -164,7 +160,8 @@ export default function CategoryClient({
                 product={data}
                 onAdd={(slug) => addToCart(slug, p.name)}
                 onSave={() => {
-                  setNotice(`Saved ${p.name} to your list. Saved items list is coming soon.`);
+                  const next = toggleWishlist(p.slug);
+                  setNotice(next.includes(p.slug) ? `Saved ${p.name} — see Saved items.` : `Removed ${p.name} from saved items.`);
                   setTimeout(() => setNotice(""), 2600);
                 }}
               />
@@ -173,7 +170,7 @@ export default function CategoryClient({
         </div>
       )}
       {notice && (
-        <div className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-xs text-white shadow-lg">
+        <div role="status" aria-live="polite" className="fixed bottom-[76px] left-1/2 z-20 md:bottom-6 -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-xs text-white shadow-lg">
           {notice}
         </div>
       )}

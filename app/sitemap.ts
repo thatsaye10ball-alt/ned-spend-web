@@ -10,6 +10,7 @@ import type { MetadataRoute } from "next";
 import { CATEGORIES } from "../lib/catalog";
 import { SEED_PRODUCTS } from "../lib/seed-products";
 import { siteUrl } from "../lib/site";
+import { POLICIES } from "../lib/policies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -21,6 +22,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     })),
+    { url: siteUrl("/help"), lastModified: now, changeFrequency: "monthly" as const, priority: 0.5 },
+    ...POLICIES.map((p) => ({ url: siteUrl(`/policies/${p.slug}`), lastModified: now, changeFrequency: "monthly" as const, priority: 0.4 })),
     ...SEED_PRODUCTS.map((p) => ({
       url: siteUrl(`/product/${p.slug}`),
       lastModified: now,

@@ -19,6 +19,7 @@ export function generateMetadata() {
     title: "Seller Center",
     description: "Manage your products and orders as a NED SPEND seller.",
     path: "/seller",
+    noindex: true,
   });
 }
 

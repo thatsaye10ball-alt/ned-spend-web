@@ -1,8 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from "../lib/site";
 import { MobileTabBar } from "../components/mobile-tab-bar";
 
+// NOTE: next/font/google fails to fetch on this VM (build error
+// 2026-12-11), so fonts stay on the CSS @import in globals.css.
+// Revisit self-hosted fonts when a font file is available locally.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1769C2" };
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {

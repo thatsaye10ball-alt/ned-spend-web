@@ -28,7 +28,7 @@ import { SITE_DESCRIPTION, siteMetadata } from "../lib/site";
 
 export function generateMetadata() {
   return siteMetadata({
-    title: "Shop More. Spend Less.",
+    title: { absolute: "NED SPEND | Shop More. Spend Less." },
     description: SITE_DESCRIPTION,
     path: "/",
   });

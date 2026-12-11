@@ -34,7 +34,8 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CreditCard, Lock, Package, ShieldAlert } from "lucide-react";
-import { readCart } from "../../lib/cart";
+import { readCart, writeCart, clampQty } from "../../lib/cart";
+import { prepareOrderDraft } from "../../lib/checkout-draft";
 import {
   buildCheckoutSummary,
   formatCents,
@@ -75,6 +76,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
   });
   const [addressErrors, setAddressErrors] = useState<string[]>([]);
   const [blocked, setBlocked] = useState(false);
+  const [draftRef, setDraftRef] = useState<string | null>(null);
 
   useEffect(() => {
     setCart(readCart());
@@ -91,6 +93,14 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
       );
   }, [cart, products]);
 
+  const unknownSlugs = useMemo(() => {
+    const known = new Set(products.map((p) => p.slug));
+    return Object.keys(cart).filter((slug) => cart[slug] > 0 && !known.has(slug));
+  }, [cart, products]);
+  const setQty = (slug: string, qty: number) => {
+    setCart((c) => { const next = { ...c, [slug]: clampQty(qty) }; writeCart(next); return next; });
+    setBlocked(false);
+  };
   const summary = useMemo(
     () =>
       buildCheckoutSummary(
@@ -104,13 +114,12 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
-    const errors: string[] = [];
-    if (!address.name.trim()) errors.push("Full name is required.");
-    if (!address.line1.trim()) errors.push("Street address is required.");
-    if (!address.city.trim()) errors.push("City is required.");
-    if (!address.state.trim()) errors.push("State is required.");
-    if (!address.postalCode.trim()) errors.push("ZIP / postal code is required.");
-    setAddressErrors(errors);
+    const draft = prepareOrderDraft(
+      lines.map((l) => ({ priceCents: l.product.priceCents, quantity: l.qty })),
+      address,
+    );
+    setAddressErrors(draft.errors);
+    setDraftRef(draft.draftReference);
     // Payments are not connected. This is the hard stop: no charge, no
     // order, no supplier call, no fake success — the shopper sees
     // exactly why checkout cannot complete yet.
@@ -130,6 +139,12 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
         quote and a tax provider are connected.
       </PageNote>
 
+      {unknownSlugs.length > 0 && (
+        <div role="alert" className="mt-4 rounded-lg border border-[#f5d98a] bg-[#fff8e6] p-4 text-[13px] text-[#7a5b12]">
+          {unknownSlugs.length} cart item(s) are no longer in the catalog and cannot be checked out.{" "}
+          <button type="button" className="font-bold underline" onClick={() => unknownSlugs.forEach((s) => setQty(s, 0))}>Remove them</button>
+        </div>
+      )}
       {summary.isEmpty ? (
         <div className="py-11 text-center text-[#7c899c]">
           <p>Your cart is empty — there is nothing to check out.</p>
@@ -162,7 +177,12 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
                       <b className="block truncate text-[13px] text-[#172b4a]">{product.name}</b>
                       <small className="text-[11px] text-muted">{product.category}</small>
                     </span>
-                    <span className="text-[12px] text-[#68758a]">Qty {qty}</span>
+                    <span className="quantity" aria-label={`Quantity for ${product.name}`}>
+                      <button type="button" aria-label={`Decrease quantity of ${product.name}`} onClick={() => setQty(product.slug, qty - 1)}>−</button>
+                      <span className="tabular-nums">{qty}</span>
+                      <button type="button" aria-label={`Increase quantity of ${product.name}`} onClick={() => setQty(product.slug, qty + 1)}>+</button>
+                    </span>
+                    <button type="button" className="remove" onClick={() => setQty(product.slug, 0)}>Remove</button>
                     <b className="text-[13px] text-[#172b4a]">{formatCents(product.priceCents * qty)}</b>
                   </div>
                 ))}
@@ -183,14 +203,14 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
                   <Input value={address.city} onChange={set("city")} placeholder="City" autoComplete="address-level2" />
                 </Field>
                 <Field label="State">
-                  <Input value={address.state} onChange={set("state")} placeholder="State" autoComplete="address-level1" />
+                  <Input value={address.state} onChange={set("state")} placeholder="CA" maxLength={2} autoComplete="address-level1" />
                 </Field>
                 <Field label="ZIP / postal code">
-                  <Input value={address.postalCode} onChange={set("postalCode")} placeholder="ZIP / postal code" autoComplete="postal-code" />
+                  <Input value={address.postalCode} onChange={set("postalCode")} placeholder="95835" inputMode="numeric" autoComplete="postal-code" />
                 </Field>
               </FormGrid>
               {addressErrors.length > 0 && (
-                <FlagNote>⚠ {addressErrors.join(" ")}</FlagNote>
+                <div role="alert"><FlagNote>⚠ {addressErrors.join(" ")}</FlagNote></div>
               )}
               <PageNote>
                 Your address is only used to show this summary. It is not
@@ -255,7 +275,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
                 <b className="text-[13px]">Stripe not connected yet — checkout cannot complete.</b>
                 <p className="mt-1.5 text-xs leading-relaxed">
                   No payment was taken, no order was created, and nothing
-                  was sent to a supplier. Your cart is unchanged. Checkout
+                  was sent to a supplier. Your cart is unchanged.{draftRef ? ` Order draft prepared (${draftRef}) — not placed, not an order number.` : ""} Checkout
                   opens once a Stripe account is connected (milestone 9) —
                   that step needs the account owner.
                 </p>

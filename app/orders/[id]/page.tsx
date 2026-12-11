@@ -34,6 +34,7 @@ export function generateMetadata({ params }: { params: { id: string } }) {
     title: `Order ${params.id}`,
     description: `Track NED SPEND order ${params.id} — items, shipments and delivery updates.`,
     path: `/orders/${params.id}`,
+    noindex: true,
   });
 }
 

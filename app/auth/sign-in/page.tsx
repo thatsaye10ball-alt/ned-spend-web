@@ -42,6 +42,9 @@ function SignInForm() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState(searchParams.get("error") ?? "");
   const [googleBusy, setGoogleBusy] = useState(false);
+  const [mode, setMode] = useState<"sign-in" | "sign-up">("sign-in");
+  const [busy, setBusy] = useState(false);
+  const [info, setInfo] = useState("");
   const [signedInAs, setSignedInAs] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,12 +56,26 @@ function SignInForm() {
 
   const signIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!supabase) return;
-    setError("");
+    if (!supabase || busy) return;
+    setError(""); setInfo(""); setBusy(true);
+    if (mode === "sign-up") {
+      if (password.length < 8) { setBusy(false); setError("Password must be at least 8 characters."); return; }
+      const { data, error: authError } = await supabase.auth.signUp({
+        email: email.trim(), password,
+        options: { emailRedirectTo: authCallbackUrl(window.location.origin, next) },
+      });
+      setBusy(false);
+      if (authError) { setError(authError.message); return; }
+      if (data.session) { router.push(next); router.refresh(); return; }
+      setInfo("Account created — check your email to confirm, then sign in. (If no email arrives, email confirmation may not be switched on yet.)");
+      setMode("sign-in");
+      return;
+    }
     const { error: authError } = await supabase.auth.signInWithPassword({
       email: email.trim(),
       password,
     });
+    setBusy(false);
     if (authError) {
       setError(authError.message);
       return;
@@ -122,8 +139,7 @@ function SignInForm() {
       ) : (
         <>
           <PageNote>
-            Sign in to NED SPEND with Google, or with your email and
-            password.
+            {mode === "sign-up" ? "Create your NED SPEND account with Google, or with email and a password." : "Sign in to NED SPEND with Google, or with your email and password."}
           </PageNote>
           <button
             type="button"
@@ -153,6 +169,7 @@ function SignInForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
+                  autoComplete="email"
                 />
               </Field>
               <Field label="Password">
@@ -162,16 +179,21 @@ function SignInForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Your password"
+                  autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
                 />
               </Field>
               <div className="sm:col-span-2">
-                <Button type="submit">
-                  Sign in
+                <Button type="submit" disabled={busy}>
+                  {busy ? "Working…" : mode === "sign-up" ? "Create account" : "Sign in"}
                 </Button>
+                <button type="button" className="ml-3 text-sm font-bold text-brand underline" onClick={() => { setMode(mode === "sign-up" ? "sign-in" : "sign-up"); setError(""); setInfo(""); }}>
+                  {mode === "sign-up" ? "Already have an account? Sign in" : "New here? Create an account"}
+                </button>
               </div>
             </FormGrid>
           </form>
-          {error && <FlagNote>⚠ {error}</FlagNote>}
+          {info && <p role="status" className="mt-3 rounded-lg border border-[#dbe7fb] bg-brand-pale px-3 py-2 text-xs leading-relaxed text-muted">{info}</p>}
+          {error && <div role="alert"><FlagNote>⚠ {error}</FlagNote></div>}
         </>
       )}
     </PageShell>
