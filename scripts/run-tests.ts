@@ -109,6 +109,7 @@ import { prepareOrderDraft, validateAddress } from "../lib/checkout-draft";
 import { parseWishlist } from "../lib/wishlist";
 import { POLICIES, getPolicy } from "../lib/policies";
 import { mergeLiveCatalog } from "../lib/live-catalog";
+import { normalizeProductImages } from "../lib/product-images";
 import { buildCartSummary, formatMoney } from "../lib/cart-summary";
 import {
   categoryVisual,
@@ -1437,6 +1438,42 @@ test("product page: unconfirmed seed stock shows Availability checking, never a 
   assert.ok(!st.detail.includes("376"));
   const merged = mergeLiveCatalog([{ id: "1", name: "Fur-Free Home Kit", slug: "fur-free-home-kit", price_cents: 3999, compare_at_price_cents: 4376, categories: { name: "Pet Supplies" }, available_stock: 0 } as never]);
   assert.strictEqual(merged[0].stockConfirmed, false);
+});
+
+console.log("Product images");
+test("product_images normalize: sort_order, dedupe, alt fallback, unsafe URLs dropped", () => {
+  const images = normalizeProductImages([
+    { image_url: "https://cdn.example.com/b.jpg", alt_text: "Side view", sort_order: 2 },
+    { image_url: "https://cdn.example.com/a.jpg", alt_text: null, sort_order: 1 },
+    { image_url: "https://cdn.example.com/a.jpg", alt_text: "dup", sort_order: 3 },
+    { image_url: "http://cdn.example.com/c.jpg", sort_order: 0 },
+    { image_url: "javascript:alert(1)", sort_order: 0 },
+    { image_url: "", sort_order: 0 },
+  ], "Widget");
+  assert.deepStrictEqual(images, [
+    { src: "https://cdn.example.com/a.jpg", alt: "Widget" },
+    { src: "https://cdn.example.com/b.jpg", alt: "Side view" },
+  ]);
+});
+test("live row images reach storefront card/search mapping; none stays illustration fallback", () => {
+  const row = { id: "1", name: "Widget", slug: "widget", price_cents: 3999, compare_at_price_cents: null,
+    categories: { name: "Pet Supplies" },
+    product_images: [{ image_url: "https://cdn.example.com/w.jpg", alt_text: "Widget front", sort_order: 0 }] } as never;
+  const p = mapLiveRowToProduct(row);
+  assert.strictEqual(p.imageUrl, "https://cdn.example.com/w.jpg");
+  assert.strictEqual(p.imageAlt, "Widget front");
+  const bare = mapLiveRowToProduct({ ...(row as object), product_images: [] } as never);
+  assert.strictEqual(bare.imageUrl, undefined);
+  assert.deepStrictEqual(bare.images, []);
+});
+test("live images reach merged catalog gallery with alt text; gallery labels use alt", () => {
+  const merged = mergeLiveCatalog([{ id: "1", name: "Fur-Free Home Kit", slug: "fur-free-home-kit", price_cents: 3999,
+    compare_at_price_cents: 4376, categories: { name: "Pet Supplies" }, available_stock: 0,
+    product_images: [{ image_url: "https://cdn.example.com/fur.jpg", alt_text: "Roller on sofa", sort_order: 0 }] } as never]);
+  assert.deepStrictEqual(merged[0].images, ["https://cdn.example.com/fur.jpg"]);
+  assert.deepStrictEqual(merged[0].imageAltTexts, ["Roller on sofa"]);
+  const slots = buildGallerySlots({ name: merged[0].name, emoji: merged[0].emoji, images: merged[0].images, imageAltTexts: merged[0].imageAltTexts, contents: merged[0].contents });
+  assert.deepStrictEqual(slots, [{ kind: "image", src: "https://cdn.example.com/fur.jpg", label: "Roller on sofa" }]);
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

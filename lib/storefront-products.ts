@@ -12,6 +12,7 @@
 
 import { SEED_PRODUCTS } from "./seed-catalog";
 import type { LiveProductRow } from "./supabase";
+import { normalizeProductImages, type ProductImage } from "./product-images";
 
 export type Product = {
   id: string;
@@ -23,6 +24,10 @@ export type Product = {
   emoji: string;
   tone: string;
   blurb?: string;
+  /** Authorized supplier photos from product_images; empty = labelled illustration. */
+  images?: ProductImage[];
+  imageUrl?: string;
+  imageAlt?: string;
   availableStock?: number;
   /**
    * True only when availableStock comes from a fresh supplier sync.
@@ -52,6 +57,9 @@ export const seedProducts: Product[] = SEED_PRODUCTS.map((p) => ({
   emoji: p.emoji,
   tone: p.tone,
   blurb: p.blurb,
+  images: (p.images ?? []).map((src, i) => ({ src, alt: p.imageAltTexts?.[i] ?? p.name })),
+  imageUrl: p.images?.[0],
+  imageAlt: p.imageAltTexts?.[0] ?? p.name,
   availableStock: undefined,
   stockConfirmed: false, // seed stock is illustrative until supplier sync
   deliveryDaysMin: p.deliveryDaysMin,
@@ -108,12 +116,17 @@ export const emojiForCategory: Record<string, string> = {
  */
 export function mapLiveRowToProduct(r: LiveProductRow): Product {
   const category = r.categories?.name ?? "Home & Kitchen";
+  const images = normalizeProductImages(r.product_images, r.name);
   return {
     id: r.slug,
     name: r.name,
     category,
     price: r.price_cents / 100,
     oldPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
+    blurb: r.description ?? undefined,
+    images,
+    imageUrl: images[0]?.src,
+    imageAlt: images[0]?.alt,
     emoji: emojiForCategory[category] ?? "🛍️",
     tone: toneForCategory[category] ?? "blue",
     // Only a positive fresh-sync figure is confirmed stock. 0 or

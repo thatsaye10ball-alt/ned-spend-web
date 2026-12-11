@@ -18,7 +18,7 @@ export default function WishlistClient({ catalog }: { catalog: SeedProduct[] }) 
   const products: ProductCardData[] = (saved ?? [])
     .map((slug) => catalog.find((p) => p.slug === slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p))
-    .map((p) => ({ id: p.slug, name: p.name, category: p.category, price: p.price, compareAtPrice: p.compareAtPrice, emoji: p.emoji, tone: p.tone, tag: p.tag, blurb: p.blurb, availableStock: p.availableStock, deliveryDaysMin: p.deliveryDaysMin, deliveryDaysMax: p.deliveryDaysMax, status: getInventoryStatus(p) }));
+    .map((p) => ({ id: p.slug, name: p.name, category: p.category, price: p.price, compareAtPrice: p.compareAtPrice, emoji: p.emoji, tone: p.tone, tag: p.tag, blurb: p.blurb, imageUrl: p.images?.[0], imageAlt: p.imageAltTexts?.[0] ?? p.name, availableStock: p.availableStock, deliveryDaysMin: p.deliveryDaysMin, deliveryDaysMax: p.deliveryDaysMax, status: getInventoryStatus(p) }));
   const unknown = (saved ?? []).filter((slug) => !catalog.some((p) => p.slug === slug));
   const remove = (slug: string) => { const next = (saved ?? []).filter((s) => s !== slug); writeWishlist(next); setSaved(next); };
   const removeMany = (slugs: string[]) => { const drop = new Set(slugs); const next = (saved ?? []).filter((s) => !drop.has(s)); writeWishlist(next); setSaved(next); };

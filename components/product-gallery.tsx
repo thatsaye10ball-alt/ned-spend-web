@@ -28,6 +28,7 @@ function SlotFace({ slot, zoomed, category }: { slot: GallerySlot; zoomed: boole
       <Image
         src={slot.src}
         alt={slot.label}
+        unoptimized={slot.src.startsWith("https://")}
         fill
         sizes="(max-width: 768px) 100vw, 600px"
         className={`object-cover transition-transform duration-500 ${zoomed ? "scale-150" : "group-hover/gallery:scale-110"}`}
@@ -65,6 +66,7 @@ export function ProductGallery({
   tone,
   tag,
   images,
+  imageAltTexts,
   contents,
   category,
 }: {
@@ -73,10 +75,11 @@ export function ProductGallery({
   tone: string;
   tag?: string;
   images?: string[];
+  imageAltTexts?: string[];
   contents?: string[];
   category?: string;
 }) {
-  const slots = buildGallerySlots({ name, emoji, images, contents });
+  const slots = buildGallerySlots({ name, emoji, images, imageAltTexts, contents });
   const [index, setIndex] = useState(0);
   const [zoomed, setZoomed] = useState(false);
   const touchX = useRef<number | null>(null);
@@ -169,7 +172,7 @@ export function ProductGallery({
             }`}
           >
             {s.kind === "image" ? (
-              <Image src={s.src} alt="" fill sizes="72px" className="object-cover" />
+              <Image src={s.src} alt="" fill sizes="72px" unoptimized={s.src.startsWith("https://")} className="object-cover" />
             ) : s.kind === "art" ? (
               <ProductArt category={category ?? ""} className="absolute inset-0 h-full w-full" />
             ) : (

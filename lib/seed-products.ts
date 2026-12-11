@@ -38,6 +38,8 @@ export interface SeedProduct {
       supplied. None yet — the gallery shows the seed art plus
       clearly-marked placeholder slots until photos arrive. */
   images?: string[];
+  /** Alt text parallel to images (from product_images.alt_text). */
+  imageAltTexts?: string[];
   tag?: string;
   blurb: string;
   contents: string[];

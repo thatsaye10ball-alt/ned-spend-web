@@ -34,6 +34,7 @@ export interface ProductCardData {
       gallery image. Until then the department illustration fills
       the tile. */
   imageUrl?: string;
+  imageAlt?: string;
   tag?: string;
   blurb?: string;
   availableStock?: number;
@@ -73,7 +74,8 @@ export function ProductCard({
         {p.imageUrl ? (
           <Image
             src={p.imageUrl}
-            alt={p.name}
+            alt={p.imageAlt || p.name}
+            unoptimized={p.imageUrl.startsWith("https://")}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 300px"
             className="object-cover transition-transform duration-500 group-hover:scale-105"

@@ -18,6 +18,7 @@ export interface GalleryInput {
   emoji: string;
   /** Real supplier photo URLs, when supplied. Empty today. */
   images?: string[];
+  imageAltTexts?: string[];
   /** Bundle contents — each gets a labelled placeholder slot. */
   contents?: string[];
 }
@@ -26,11 +27,13 @@ export interface GalleryInput {
 export const MAX_GALLERY_SLOTS = 6;
 
 export function buildGallerySlots(input: GalleryInput): GallerySlot[] {
-  const images = (input.images ?? []).filter((src) => src.trim() !== "");
+  const images = (input.images ?? [])
+    .map((src, i) => ({ src: src.trim(), alt: input.imageAltTexts?.[i]?.trim() }))
+    .filter((image) => image.src !== "");
   if (images.length > 0) {
     return images
       .slice(0, MAX_GALLERY_SLOTS)
-      .map((src, i) => ({ kind: "image", src, label: `${input.name} photo ${i + 1}` }));
+      .map((image, i) => ({ kind: "image", src: image.src, label: image.alt || `${input.name} photo ${i + 1}` }));
   }
   const slots: GallerySlot[] = [
     { kind: "art", emoji: input.emoji, label: `${input.name} — product art` },

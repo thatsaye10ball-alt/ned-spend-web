@@ -54,6 +54,8 @@ export default async function CategoryPage({ params }: { params: { slug: string 
     tag: p.tag,
     blurb: p.blurb,
     contents: p.contents,
+    images: p.images,
+    imageAltTexts: p.imageAltTexts,
     availableStock: p.availableStock,
     stockConfirmed: p.stockConfirmed,
     deliveryDaysMin: p.deliveryDaysMin,

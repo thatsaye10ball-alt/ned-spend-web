@@ -62,6 +62,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Search, ShoppingCart, UserRound, Menu, MapPin, ChevronDown, Truck, ShieldCheck, X, Plus, ArrowRight, Package, Bookmark, LayoutGrid, Zap, BadgeCheck, RotateCcw } from "lucide-react";
 import { SEED_PRODUCTS } from "../lib/seed-catalog";
 import { getInventoryStatus, matchesQuery } from "../lib/catalog";
@@ -181,6 +182,8 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       tone: p.tone,
       tag: p.tag,
       blurb: p.blurb,
+      imageUrl: p.imageUrl,
+      imageAlt: p.imageAlt,
       availableStock: p.availableStock,
       deliveryDaysMin: p.deliveryDaysMin,
       deliveryDaysMax: p.deliveryDaysMax,
@@ -233,7 +236,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
             {suggestions.map((p) => (
               <li key={p.id}>
                 <Link href={`/product/${p.id}`} className="flex items-center gap-3 rounded-[8px] px-2.5 py-2 text-left no-underline transition-colors hover:bg-brand-pale">
-                  <span className="h-10 w-12 shrink-0 overflow-hidden rounded-md border border-brand-line" aria-hidden="true"><ProductArt category={p.category} className="h-full w-full" /></span>
+                  <span className="relative h-10 w-12 shrink-0 overflow-hidden rounded-md border border-brand-line" aria-hidden="true">{p.imageUrl ? <Image src={p.imageUrl} alt="" fill sizes="48px" unoptimized={p.imageUrl.startsWith("https://")} className="object-cover" /> : <ProductArt category={p.category} className="h-full w-full" />}</span>
                   <span className="min-w-0 flex-1">
                     <b className="block truncate text-[13px] text-[#25344c]">{p.name}</b>
                     <small className="block text-[11px] text-muted">{p.category}</small>

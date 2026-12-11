@@ -8,6 +8,7 @@
 // service-role key in a NEXT_PUBLIC_ variable or commit .env.local.
 
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { ProductImageRow } from "./product-images";
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
@@ -26,6 +27,8 @@ export interface LiveProductRow {
   compare_at_price_cents: number | null;
   description?: string | null;
   categories?: { name: string } | null;
+  /** Authorized photos from public.product_images (active products only, via RLS). */
+  product_images?: ProductImageRow[] | null;
   /** Units available across eligible suppliers (from product_availability). */
   available_stock?: number;
 }
@@ -37,10 +40,26 @@ export interface LiveProductRow {
  */
 export async function fetchActiveProducts(): Promise<LiveProductRow[] | null> {
   if (!supabase) return null;
-  const { data, error } = await supabase
+  // Join authorized product_images so cards/search/gallery can show
+  // real supplier photos. RLS already limits images to active
+  // products. If the embed ever fails, retry without it rather than
+  // dropping the whole live catalog to seed.
+  let { data, error } = await supabase
     .from("products")
-    .select("id, name, slug, price_cents, compare_at_price_cents, description, categories(name)")
-    .eq("status", "active");
+    .select(
+      "id, name, slug, price_cents, compare_at_price_cents, description, categories(name), product_images(image_url, alt_text, sort_order)",
+    )
+    .eq("status", "active")
+    .order("sort_order", { foreignTable: "product_images", ascending: true });
+  if (error) {
+    console.warn("[NED SPEND] Supabase products+images fetch failed, retrying without images:", error.message);
+    const fallback = await supabase
+      .from("products")
+      .select("id, name, slug, price_cents, compare_at_price_cents, description, categories(name)")
+      .eq("status", "active");
+    data = fallback.data as typeof data;
+    error = fallback.error;
+  }
   if (error) {
     console.warn("[NED SPEND] Supabase products fetch failed, using seed catalog:", error.message);
     return null;

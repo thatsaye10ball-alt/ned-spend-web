@@ -157,6 +157,8 @@ export default function CategoryClient({
               tone: p.tone,
               tag: p.tag,
               blurb: p.blurb,
+              imageUrl: p.images?.[0],
+              imageAlt: p.imageAltTexts?.[0] ?? p.name,
               availableStock: p.availableStock,
               deliveryDaysMin: p.deliveryDaysMin,
               deliveryDaysMax: p.deliveryDaysMax,
