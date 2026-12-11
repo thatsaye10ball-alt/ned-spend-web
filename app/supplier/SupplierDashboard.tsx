@@ -21,9 +21,9 @@
 
 "use client";
 
+import { BrandLogo } from "../../components/brand-logo";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import type { SupplierSummary } from "../../lib/catalog";
 import { Button } from "../../components/ui/button";
 import { Input } from "../../components/ui/input";
@@ -144,14 +144,7 @@ export default function SupplierDashboard({ suppliers }: { suppliers: SupplierSu
       <div className="bg-brand-pale py-2 text-center text-xs text-[#31527f]">
         NED SPEND for suppliers <span className="px-2 text-[#9cb5dc]">•</span> Shop More. Spend Less.
       </div>
-      <header className="flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-8 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:px-3.5">
-        <Link className="flex items-center gap-2 whitespace-nowrap font-display text-[22px] font-extrabold tracking-tight text-[#0b4cb8] no-underline" href="/">
-          <Image src="/ned-spend-logo.png" alt="NED SPEND teddy bear logo" width={54} height={54} className="h-[54px] w-[54px] rounded-[13px] object-cover" />
-          <span>NED<span className="text-brand">SPEND</span></span>
-        </Link>
-        <Link className="ml-auto block text-center text-[11px] font-bold text-brand no-underline hover:underline" href="/">← Back to the store</Link>
-      </header>
-      <PageShell title="Supplier dashboard" titleAsH1>
+      <PageShell backHref="/" backLabel="← Back to the store" title="Supplier dashboard" titleAsH1>
         <PageNote>
           Suppliers ship directly to customers; NED SPEND owns the storefront, prices and customer
           experience. Register below to start — approval is by an admin, and supplier credentials
@@ -296,10 +289,7 @@ export default function SupplierDashboard({ suppliers }: { suppliers: SupplierSu
         </p>
       </PageShell>
       <footer className="flex items-center justify-between border-t border-brand-line px-8 py-6 text-[10px] text-[#8290a2] max-[640px]:flex-wrap max-[640px]:gap-4 max-[640px]:px-3.5">
-        <div className="flex items-center gap-2 text-[#164da9]">
-          <Image src="/ned-spend-logo.png" alt="NED SPEND" width={40} height={40} className="h-10 w-10 rounded-lg object-cover" />
-          <div><b className="block">NED SPEND</b><small className="mt-0.5 block text-[#8190a4]">Shop More. Spend Less.</small></div>
-        </div>
+        <BrandLogo variant="footer" />
         <p className="m-0">© 2026 NED SPEND. All rights reserved.</p>
         <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link></div>
       </footer>

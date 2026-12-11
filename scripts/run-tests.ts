@@ -76,6 +76,11 @@ import {
 } from "../lib/product-gallery";
 import { siteMetadata, siteUrl, SITE_URL } from "../lib/site";
 import { safeNextPath, authCallbackUrl } from "../lib/auth-redirect";
+import {
+  categoryVisual,
+  designedCategorySlugs,
+  DEFAULT_CATEGORY_VISUAL,
+} from "../lib/category-visuals";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -1000,6 +1005,24 @@ test("authCallbackUrl points Google login back at /auth/callback", () => {
     authCallbackUrl("https://ned-spend-web.vercel.app", "https://evil.example"),
     "https://ned-spend-web.vercel.app/auth/callback",
   );
+});
+
+test("every department has a designed visual tile, unknown slugs fall back", () => {
+  assert.strictEqual(designedCategorySlugs().length, 8);
+  for (const c of CATEGORIES) {
+    const v = categoryVisual(c.slug);
+    assert.ok(v.icon.length > 0, c.slug);
+    assert.ok(v.gradient.includes("from-"), c.slug);
+    assert.notStrictEqual(v, DEFAULT_CATEGORY_VISUAL, c.slug);
+  }
+  assert.strictEqual(categoryVisual("no-such-category"), DEFAULT_CATEGORY_VISUAL);
+});
+test("category visuals are design art only — no photo URLs", () => {
+  for (const slug of designedCategorySlugs()) {
+    const v = categoryVisual(slug);
+    assert.ok(!JSON.stringify(v).includes("http"), slug);
+    assert.ok(!JSON.stringify(v).includes(".png"), slug);
+  }
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

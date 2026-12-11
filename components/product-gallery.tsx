@@ -44,12 +44,17 @@ function SlotFace({ slot, zoomed, large }: { slot: GallerySlot; zoomed: boolean;
     );
   }
   return (
-    <span className="flex max-w-[78%] flex-col items-center gap-2 text-center">
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-white/80 text-brand shadow-[0_2px_8px_rgba(30,54,80,0.12)]">
-        <ImageIcon size={26} />
+    <span className="relative flex max-w-[82%] flex-col items-center gap-2.5 text-center">
+      <span className="relative grid h-20 w-20 place-items-center overflow-hidden rounded-[22px] bg-white shadow-[0_12px_28px_rgba(23,63,112,0.14)] ring-1 ring-black/5">
+        <Image src="/ned-spend-logo.png" alt="" width={80} height={80} className="h-full w-full object-cover" />
+        <span className="absolute bottom-1 right-1 grid h-6 w-6 place-items-center rounded-full bg-brand text-white shadow">
+          <ImageIcon size={13} />
+        </span>
       </span>
-      <span className="text-[13px] font-bold text-[#31527f]">Photo coming soon</span>
-      <span className="text-[11px] leading-relaxed text-muted">
+      <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#31527f] shadow-sm ring-1 ring-black/5">
+        Photo coming soon
+      </span>
+      <span className="text-[12px] leading-relaxed text-muted">
         {slot.label} — real supplier photos will appear here.
       </span>
     </span>

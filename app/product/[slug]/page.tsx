@@ -11,8 +11,8 @@
 // uses the shared .card-art tile in globals.css (Shopco-style square
 // tile); related products use the shared components/product-card.tsx.
 
+import { BrandLogo } from "../../../components/brand-logo";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight } from "lucide-react";
 import { SEED_PRODUCTS, getSeedProduct } from "../../../lib/seed-products";
@@ -76,10 +76,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
         Welcome to NED SPEND <span className="px-2 text-[#9cb5dc]">•</span> Great finds. Everyday value.
       </div>
       <header className="flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-8 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:px-3.5">
-        <Link className="flex items-center gap-2 whitespace-nowrap font-display text-[22px] font-extrabold tracking-tight text-[#0b4cb8] no-underline" href="/">
-          <Image src="/ned-spend-logo.png" alt="NED SPEND teddy bear logo" width={54} height={54} className="h-[54px] w-[54px] rounded-[13px] object-cover" />
-          <span>NED<span className="text-brand">SPEND</span></span>
-        </Link>
+        <BrandLogo priority />
       </header>
       <div className="mx-auto max-w-store px-4 pb-16 pt-6 max-[767px]:pb-36 sm:px-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm">
@@ -221,10 +218,7 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
         </section>
       </div>
       <footer className="flex items-center justify-between border-t border-brand-line px-8 py-6 text-[10px] text-[#8290a2] max-[640px]:flex-wrap max-[640px]:gap-4 max-[640px]:px-3.5">
-        <div className="flex items-center gap-2 text-[#164da9]">
-          <Image src="/ned-spend-logo.png" alt="NED SPEND" width={40} height={40} className="h-10 w-10 rounded-lg object-cover" />
-          <div><b className="block">NED SPEND</b><small className="mt-0.5 block text-[#8190a4]">Shop More. Spend Less.</small></div>
-        </div>
+        <BrandLogo variant="footer" />
         <p className="m-0">© 2026 NED SPEND. All rights reserved.</p>
         <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link></div>
       </footer>

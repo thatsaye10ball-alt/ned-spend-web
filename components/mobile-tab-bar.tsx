@@ -61,7 +61,7 @@ export function MobileTabBar() {
 
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-30 flex items-stretch border-t border-brand-line bg-white pb-[env(safe-area-inset-bottom)] shadow-[0_-2px_12px_rgba(23,63,112,0.08)] md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-30 flex items-stretch border-t border-brand-line bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_20px_rgba(23,63,112,0.10)] backdrop-blur md:hidden"
       aria-label="Mobile navigation"
     >
       {TABS.map(({ label, href, icon: Icon }) => {
@@ -71,8 +71,8 @@ export function MobileTabBar() {
             key={label}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`relative flex flex-1 flex-col items-center gap-0.5 py-2 text-[10px] font-bold no-underline ${
-              active ? "text-brand" : "text-[#68758a]"
+            className={`relative mx-1 my-1.5 flex flex-1 flex-col items-center gap-0.5 rounded-2xl py-1.5 text-[10px] font-bold no-underline transition-colors ${
+              active ? "bg-brand-soft text-brand" : "text-[#68758a] active:bg-brand-pale"
             }`}
           >
             <span className="relative">

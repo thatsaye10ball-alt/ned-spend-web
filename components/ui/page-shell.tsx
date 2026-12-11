@@ -9,6 +9,7 @@
 // notes, amber seed banners.
 
 import Link from "next/link";
+import { BrandLogo } from "../brand-logo";
 
 export function PageShell({
   backHref,
@@ -27,17 +28,21 @@ export function PageShell({
 }) {
   const Heading = titleAsH1 ? "h1" : "h2";
   return (
-    <main className="mx-auto max-w-store px-4 pb-16 pt-7 sm:px-8">
-      {backHref && (
-        <p className="mb-4">
+    <main className="mx-auto max-w-store px-4 pb-16 pt-5 sm:px-8">
+      {/* Real logo top-left on every inner page (checkout, sign-in,
+          seller, supplier, admin, account, orders) — same lockup as
+          the storefront header. */}
+      <div className="mb-6 flex items-center justify-between gap-4 border-b border-brand-line pb-4">
+        <BrandLogo variant="compact" />
+        {backHref && (
           <Link
             href={backHref}
-            className="text-sm text-brand no-underline hover:underline"
+            className="shrink-0 rounded-full border border-brand-line bg-white px-3.5 py-2 text-xs font-bold text-brand no-underline transition-colors hover:border-[#8ab3f5] hover:bg-brand-pale"
           >
             {backLabel ?? "← Back to storefront"}
           </Link>
-        </p>
-      )}
+        )}
+      </div>
       {eyebrow && (
         <span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">
           {eyebrow}

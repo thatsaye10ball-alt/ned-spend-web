@@ -123,7 +123,12 @@ export function ProductCard({
             className="object-cover transition-transform duration-500 group-hover:scale-110"
           />
         ) : (
-          <span className="card-emoji" aria-hidden="true">{p.emoji}</span>
+          <>
+            <span className="card-emoji relative" aria-hidden="true">{p.emoji}</span>
+            <span className="absolute bottom-3 left-3 z-[1] rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-wide text-[#31527f] shadow-sm ring-1 ring-black/5">
+              Supplier photo coming soon
+            </span>
+          </>
         )}
       </Link>
       <div className="flex flex-1 flex-col p-4">

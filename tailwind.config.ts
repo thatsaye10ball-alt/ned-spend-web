@@ -18,6 +18,7 @@ const config: Config = {
           line: "#e7edf5",
         },
         ink: "#17243a",
+        navy: "#0e2a52",
         muted: "#68758a",
       },
       fontFamily: {
@@ -30,6 +31,8 @@ const config: Config = {
       boxShadow: {
         card: "0 12px 28px rgba(26, 63, 112, 0.07)",
         primary: "0 5px 14px rgba(36, 125, 232, 0.17)",
+        lift: "0 16px 34px rgba(26, 63, 112, 0.12)",
+        soft: "0 2px 12px rgba(23, 63, 112, 0.06)",
       },
     },
   },

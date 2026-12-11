@@ -13,7 +13,8 @@
 
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
+import { BrandLogo } from "../../../components/brand-logo";
+import { CategoryArt, CategoryChip } from "../../../components/category-art";
 import { SEED_PRODUCTS } from "../../../lib/seed-products";
 import { CATEGORIES, getCategoryBySlug, categorySlugForProduct } from "../../../lib/catalog";
 import CategoryClient from "./CategoryClient";
@@ -60,10 +61,7 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
         Welcome to NED SPEND <span className="px-2 text-[#9cb5dc]">•</span> Shop More. Spend Less.
       </div>
       <header className="flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-8 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:px-3.5">
-        <Link className="flex items-center gap-2 whitespace-nowrap font-display text-[22px] font-extrabold tracking-tight text-[#0b4cb8] no-underline" href="/">
-          <Image src="/ned-spend-logo.png" alt="NED SPEND teddy bear logo" width={54} height={54} className="h-[54px] w-[54px] rounded-[13px] object-cover" />
-          <span>NED<span className="text-brand">SPEND</span></span>
-        </Link>
+        <BrandLogo priority />
         <Link className="ml-auto block text-center text-[11px] font-bold text-brand no-underline hover:underline" href="/">← Back to homepage</Link>
       </header>
       <div className="mx-auto max-w-store px-4 pb-16 pt-7 sm:px-8">
@@ -71,8 +69,8 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           <Link href="/" className="text-brand no-underline hover:underline">Home</Link> /{" "}
           <Link href="/#departments" className="text-brand no-underline hover:underline">Categories</Link> / {category.name}
         </p>
-        <div className="mt-[18px] flex items-center gap-4">
-          <span className="text-5xl">{category.emoji}</span>
+        <div className="group mt-[18px] flex items-center gap-5 overflow-hidden rounded-[20px] border border-brand-line bg-white p-4 shadow-soft sm:p-5">
+          <CategoryArt slug={category.slug} iconSize={44} className="h-24 w-24 shrink-0 rounded-[16px] sm:h-28 sm:w-40" />
           <div>
             <h1 className="m-0 font-display text-[30px] font-extrabold text-[#142a4c]">{category.name}</h1>
             <p className="mt-1 text-[13px] text-muted">
@@ -92,17 +90,14 @@ export default function CategoryPage({ params }: { params: { slug: string } }) {
           <div className="flex gap-2.5 overflow-auto py-[23px]">
             {CATEGORIES.filter((c) => c.slug !== category.slug).map((c) => (
               <Link key={c.slug} href={`/category/${c.slug}`} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#e1e9f4] bg-white px-[15px] py-[9px] text-xs text-[#4a5a70] no-underline hover:border-[#8ab3f5] hover:text-brand">
-                <span>{c.emoji}</span> {c.display}
+                <CategoryChip slug={c.slug} size={26} /> {c.display}
               </Link>
             ))}
           </div>
         </section>
       </div>
       <footer className="flex items-center justify-between border-t border-brand-line px-8 py-6 text-[10px] text-[#8290a2] max-[640px]:flex-wrap max-[640px]:gap-4 max-[640px]:px-3.5">
-        <div className="flex items-center gap-2 text-[#164da9]">
-          <Image src="/ned-spend-logo.png" alt="NED SPEND" width={40} height={40} className="h-10 w-10 rounded-lg object-cover" />
-          <div><b className="block">NED SPEND</b><small className="mt-0.5 block text-[#8190a4]">Shop More. Spend Less.</small></div>
-        </div>
+        <BrandLogo variant="footer" />
         <p className="m-0">© 2026 NED SPEND. All rights reserved.</p>
         <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link><Link href="/seller" className="text-[#5d6e84] no-underline hover:text-brand">Seller center</Link></div>
       </footer>
