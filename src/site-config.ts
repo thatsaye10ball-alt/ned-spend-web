@@ -6,14 +6,9 @@ interface SiteConfig {
   sourceSitemapUrl: string | string[];
 }
 
-// TODO: Replace `name` and `description` with the client's own. These drive
-// the <title> suffix, the meta description, Open Graph tags, and llms.txt.
-// The starter values below are placeholders. The title suffix, meta
-// description and llms.txt drop them. The home page title still shows `name`
-// until you replace it.
 export const SITE_CONFIG: SiteConfig = {
-  name: "Ploy Astro Starter",
+  name: "NED SPEND",
   description:
-    "A production-ready Astro starter for marketing sites, built to deploy on Ploy.",
+    "Shop more. Spend less. Everyday finds from independent sellers across home, pet, car, tech, style and more.",
   sourceSitemapUrl: "",
 };
