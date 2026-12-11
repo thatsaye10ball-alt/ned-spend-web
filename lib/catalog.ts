@@ -28,28 +28,39 @@ import { SEED_PRODUCTS, type SeedProduct } from "./seed-products";
 
 export interface CatalogCategory {
   slug: string;
+  /** Department name shown to shoppers. */
   name: string;
   display: string;
   emoji: string;
+  subtitle: string;
+  /** Supabase/seed category that supplies products, if any yet. */
+  catalogName?: string;
 }
 
+// Nine storefront departments. Supabase currently seeds eight
+// catalog groups; Clothing maps to Fashion & Accessories while
+// Accessories is an honest coming-soon department until approved
+// supplier products are assigned to it (never padded with fakes).
 export const CATEGORIES: CatalogCategory[] = [
-  { slug: "electronics-accessories", name: "Electronics & Accessories", display: "Electronics", emoji: "🎧" },
-  { slug: "home-kitchen", name: "Home & Kitchen", display: "Home", emoji: "🏠" },
-  { slug: "beauty-personal-care", name: "Beauty & Personal Care", display: "Beauty", emoji: "✨" },
-  { slug: "fashion-accessories", name: "Fashion & Accessories", display: "Fashion", emoji: "👟" },
-  { slug: "sports-fitness", name: "Sports & Fitness", display: "Sports", emoji: "🏃" },
-  { slug: "toys-games", name: "Toys & Games", display: "Toys", emoji: "🧩" },
-  { slug: "car-accessories", name: "Car Accessories", display: "Automotive", emoji: "🚗" },
-  { slug: "pet-supplies", name: "Pet Supplies", display: "Pet Supplies", emoji: "🐾" },
+  { slug: "home-kitchen", name: "Home & Kitchen", display: "Home & Kitchen", emoji: "🏠", subtitle: "Organization, storage and everyday home finds", catalogName: "Home & Kitchen" },
+  { slug: "pet-supplies", name: "Pet Supplies", display: "Pet Supplies", emoji: "🐾", subtitle: "Travel, grooming, feeding and cleanup essentials", catalogName: "Pet Supplies" },
+  { slug: "car-accessories", name: "Car Accessories", display: "Car Accessories", emoji: "🚗", subtitle: "Organizers, cleaning and interior convenience", catalogName: "Car Accessories" },
+  { slug: "sports-fitness", name: "Sports & Fitness", display: "Sports & Fitness", emoji: "🏃", subtitle: "Training, recovery and outdoor gear", catalogName: "Sports & Fitness" },
+  { slug: "clothing", name: "Clothing", display: "Clothing", emoji: "👕", subtitle: "Everyday clothing and NED SPEND merch", catalogName: "Fashion & Accessories" },
+  { slug: "accessories", name: "Accessories", display: "Accessories", emoji: "👜", subtitle: "Bags, hats and everyday carry" },
+  { slug: "electronics-accessories", name: "Electronics", display: "Electronics", emoji: "🎧", subtitle: "Low-risk gadgets and useful accessories", catalogName: "Electronics & Accessories" },
+  { slug: "beauty-personal-care", name: "Beauty", display: "Beauty", emoji: "✨", subtitle: "Personal-care essentials, carefully vetted", catalogName: "Beauty & Personal Care" },
+  { slug: "toys-games", name: "Toys & Games", display: "Toys & Games", emoji: "🧩", subtitle: "Games and fun finds for later launch", catalogName: "Toys & Games" },
 ];
 
 export function getCategoryBySlug(slug: string): CatalogCategory | undefined {
+  // Legacy combined Fashion URL now lands on Clothing.
+  if (slug === "fashion-accessories") slug = "clothing";
   return CATEGORIES.find((c) => c.slug === slug);
 }
 
 export function categorySlugForProduct(product: SeedProduct): string {
-  const found = CATEGORIES.find((c) => c.name === product.category);
+  const found = CATEGORIES.find((c) => c.catalogName === product.category);
   return found ? found.slug : "home-kitchen";
 }
 

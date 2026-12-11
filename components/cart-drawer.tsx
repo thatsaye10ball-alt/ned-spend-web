@@ -383,7 +383,7 @@ export function CartDrawer({
               </Link>
               <p className="mb-0 mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] leading-relaxed text-muted">
                 <ShieldCheck size={13} className="shrink-0 text-brand-deep" />
-                Secure checkout opens once payments are connected — no
+                Stripe test checkout is being set up — live checkout stays off until verified — no
                 charge until then.
               </p>
             </div>

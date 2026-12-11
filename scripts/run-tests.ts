@@ -441,8 +441,11 @@ test("CSV parser handles quoted fields with commas", () => {
 });
 
 console.log("Catalog: categories, search, filters, inventory status");
-test("8 categories exist, matching migration 0001 slugs", () => {
-  assert.strictEqual(CATEGORIES.length, 8);
+test("9 departments exist, Clothing/Accessories split, legacy alias resolves", () => {
+  assert.strictEqual(CATEGORIES.length, 9);
+  assert.strictEqual(getCategoryBySlug("clothing")?.name, "Clothing");
+  assert.strictEqual(getCategoryBySlug("accessories")?.name, "Accessories");
+  assert.strictEqual(getCategoryBySlug("fashion-accessories")?.slug, "clothing");
   assert.strictEqual(getCategoryBySlug("car-accessories")?.name, "Car Accessories");
   assert.strictEqual(getCategoryBySlug("nope"), undefined);
 });
@@ -1027,15 +1030,15 @@ test("siteUrl builds absolute canonical URLs for the sitemap", () => {
   assert.strictEqual(siteUrl("/category/car-accessories"), `${SITE_URL}/category/car-accessories`);
   assert.strictEqual(siteUrl("/sitemap.xml"), `${SITE_URL}/sitemap.xml`);
 });
-test("sitemap inputs cover the homepage, all 8 categories and all 6 products", () => {
-  assert.strictEqual(CATEGORIES.length, 8);
+test("sitemap inputs cover the homepage, all 9 departments and all 6 products", () => {
+  assert.strictEqual(CATEGORIES.length, 9);
   assert.strictEqual(SEED_PRODUCTS.length, 6);
   const urls = new Set([
     "/",
     ...CATEGORIES.map((c) => `/category/${c.slug}`),
     ...SEED_PRODUCTS.map((p) => `/product/${p.slug}`),
   ]);
-  assert.strictEqual(urls.size, 15);
+  assert.strictEqual(urls.size, 16);
 });
 
 test("safeNextPath keeps internal paths, rejects off-site redirects", () => {
@@ -1065,7 +1068,7 @@ test("authCallbackUrl points Google login back at /auth/callback", () => {
 });
 
 test("every department has a designed visual tile, unknown slugs fall back", () => {
-  assert.strictEqual(designedCategorySlugs().length, 8);
+  assert.strictEqual(designedCategorySlugs().length, 9);
   for (const c of CATEGORIES) {
     const v = categoryVisual(c.slug);
     assert.ok(v.icon.length > 0, c.slug);

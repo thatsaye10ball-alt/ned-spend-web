@@ -1,6 +1,6 @@
 // NED SPEND — category page (Milestone 4).
 //
-// One page per Supabase category (migration 0001 seeds 8). Server
+// Complete pages for all 9 storefront departments (empty = coming soon). Server
 // component: resolves the slug, 404s on an unknown slug, and hands the
 // seed catalog to the client filter UI. When Supabase holds live
 // products, the client keeps the seed list until the live catalog is
@@ -37,7 +37,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 }
 
 export const dynamic = "force-dynamic";
-export const dynamicParams = false; // fixed 8 categories: unknown slug = real 404
+export const dynamicParams = true; // 9 departments + legacy fashion alias; unknown slug = real 404
 export default async function CategoryPage({ params }: { params: { slug: string } }) {
   const category = getCategoryBySlug(params.slug);
   if (!category) notFound();
@@ -55,41 +55,54 @@ export default async function CategoryPage({ params }: { params: { slug: string 
     blurb: p.blurb,
     contents: p.contents,
     availableStock: p.availableStock,
+    stockConfirmed: p.stockConfirmed,
     deliveryDaysMin: p.deliveryDaysMin,
     deliveryDaysMax: p.deliveryDaysMax,
   }));
 
   return (
     <main>
-      <div className="bg-brand-pale py-2 text-center text-xs text-[#31527f]">
-        Welcome to NED SPEND <span className="px-2 text-[#9cb5dc]">•</span> Shop More. Spend Less.
+      <div className="bg-gradient-to-r from-navy via-brand-deep to-navy py-2 text-center text-[11.5px] font-semibold text-white">
+        Shop More. Spend Less. <span className="px-2 text-white/40">|</span> Supplier-direct deals with tracked delivery
       </div>
-      <header className="flex h-[86px] items-center gap-6 border-b border-brand-line bg-white px-8 max-[640px]:h-auto max-[640px]:min-h-[72px] max-[640px]:flex-wrap max-[640px]:px-3.5">
+      <header className="sticky top-0 z-20 flex min-h-[80px] items-center gap-4 border-b border-brand-line bg-white/95 px-8 shadow-[0_8px_28px_rgba(20,36,58,0.08)] backdrop-blur max-[640px]:min-h-[68px] max-[640px]:px-3.5">
         <BrandLogo priority />
-        <Link className="ml-auto block text-center text-[11px] font-bold text-brand no-underline hover:underline" href="/">← Back to homepage</Link>
+        <nav className="ml-auto flex items-center gap-1 text-[12.5px] font-bold" aria-label="Category page">
+          <Link className="rounded-full px-3 py-2 text-ink no-underline hover:bg-brand-pale" href="/#products">Shop</Link>
+          <Link className="rounded-full px-3 py-2 text-ink no-underline hover:bg-brand-pale max-[640px]:hidden" href="/wishlist">Saved</Link>
+          <Link className="rounded-full px-3 py-2 text-ink no-underline hover:bg-brand-pale" href="/account/orders">Orders</Link>
+          <Link className="rounded-full bg-brand px-3.5 py-2 text-white no-underline shadow-primary" href="/checkout">Cart</Link>
+        </nav>
       </header>
+      <div className="no-scrollbar flex gap-2 overflow-x-auto border-b border-brand-line bg-white px-3 py-2.5" aria-label="All departments">
+        {CATEGORIES.map((c) => (
+          <Link key={c.slug} href={`/category/${c.slug}`} aria-current={c.slug === category.slug ? "page" : undefined} className={`flex shrink-0 items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-[12px] font-bold no-underline active:scale-[0.97] ${c.slug === category.slug ? "border-brand bg-brand text-white" : "border-brand-line bg-brand-pale text-ink"}`}>
+            <CategoryChip slug={c.slug} size={28} /> {c.display}
+          </Link>
+        ))}
+      </div>
       <div className="mx-auto max-w-store px-4 pb-16 pt-7 sm:px-8">
         <p className="text-xs text-muted">
           <Link href="/" className="text-brand no-underline hover:underline">Home</Link> /{" "}
           <Link href="/#departments" className="text-brand no-underline hover:underline">Categories</Link> / {category.name}
         </p>
-        <div className="group mt-[18px] flex items-center gap-5 overflow-hidden rounded-[20px] border border-brand-line bg-white p-4 shadow-soft sm:p-5">
-          <CategoryArt slug={category.slug} iconSize={44} className="h-24 w-24 shrink-0 rounded-[16px] sm:h-28 sm:w-40" />
-          <div>
-            <h1 className="m-0 font-display text-[30px] font-extrabold text-[#142a4c]">{category.name}</h1>
-            <p className="mt-1 text-[13px] text-muted">
-              {products.length === 0
-                ? "No products in this category yet — supplier feeds will add them here."
-                : `${products.length} product${products.length === 1 ? "" : "s"} in this category.`}
+        <div className="group relative mt-[18px] overflow-hidden rounded-[24px] border border-navy/10 bg-gradient-to-br from-navy via-[#123a6b] to-brand-deep p-5 text-white shadow-[0_22px_48px_rgba(20,36,58,0.20)] sm:p-7">
+          <div className="relative z-10 max-w-[620px]">
+            <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#bcd9ff] ring-1 ring-white/15">NED SPEND Department</span>
+            <h1 className="m-0 mt-3 font-display text-[36px] font-extrabold leading-none tracking-[-0.8px] max-[640px]:text-[30px]">{category.name}</h1>
+            <p className="mt-2 text-[14px] leading-relaxed text-white/75">{category.subtitle}</p>
+            <p className="mt-3 w-fit rounded-full bg-white px-3 py-1 text-[12px] font-extrabold text-brand-deep">
+              {products.length === 0 ? "Coming soon — approved supplier products on the way" : `${products.length} product${products.length === 1 ? "" : "s"} available to browse`}
             </p>
           </div>
+          <CategoryArt slug={category.slug} iconSize={44} className="absolute -right-4 bottom-0 top-0 hidden w-[42%] opacity-95 sm:block" />
         </div>
         <SeedBanner>
-          {rows ? "Live catalog from Supabase. Supplier stock sync may be stale — availability is confirmed before checkout, and checkout is not connected yet." : "Seed catalog — these are sample listings from Dec 2026 research. Stock and delivery figures are estimates, not live supplier data, and checkout is not connected yet."}
+          {rows ? "Live catalog from Supabase. Supplier stock sync may be stale — supplier stock sync may be stale, so availability is checking; live checkout stays off during Stripe test setup." : "Seed catalog — these are sample listings from Dec 2026 research. Stock is unconfirmed, delivery figures are estimates, and live checkout stays off during Stripe test setup."}
         </SeedBanner>
-        <CategoryClient categorySlug={category.slug} products={products} />
+        <CategoryClient categorySlug={category.slug} categoryName={category.name} products={products} />
         <section className="mt-9">
-          <h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink">Other categories</h2>
+          <h2 className="my-2 font-display text-[28px] font-extrabold tracking-[-0.8px] text-ink">Shop all 9 departments</h2>
           <div className="flex gap-2.5 overflow-auto py-[23px]">
             {CATEGORIES.filter((c) => c.slug !== category.slug).map((c) => (
               <Link key={c.slug} href={`/category/${c.slug}`} className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#e1e9f4] bg-white px-[15px] py-[9px] text-xs text-[#4a5a70] no-underline hover:border-[#8ab3f5] hover:text-brand">

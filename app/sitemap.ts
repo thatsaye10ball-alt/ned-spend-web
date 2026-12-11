@@ -1,7 +1,7 @@
 // NED SPEND — sitemap.
 //
 // Lists every public page a search engine should find: the homepage,
-// the 8 Supabase categories (migration 0001) and the 6 seed products.
+// all 9 storefront departments and the 6 seed products.
 // The live catalog holds the same 6 product slugs, so the seed list is
 // the right source here — no supplier costs, no fake pages, no
 // admin/seller/supplier or account pages (those are gated, not public).

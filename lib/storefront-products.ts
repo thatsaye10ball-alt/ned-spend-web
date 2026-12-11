@@ -52,8 +52,8 @@ export const seedProducts: Product[] = SEED_PRODUCTS.map((p) => ({
   emoji: p.emoji,
   tone: p.tone,
   blurb: p.blurb,
-  availableStock: p.availableStock,
-  stockConfirmed: true,
+  availableStock: undefined,
+  stockConfirmed: false, // seed stock is illustrative until supplier sync
   deliveryDaysMin: p.deliveryDaysMin,
   deliveryDaysMax: p.deliveryDaysMax,
 }));
@@ -66,7 +66,8 @@ export const DISPLAY_CATEGORIES = [
   { display: "Pet Supplies", supabase: "Pet Supplies", slug: "pet-supplies", subtitle: "Pet accessories and essentials", emoji: "🐾" },
   { display: "Car Accessories", supabase: "Car Accessories", slug: "car-accessories", subtitle: "Organizers, cleaning, convenience", emoji: "🚗" },
   { display: "Sports & Fitness", supabase: "Sports & Fitness", slug: "sports-fitness", subtitle: "Training and outdoor gear", emoji: "🏃" },
-  { display: "Fashion", supabase: "Fashion & Accessories", slug: "fashion-accessories", subtitle: "Clothing, shoes, bags", emoji: "👟" },
+  { display: "Clothing", supabase: "Fashion & Accessories", slug: "clothing", subtitle: "Clothing and NED SPEND merch", emoji: "👕" },
+  { display: "Accessories", supabase: "Accessories", slug: "accessories", subtitle: "Bags, hats, everyday carry", emoji: "👜" },
   { display: "Electronics", supabase: "Electronics & Accessories", slug: "electronics-accessories", subtitle: "Gadgets, accessories, audio", emoji: "🎧" },
   { display: "Beauty", supabase: "Beauty & Personal Care", slug: "beauty-personal-care", subtitle: "Skincare, personal care", emoji: "✨" },
   { display: "Toys & Games", supabase: "Toys & Games", slug: "toys-games", subtitle: "Games and fun finds", emoji: "🧩" },

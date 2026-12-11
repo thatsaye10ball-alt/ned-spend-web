@@ -39,7 +39,7 @@ function SlotFace({ slot, zoomed, category }: { slot: GallerySlot; zoomed: boole
       <span className={`absolute inset-0 transition-transform duration-500 ${zoomed ? "scale-150" : ""}`}>
         <ProductArt category={category ?? ""} className="h-full w-full" />
         <span className="absolute bottom-3 left-3 rounded bg-navy/75 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
-          Supplier photo coming soon
+          Illustration — authorized supplier photo coming soon
         </span>
       </span>
     );
@@ -95,7 +95,7 @@ export function ProductGallery({
   return (
     <div>
       <div
-        className={`card-art group/gallery ${tone} relative aspect-square w-full touch-pan-y select-none overflow-hidden rounded-[16px] border border-brand-line shadow-[0_1px_3px_rgba(26,63,112,0.05)] max-[640px]:aspect-[4/3]`}
+        className={`card-art group/gallery ${tone} relative aspect-square w-full touch-pan-y select-none overflow-hidden rounded-[22px] border border-brand-line shadow-[0_18px_42px_rgba(20,36,58,0.13)] ring-1 ring-black/5 max-[640px]:aspect-[4/3]`}
         role="group"
         aria-roledescription="carousel"
         aria-label={`${name} gallery, image ${active + 1} of ${slots.length}: ${slot.label}`}
@@ -184,7 +184,7 @@ export function ProductGallery({
       <p className="mt-1 text-[11px] leading-relaxed text-muted" aria-live="polite">
         {slot.kind === "image"
           ? slot.label
-          : "Supplier photos are on the way — these slots show where each bundle item's real photo will go."}
+          : "Authorized supplier photos are on the way — illustration and labelled slots only until then, never fake product photography."}
       </p>
     </div>
   );

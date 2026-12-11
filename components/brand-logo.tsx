@@ -22,7 +22,7 @@ export function BrandLogo({
   priority?: boolean;
 }) {
   const sizes = {
-    header: { img: 54, imgClass: "h-[54px] w-[54px] rounded-[14px] max-[640px]:h-[42px] max-[640px]:w-[42px]", text: "text-[22px] max-[640px]:text-[19px]" },
+    header: { img: 62, imgClass: "h-[62px] w-[62px] rounded-[16px] max-[640px]:h-[48px] max-[640px]:w-[48px]", text: "text-[26px] max-[640px]:text-[21px]" },
     footer: { img: 44, imgClass: "h-11 w-11 rounded-xl", text: "text-[19px]" },
     compact: { img: 40, imgClass: "h-10 w-10 rounded-[10px]", text: "text-[17px]" },
   }[variant];
@@ -50,7 +50,7 @@ export function BrandLogo({
         >
           NED<span className={dark ? "text-[#7db8ff]" : "text-brand"}>SPEND</span>
         </span>
-        {variant === "footer" && (
+        {variant !== "compact" && (
           <small className={`text-[11px] font-medium ${dark ? "text-white/60" : "text-[#8190a4]"}`}>
             Shop More. Spend Less.
           </small>

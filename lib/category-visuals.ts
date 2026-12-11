@@ -30,6 +30,18 @@ const VISUALS: Record<string, CategoryVisual> = {
     accent: "text-[#5b43b8]",
     chip: "bg-[#f0edff]",
   },
+  clothing: {
+    icon: "Shirt",
+    gradient: "from-[#f97316] via-[#ea580c] to-[#9a3412]",
+    accent: "text-[#c2410c]",
+    chip: "bg-[#fff0e8]",
+  },
+  accessories: {
+    icon: "ShoppingBag",
+    gradient: "from-[#0f766e] via-[#0d9488] to-[#134e4a]",
+    accent: "text-[#0f766e]",
+    chip: "bg-[#e6f4f1]",
+  },
   "fashion-accessories": {
     icon: "Shirt",
     gradient: "from-[#f97316] via-[#ea580c] to-[#9a3412]",
@@ -80,7 +92,7 @@ export function categoryVisual(slug: string): CategoryVisual {
   return VISUALS[slug] ?? DEFAULT_CATEGORY_VISUAL;
 }
 
-/** Every slug with a designed tile (the 8 locked departments). */
+/** Every slug with a designed tile (the 9 departments + legacy alias). */
 export function designedCategorySlugs(): string[] {
-  return Object.keys(VISUALS);
+  return Object.keys(VISUALS).filter((s) => s !== "fashion-accessories");
 }

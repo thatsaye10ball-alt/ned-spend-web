@@ -63,7 +63,7 @@ export function ProductCard({
   const cents = Math.round((p.price - dollars) * 100).toString().padStart(2, "0");
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-[10px] border border-brand-line bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b9d2f2] hover:shadow-[0_10px_24px_rgba(20,36,58,0.10)] active:translate-y-0 ${outOfStock ? "opacity-65" : ""}`}
+      className={`group flex flex-col overflow-hidden rounded-[16px] border border-brand-line bg-white shadow-[0_2px_10px_rgba(20,36,58,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#b9d2f2] hover:shadow-[0_16px_34px_rgba(20,36,58,0.14)] active:translate-y-0 ${outOfStock ? "opacity-65" : ""}`}
     >
       <Link
         href={`/product/${p.id}`}
@@ -86,7 +86,7 @@ export function ProductCard({
               className="h-full w-full transition-transform duration-500 group-hover:scale-[1.05]"
             />
             <span className="absolute bottom-1.5 left-1.5 rounded bg-navy/75 px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-white">
-              Supplier photo coming soon
+              Illustration · supplier photo soon
             </span>
           </>
         )}
@@ -105,7 +105,8 @@ export function ProductCard({
           </span>
         )}
       </Link>
-      <div className="flex flex-1 flex-col px-2.5 pb-2.5 pt-2">
+      <div className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
+        <span className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.08em] text-brand-deep">{p.category}</span>
         <h3 className="m-0 line-clamp-2 min-h-[34px] text-[13px] font-medium leading-[1.3] text-ink">
           <Link className="text-ink no-underline hover:text-brand-deep hover:underline" href={`/product/${p.id}`}>
             {p.name}
@@ -122,10 +123,11 @@ export function ProductCard({
           )}
         </div>
         {discount >= 1 && (
-          <span className="mt-0.5 text-[11px] font-bold tabular-nums text-[#1d7a3a]">
-            Save ${saved.toFixed(2)}
+          <span className="mt-1 w-fit rounded-full bg-[#e7f6ec] px-2 py-0.5 text-[11px] font-extrabold tabular-nums text-[#1d7a3a]">
+            Save ${saved.toFixed(2)} ({discount}% off)
           </span>
         )}
+        {p.blurb && <p className="m-0 mt-1.5 line-clamp-2 text-[11.5px] leading-snug text-muted">{p.blurb}</p>}
         <p className="m-0 mt-1 flex items-center gap-1 text-[11px] leading-snug text-muted">
           <Truck size={12} className="shrink-0 text-brand-deep" aria-hidden="true" />
           {p.deliveryDaysMin !== undefined && !outOfStock
@@ -139,21 +141,21 @@ export function ProductCard({
         )}
         <div className="mt-auto flex items-center gap-1.5 pt-2">
           {outOfStock ? (
-            <Button variant="outline" size="sm" className="h-8 flex-1 text-[12px]" disabled>
+            <Button variant="outline" size="sm" className="h-10 flex-1 rounded-full text-[12.5px] font-bold" disabled>
               Out of stock
             </Button>
           ) : onAdd ? (
-            <Button size="sm" className="h-8 flex-1 text-[12px]" onClick={() => onAdd(p.id)}>
+            <Button size="sm" className="h-10 flex-1 rounded-full text-[12.5px] font-bold shadow-primary active:scale-[0.98]" onClick={() => onAdd(p.id)}>
               <Plus size={14} /> Add to cart
             </Button>
           ) : (
-            <Link href={`/product/${p.id}`} className={buttonVariants({ variant: "outline", size: "sm", className: "h-8 flex-1 text-[12px]" })}>
+            <Link href={`/product/${p.id}`} className={buttonVariants({ variant: "outline", size: "sm", className: "h-10 flex-1 rounded-full text-[12.5px] font-bold" })}>
               View details
             </Link>
           )}
           {onSave && (
             <button
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-brand-line bg-white text-[#68758a] transition-all hover:border-[#b9d2f2] hover:text-brand-deep active:scale-90"
+              className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-brand-line bg-white text-[#68758a] transition-all hover:border-[#b9d2f2] hover:text-brand-deep active:scale-90"
               aria-label={`Save ${p.name}`}
               onClick={() => onSave(p.id)}
             >
