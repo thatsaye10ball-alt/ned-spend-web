@@ -1,0 +1,10 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SellersPage } from "@/components/pages/sellers/page";
+
+export const prerender = true;
+---
+
+<Layout title="Sellers | NED SPEND" description="Browse every storefront on NED SPEND, from NED SPEND Essentials to independent sellers.">
+  <SellersPage client:load />
+</Layout>

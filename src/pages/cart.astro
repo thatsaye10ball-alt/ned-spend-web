@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { CartPage } from "@/components/pages/cart/page";
+
+export const prerender = true;
+---
+
+<Layout title="Your cart | NED SPEND" description="Your NED SPEND cart." noindex={true}>
+  <CartPage client:load />
+</Layout>

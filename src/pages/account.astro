@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { AccountPage } from "@/components/pages/account/page";
+
+export const prerender = true;
+---
+
+<Layout title="Your account | NED SPEND" description="Orders, saved items and account settings on NED SPEND." noindex={true}>
+  <AccountPage client:load />
+</Layout>

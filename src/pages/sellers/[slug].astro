@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { SellerStorefrontPage } from "@/components/pages/seller/page";
+import { getSeller, sellers } from "@/lib/catalog";
+
+export const prerender = true;
+
+/** Sample storefront for the Pages Manager preview. */
+export const ployPreviewParams = { slug: "ned-spend-essentials" };
+
+export function getStaticPaths() {
+  return sellers.map((seller) => ({ params: { slug: seller.slug } }));
+}
+
+const seller = getSeller(Astro.params.slug ?? "") ?? sellers[0];
+---
+
+<Layout title={`${seller.name} | NED SPEND sellers`} description={seller.tagline}>
+  <SellerStorefrontPage client:load slug={seller.slug} />
+</Layout>
