@@ -1,8 +1,8 @@
 // NED SPEND — professional supplier outreach template + mass-send queue.
-// NOTHING here sends email. The queue is prepared work: each entry is
-// queued_not_sent until the owner approves sending (website first, then
-// mass professional outreach). Sending, when approved, goes one by one
-// with the owner's go-ahead — never bulk-spam from a personal Gmail.
+// NOTHING here sends email. Follow-ups to the five platform suppliers
+// were sent 2026-12-11 (see lib/supplier-outreach-log.ts); Alibaba
+// remains queued and Spocket skipped. Future sends go one by one with
+// the owner's go-ahead, business details only — never bulk-spam.
 
 export const OUTREACH_SENDING_ENABLED = false;
 
@@ -15,11 +15,11 @@ export interface OutreachTarget {
 }
 
 export const OUTREACH_QUEUE: OutreachTarget[] = [
-  { supplier: "CJdropshipping", channel: "Help Center chat / support", status: "contacted_reply_pending", accountRef: "CJ6163960", nextStep: "Confirm photo/resale permission + custom-website API in writing" },
-  { supplier: "Printful", channel: "Contact form", status: "contacted_reply_pending", nextStep: "Confirm API token + mockup/photo use for NED SPEND merch" },
-  { supplier: "Wholesale2B", channel: "Support ticket", status: "reply_received_needs_answer", accountRef: "Ticket #625369 · Member 571220", nextStep: "Read reply (owner permission), confirm feed + photo terms" },
-  { supplier: "TopDawg", channel: "Support chat", status: "contacted_reply_pending", accountRef: "Retailer ID 87089", nextStep: "Confirm CSV/API tier needed for custom store; per-product shipping" },
-  { supplier: "Doba", channel: "Contact form / email reply", status: "reply_received_needs_answer", accountRef: "Retailer ID 10886691", nextStep: "Reply with Retailer ID + account email so they can locate account" },
+  { supplier: "CJdropshipping", channel: "Help Center chat / support", status: "contacted_reply_pending", accountRef: "CJ6163960", nextStep: "Follow-up sent 2026-12-11; confirm photo/resale permission + custom-website API in writing" },
+  { supplier: "Printful", channel: "Contact form", status: "contacted_reply_pending", nextStep: "Follow-up sent 2026-12-11; confirm API token + mockup/photo use for NED SPEND merch" },
+  { supplier: "Wholesale2B", channel: "Support ticket", status: "contacted_reply_pending", accountRef: "Ticket #625369 · Member 571220", nextStep: "Follow-up sent 2026-12-11 in ticket; wait for reply, follow up 2026-12-18 if none" },
+  { supplier: "TopDawg", channel: "Support chat", status: "contacted_reply_pending", accountRef: "Retailer ID 87089", nextStep: "Follow-up sent 2026-12-11; confirm CSV/API tier needed for custom store; per-product shipping" },
+  { supplier: "Doba", channel: "Contact form", status: "contacted_reply_pending", accountRef: "Retailer ID 10886691", nextStep: "Follow-up sent 2026-12-11 with Retailer ID; wait for reply, follow up 2026-12-18 if none" },
   { supplier: "Alibaba", channel: "Alibaba support (not individual sellers yet)", status: "queued_not_sent", nextStep: "Finish sign-in, send outreach, collect manufacturer candidates + MOQs" },
   { supplier: "Spocket", channel: "—", status: "skipped", nextStep: "No free tier / no custom-store API — revisit only if that changes" },
 ];
@@ -62,7 +62,6 @@ export function buildOutreachMessage(
       "",
       "Please send details and next steps. Thank you,",
       "",
-      "Jamir Mitchell",
       "Founder, NED SPEND — Shop More. Spend Less.",
       "https://ned-spend-web.vercel.app · Nedspend689@gmail.com",
     ].join("\n"),

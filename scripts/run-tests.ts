@@ -1341,8 +1341,10 @@ test("outreach log: numbered in order, seeded batch 1 sends + batch 2 follow-ups
   assert.ok(batch1.find((e) => e.supplier === "Wholesale2B")?.confirmation?.includes("625369"));
   assert.strictEqual(batch1.find((e) => e.supplier === "Doba")?.accountId, "Retailer ID 10886691");
   const batch2 = OUTREACH_LOG.filter((e) => e.batch === 2);
-  assert.strictEqual(batch2.length, 5);
-  assert.ok(batch2.every((e) => e.replyStatus === "sending_pending_report" && e.sentDate === null));
+  assert.deepStrictEqual(batch2.map((e) => e.supplier), ["Doba", "Printful", "Wholesale2B", "CJdropshipping", "TopDawg"]);
+  assert.ok(batch2.every((e) => e.replyStatus === "sent_no_reply" && e.sentDate === "2026-12-11" && e.confirmation));
+  assert.strictEqual(batch2.find((e) => e.supplier === "CJdropshipping")?.logoSignature, "attached");
+  assert.strictEqual(batch2.find((e) => e.supplier === "Doba")?.logoSignature, "text");
 });
 test("outreach log: duplicate-send guard — never same supplier twice per batch", () => {
   assert.strictEqual(canSendToSupplier(OUTREACH_LOG, "CJdropshipping", 1), false);
@@ -1381,7 +1383,17 @@ test("learning recommendation: ranked with reasons, never auto-send/auto-buy", (
 test("outreach 120: 20 per platform, unique, ordered, template has logo + IDs", () => {
   assert.deepStrictEqual(validateOutreach120(), []);
   assert.strictEqual(OUTREACH_120.length, 120);
-  assert.strictEqual(OUTREACH_120_COUNTS.readyToSend + OUTREACH_120_COUNTS.confirmContactFirst, 120);
+  assert.deepStrictEqual(
+    OUTREACH_120.filter((e) => e.status === "sent").map((e) => e.seq),
+    [1, 2, 3, 9, 12, 13, 15, 16, 17, 18, 19, 20, 23, 24, 32, 35, 37, 38, 39, 40, 41, 42, 45, 49, 60, 61, 64, 70, 81, 101, 104],
+  );
+  assert.strictEqual(OUTREACH_120_COUNTS.sent, 31);
+  assert.strictEqual(OUTREACH_120_COUNTS.skipped, 12);
+  assert.strictEqual(OUTREACH_120_COUNTS.confirmContactFirst, 73);
+  assert.strictEqual(OUTREACH_120_COUNTS.queuedEligibilityCheck, 4);
+  assert.strictEqual(OUTREACH_120_COUNTS.sent + OUTREACH_120_COUNTS.skipped + OUTREACH_120_COUNTS.queued, 120);
+  assert.ok(OUTREACH_120.filter((e) => e.status === "sent").every((e) => e.sentDate === "2026-12-11"));
+  assert.ok(OUTREACH_120.filter((e) => e.status === "skipped").every((e) => e.statusNote));
   const m = buildOutreachMessage("Pet Stores USA", { category: "Pet Supplies", platform: "Doba" });
   for (const s of ["Retailer ID 10886691", "Shop More. Spend Less.", "$10–$35", "35% margin floor", "never see or touch a package"]) {
     assert.ok(m.body.includes(s), s);
@@ -1392,6 +1404,7 @@ test("outreach template: no logo-attached line, signature stays", () => {
   const m = buildOutreachMessage("Pet Stores USA", { category: "Pet Supplies", platform: "Doba" });
   assert.ok(!m.body.toLowerCase().includes("logo attached"));
   assert.ok(m.body.includes("Founder, NED SPEND — Shop More. Spend Less."));
+  assert.ok(!m.body.includes("Jamir")); // business details only
 });
 test("stripe: checkout disabled unless test flag + sk_test + whsec; live key refused", () => {
   assert.strictEqual(stripeConfigStatus({}).enabled, false);

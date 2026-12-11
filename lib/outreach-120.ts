@@ -1,7 +1,9 @@
 // NED SPEND — 120 supplier outreach queue. SERVER/ADMIN ONLY.
 // Owner rule (2026-12-11): send all 120, batches of 20 per platform
 // across 6 platforms, never the same supplier again, log in order,
-// always learning/optimizing. Prepared only — nothing here sends.
+// always learning/optimizing. Ready batch sent 2026-12-11: 31 sent,
+// 12 skipped (logged below), remaining targets stay queued until
+// contact/eligibility is confirmed. Business details only.
 // Contacts are verbatim public channels from 2026-12-11 research or
 // "confirm this" (never invented). Photo/resale permission, US
 // shipping per SKU, and wholesale range are unknown until reply
@@ -19,13 +21,52 @@ export interface Outreach120Target {
   score: number;
   platform: OutreachPlatform;
   accountId?: string;
-  status: "ready_to_send" | "confirm_contact_first";
+  status: "sent" | "skipped" | "confirm_contact_first" | "queued_eligibility_check";
+  sentDate?: string;
+  statusNote?: string;
   permission: "unknown_until_reply";
 }
 
+/** Queue numbers actually sent 2026-12-11 (Gmail, logo attached,
+ *  business details only, personalized one by one). */
+export const OUTREACH_120_SENT_SEQ = [1, 2, 3, 9, 12, 13, 15, 16, 17, 18, 19, 20, 23, 24, 32, 35, 37, 38, 39, 40, 41, 42, 45, 49, 60, 61, 64, 70, 81, 101, 104] as const;
+const SENT_SEQ = new Set<number>(OUTREACH_120_SENT_SEQ);
+/** Ready targets skipped 2026-12-11, with the logged reason. */
+export const OUTREACH_120_SKIPPED: Record<number, string> = {
+  4: "Already contacted in follow-up batch; do not duplicate",
+  6: "Phone only",
+  7: "Already contacted in follow-up batch; do not duplicate",
+  8: "Phone only",
+  10: "Paid plan required; no free route",
+  11: "No verified public email; help center/chat only",
+  14: "Already contacted in follow-up batch; do not duplicate",
+  25: "Phone only",
+  26: "Already contacted in follow-up batch; do not duplicate",
+  29: "Distributor application is case-quantity/minimum based; no accessible business email/form",
+  30: "No verified public email found",
+  33: "No public contact email found",
+};
+/** Not sent: eligibility must be confirmed before any contact. */
+export const OUTREACH_120_ELIGIBILITY_QUEUED: Record<number, string> = {
+  55: "Eligibility check queued: dropship restrictions must be confirmed before contact",
+  76: "Eligibility check queued: e-commerce restrictions must be confirmed before contact",
+  78: "Eligibility check queued: e-commerce restrictions must be confirmed before contact",
+  116: "Eligibility check queued: e-commerce restrictions must be confirmed before contact",
+};
+
 const t = (seq: number, name: string, category: string, contact: string, score: number, platform: OutreachPlatform, accountId?: string): Outreach120Target => ({
   seq, name, category, contact, score, platform, accountId,
-  status: contact === "confirm this" ? "confirm_contact_first" : "ready_to_send",
+  status: SENT_SEQ.has(seq)
+    ? "sent"
+    : OUTREACH_120_SKIPPED[seq]
+      ? "skipped"
+      : OUTREACH_120_ELIGIBILITY_QUEUED[seq]
+        ? "queued_eligibility_check"
+        : "confirm_contact_first",
+  sentDate: SENT_SEQ.has(seq) ? "2026-12-11" : undefined,
+  statusNote: SENT_SEQ.has(seq)
+    ? "Sent 2026-12-11 from Nedspend689@gmail.com; logo attached; awaiting reply"
+    : OUTREACH_120_SKIPPED[seq] ?? OUTREACH_120_ELIGIBILITY_QUEUED[seq] ?? "Queued — confirm contact first; no contact invented",
   permission: "unknown_until_reply",
 });
 
@@ -165,11 +206,20 @@ export function validateOutreach120(list: Outreach120Target[] = OUTREACH_120): s
     perPlatform.set(e.platform, (perPlatform.get(e.platform) ?? 0) + 1);
   });
   for (const [p, n] of perPlatform) if (n !== 20) errors.push(`${p} has ${n}, expected 20`);
+  for (const e of list) {
+    if (e.status === "sent" && !e.sentDate) errors.push(`#${e.seq} sent without sentDate`);
+    if ((e.status === "skipped" || e.status === "queued_eligibility_check") && !e.statusNote) {
+      errors.push(`#${e.seq} ${e.status} without a logged reason`);
+    }
+  }
   return errors;
 }
 
 export const OUTREACH_120_COUNTS = {
   total: OUTREACH_120.length,
-  readyToSend: OUTREACH_120.filter((e) => e.status === "ready_to_send").length,
+  sent: OUTREACH_120.filter((e) => e.status === "sent").length,
+  skipped: OUTREACH_120.filter((e) => e.status === "skipped").length,
   confirmContactFirst: OUTREACH_120.filter((e) => e.status === "confirm_contact_first").length,
+  queuedEligibilityCheck: OUTREACH_120.filter((e) => e.status === "queued_eligibility_check").length,
+  queued: OUTREACH_120.filter((e) => e.status === "confirm_contact_first" || e.status === "queued_eligibility_check").length,
 };

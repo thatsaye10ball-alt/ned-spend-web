@@ -511,7 +511,7 @@ export default async function InventoryAdminPage() {
           </table>
         </div>
         <h4 className="mb-0 mt-4 font-display text-[13px] font-extrabold">120 supplier outreach queue — 20 per platform, never the same supplier again</h4>
-        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">{OUTREACH_120_COUNTS.total} unique targets (CJ/Printful/Wholesale2B/TopDawg/Doba/Alibaba × 20) · {OUTREACH_120_COUNTS.readyToSend} ready to send · {OUTREACH_120_COUNTS.confirmContactFirst} confirm contact first · duplicate guard: <strong className={validateOutreach120().length ? "text-[#ff8a7a]" : "text-[#4ade80]"}>{validateOutreach120().length ? validateOutreach120().join("; ") : "clean — 120 unique, 20 per platform"}</strong>. Full list: docs/OUTREACH_120.md. Permission unknown until reply; log every send in order above.</p>
+        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">{OUTREACH_120_COUNTS.total} unique targets (CJ/Printful/Wholesale2B/TopDawg/Doba/Alibaba × 20) · {OUTREACH_120_COUNTS.sent} sent 2026-12-11 · {OUTREACH_120_COUNTS.skipped} skipped (logged) · {OUTREACH_120_COUNTS.confirmContactFirst} confirm contact first · {OUTREACH_120_COUNTS.queuedEligibilityCheck} eligibility-check queued · {OUTREACH_120_COUNTS.queued} still queued · duplicate guard: <strong className={validateOutreach120().length ? "text-[#ff8a7a]" : "text-[#4ade80]"}>{validateOutreach120().length ? validateOutreach120().join("; ") : "clean — 120 unique, 20 per platform"}</strong>. Full list: docs/OUTREACH_120.md. Permission unknown until reply; sent/skipped/queued status and reasons are recorded per target in lib/outreach-120.ts and docs/OUTREACH_120.md.</p>
         <div className="mt-2 overflow-x-auto">
           <table className="w-full border-collapse text-left text-[12px]">
             <thead><tr className="border-b border-white/10 text-white/45"><th className="py-2 pr-3 font-bold"># · supplier</th><th className="py-2 pr-3 font-bold">Category · platform batch</th><th className="py-2 pr-3 font-bold">Contact</th><th className="py-2 font-bold">Score · status</th></tr></thead>
@@ -521,7 +521,7 @@ export default async function InventoryAdminPage() {
                   <td className="py-2 pr-3 text-white/85">#{e.seq} {e.name}</td>
                   <td className="py-2 pr-3 text-white/65">{e.category}<span className="block text-[10.5px] text-white/40">{e.platform}{e.accountId ? ` · ${e.accountId}` : ""}</span></td>
                   <td className="py-2 pr-3 text-white/55">{e.contact}</td>
-                  <td className="py-2 tabular-nums text-white/65">{e.score} · {e.status.replaceAll("_", " ")}</td>
+                  <td className="py-2 tabular-nums text-white/65">{e.score} · {e.status.replaceAll("_", " ")}{e.statusNote ? <span className="block text-[10.5px] text-white/40">{e.statusNote}</span> : null}</td>
                 </tr>
               ))}
             </tbody>
