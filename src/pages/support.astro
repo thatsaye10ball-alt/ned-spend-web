@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SupportPage } from "@/components/pages/support/page";
+
+export const prerender = true;
+---
+
+<Layout title="Help center | NED SPEND" description="Shipping, tracking, returns and contact for NED SPEND shoppers.">
+  <SupportPage client:load />
+</Layout>

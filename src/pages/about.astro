@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { AboutPage } from "@/components/pages/about/page";
+
+export const prerender = true;
+---
+
+<Layout title="About NED SPEND" description="NED SPEND is one marketplace for everyday finds from approved suppliers and independent sellers, shipped direct and tracked in your account.">
+  <AboutPage client:load />
+</Layout>

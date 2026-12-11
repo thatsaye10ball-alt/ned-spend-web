@@ -3,6 +3,7 @@
 // chain (plain Node): no `astro:content`/`getCollection`, no `@/` alias. Read
 // data from disk or a relative import instead. The starter ships no SSR
 // content routes, so the list starts empty.
+// NED SPEND: /search is SSR (reads ?q=); the bare route lists every product.
 export function getSitemapPaths(): string[] {
-  return [];
+  return ["/search"];
 }
