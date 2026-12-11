@@ -558,6 +558,27 @@
   }
 }
 
+/* NED SPEND hero motion: slow ambient zoom on the banner photo and a one-time
+   entrance for the headline group. CSS so it starts on the first frame. */
+@keyframes ned-hero-drift {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+@keyframes ned-hero-in {
+  from { opacity: 0.01; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.home-hero__image {
+  animation: ned-hero-drift 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.home-hero__title,
+.home-hero__sub,
+.home-hero__ctas {
+  animation: ned-hero-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.home-hero__sub { animation-delay: 0.12s; }
+.home-hero__ctas { animation-delay: 0.22s; }
+
 /* Reduced motion: disable animations and transitions */
 @media (prefers-reduced-motion: reduce) {
   *,
