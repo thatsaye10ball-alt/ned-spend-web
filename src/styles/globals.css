@@ -526,7 +526,9 @@
 
   body {
     @apply bg-ploy-background-primary text-ploy-text-primary;
+    font-family: var(--font-body);
     font-weight: var(--font-body-weight);
+    -webkit-font-smoothing: antialiased;
     letter-spacing: var(--font-body-letter-spacing);
     line-height: var(--font-body-line-height);
   }
