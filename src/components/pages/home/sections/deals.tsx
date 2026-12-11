@@ -80,8 +80,9 @@ export function HomeDeals({
             </article>
 
             <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 lg:col-span-8">
-              {rest.slice(0, 8).map((product) => (
-                <ProductCard key={product.slug} product={product} density="compact" />
+              {rest.slice(0, 8).map((product, index) => (
+                // Phones show four deals; the full list is one tap away on /deals.
+                <ProductCard key={product.slug} product={product} density="compact" className={index >= 4 ? "hidden md:flex" : undefined} />
               ))}
             </div>
           </div>
