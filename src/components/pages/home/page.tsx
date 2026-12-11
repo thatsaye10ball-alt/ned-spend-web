@@ -4,6 +4,7 @@ import { HomePromises } from "./sections/promises";
 import { HomeTrending } from "./sections/trending";
 import { HomeDeals } from "./sections/deals";
 import { HomeDepartments } from "./sections/departments";
+import { HomeRecommended } from "./sections/recommended";
 
 /**
  * @ployComponent
@@ -21,6 +22,7 @@ export function HomePage() {
       <HomeTrending />
       <HomeDeals />
       <HomeDepartments />
+      <HomeRecommended />
     </StoreShell>
   );
 }
