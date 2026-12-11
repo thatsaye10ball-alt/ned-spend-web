@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { CategoryPage } from "@/components/pages/category/page";
+import { departments, getDepartment, type DepartmentSlug } from "@/lib/catalog";
+
+export const prerender = true;
+
+/** Sample department for the Pages Manager preview. */
+export const ployPreviewParams = { slug: "home-kitchen" };
+
+export function getStaticPaths() {
+  return departments.map((department) => ({ params: { slug: department.slug } }));
+}
+
+const department = getDepartment(Astro.params.slug ?? "") ?? departments[0];
+const slug: DepartmentSlug = department.slug;
+---
+
+<Layout title={`${department.name} | NED SPEND`} description={department.blurb}>
+  <CategoryPage client:load slug={slug} />
+</Layout>

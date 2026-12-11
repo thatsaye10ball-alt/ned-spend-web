@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { DealsPage } from "@/components/pages/deals/page";
+
+export const prerender = true;
+---
+
+<Layout title="Today's deals | NED SPEND" description="Real savings against the compare-at price across every NED SPEND department. No countdowns, no fake scarcity.">
+  <DealsPage client:load />
+</Layout>

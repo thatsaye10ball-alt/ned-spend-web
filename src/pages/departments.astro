@@ -1,0 +1,10 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { DepartmentsPage } from "@/components/pages/departments/page";
+
+export const prerender = true;
+---
+
+<Layout title="All departments | NED SPEND" description="Browse every NED SPEND department: home and kitchen, pet supplies, car accessories, electronics, clothing, beauty, sports, toys and accessories.">
+  <DepartmentsPage client:load />
+</Layout>

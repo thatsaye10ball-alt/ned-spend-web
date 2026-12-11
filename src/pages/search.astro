@@ -1,0 +1,18 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { SearchPage } from "@/components/pages/search/page";
+import type { SortKey } from "@/components/commerce/catalog-browser";
+
+// Request-time: results depend on the ?q= and ?sort= query string.
+export const prerender = false;
+
+const query = Astro.url.searchParams.get("q") ?? "";
+const sortParam = Astro.url.searchParams.get("sort") ?? "featured";
+const allowed: SortKey[] = ["featured", "trending", "new", "price-asc", "price-desc", "savings"];
+const sort: SortKey = allowed.includes(sortParam as SortKey) ? (sortParam as SortKey) : "featured";
+const title = query ? `Search: ${query} | NED SPEND` : "Shop everything | NED SPEND";
+---
+
+<Layout title={title} description="Search NED SPEND products, sellers and departments." noindex={Boolean(query)}>
+  <SearchPage client:load query={query} sort={sort} />
+</Layout>
