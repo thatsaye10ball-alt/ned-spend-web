@@ -75,6 +75,7 @@ import {
   MAX_GALLERY_SLOTS,
 } from "../lib/product-gallery";
 import { siteMetadata, siteUrl, SITE_URL } from "../lib/site";
+import { safeNextPath, authCallbackUrl } from "../lib/auth-redirect";
 
 let passed = 0;
 function test(name: string, fn: () => void): void {
@@ -973,6 +974,32 @@ test("sitemap inputs cover the homepage, all 8 categories and all 6 products", (
     ...SEED_PRODUCTS.map((p) => `/product/${p.slug}`),
   ]);
   assert.strictEqual(urls.size, 15);
+});
+
+test("safeNextPath keeps internal paths, rejects off-site redirects", () => {
+  assert.strictEqual(safeNextPath("/account/orders"), "/account/orders");
+  assert.strictEqual(safeNextPath("/"), "/");
+  assert.strictEqual(safeNextPath(null), "/");
+  assert.strictEqual(safeNextPath(undefined), "/");
+  assert.strictEqual(safeNextPath(""), "/");
+  assert.strictEqual(safeNextPath("https://evil.example/phish"), "/");
+  assert.strictEqual(safeNextPath("//evil.example/phish"), "/");
+  assert.strictEqual(safeNextPath("/\\evil.example"), "/");
+  assert.strictEqual(safeNextPath("account/orders"), "/");
+});
+test("authCallbackUrl points Google login back at /auth/callback", () => {
+  assert.strictEqual(
+    authCallbackUrl("https://ned-spend-web.vercel.app", "/account/orders"),
+    "https://ned-spend-web.vercel.app/auth/callback?next=%2Faccount%2Forders",
+  );
+  assert.strictEqual(
+    authCallbackUrl("http://localhost:3000", null),
+    "http://localhost:3000/auth/callback",
+  );
+  assert.strictEqual(
+    authCallbackUrl("https://ned-spend-web.vercel.app", "https://evil.example"),
+    "https://ned-spend-web.vercel.app/auth/callback",
+  );
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

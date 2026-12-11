@@ -19,7 +19,12 @@
 "use client";
 
 import { useState } from "react";
-import { supabase, isSupabaseConfigured } from "../../../lib/supabase";
+// Cookie-based browser client: same session as Google/email sign-in,
+// so a signed-in shopper is recognised here too.
+import {
+  supabaseBrowser as supabase,
+  isSupabaseConfigured,
+} from "../../../lib/supabase-browser";
 import {
   RETURN_REASONS,
   RETURN_DRAFTS_KEY,

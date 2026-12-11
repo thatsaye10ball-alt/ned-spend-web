@@ -181,10 +181,17 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <span>NED<span className="text-brand">SPEND</span></span>
       </Link>
       <div className="hidden items-center gap-1.5 whitespace-nowrap text-[#31527f] lg:flex"><MapPin size={17} /><div><small className="block text-[10px] text-[#78869a]">Deliver to</small><strong className="text-xs text-[#1d2c43]">United States</strong></div><ChevronDown size={14} /></div>
-      <form className="relative flex h-11 flex-1 max-[640px]:order-5 max-[640px]:h-[41px] max-[640px]:basis-full" onSubmit={(e) => { e.preventDefault(); setSearchFocused(false); scrollTo("products"); }}>
-        <div className="flex h-full flex-1 overflow-hidden rounded-xl border-2 border-brand shadow-sm transition-shadow focus-within:shadow-primary">
-          <Input value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => setSearchFocused(true)} onBlur={() => setTimeout(() => setSearchFocused(false), 150)} placeholder="Find products…" aria-label="Search products" className="h-full flex-1 rounded-none border-0 px-3.5 focus-visible:ring-0" />
-          <button aria-label="Search" className="grid w-[54px] shrink-0 place-items-center border-0 bg-brand text-white transition-colors hover:bg-brand-deep active:bg-brand-dark"><Search size={20} /></button>
+      {/* Regular Temu-style search bar: one big rounded pill, plain
+          placeholder, clear button when typing, solid Search button.
+          Suggestions below are real catalog matches only. */}
+      <form className="relative flex h-12 flex-1 max-[640px]:order-5 max-[640px]:basis-full" role="search" onSubmit={(e) => { e.preventDefault(); setSearchFocused(false); scrollTo("products"); }}>
+        <div className="flex h-full flex-1 items-center overflow-hidden rounded-full border-2 border-brand bg-white pl-4 shadow-sm transition-shadow focus-within:shadow-primary">
+          <Search size={19} className="shrink-0 text-[#8490a1]" aria-hidden="true" />
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => setSearchFocused(true)} onBlur={() => setTimeout(() => setSearchFocused(false), 150)} placeholder="Search products, brands and more" aria-label="Search products" className="h-full min-w-0 flex-1 rounded-none border-0 px-2.5 text-[15px] shadow-none focus-visible:ring-0" />
+          {query && (
+            <button type="button" aria-label="Clear search" onClick={() => setQuery("")} className="mr-1 grid h-7 w-7 shrink-0 place-items-center rounded-full border-0 bg-[#eef2f8] text-[#5d6e84] transition-colors hover:bg-[#dfe8f5]"><X size={14} /></button>
+          )}
+          <button aria-label="Search" className="flex h-full shrink-0 items-center gap-1.5 border-0 bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand-deep active:bg-brand-dark max-[640px]:px-4"><Search size={18} /><span className="max-[640px]:hidden">Search</span></button>
         </div>
         {searchFocused && suggestions.length > 0 && (
           <ul className="absolute inset-x-0 top-full z-30 mt-2 list-none overflow-hidden rounded-[12px] border border-brand-line bg-white p-1.5 shadow-[0_16px_34px_rgba(26,63,112,0.16)]" aria-label="Search suggestions">
