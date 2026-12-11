@@ -61,3 +61,15 @@ lost+found/
 .ploy-work/**/*.mp4
 .ploy-work/**/lock/
 .ploy-work/**/*.lock
+
+ploy.astro.config.mjs
+
+ploy.ploydb-client.mjs
+
+ploy.ploydb-auth-adapter.mjs
+
+ploy.ploydb-richtext.mjs
+
+ploy.ploydb-richtext.css
+
+ploy.ai.mjs
