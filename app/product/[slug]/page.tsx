@@ -14,11 +14,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { ShieldCheck, Truck, ArrowLeft } from "lucide-react";
+import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight } from "lucide-react";
 import { SEED_PRODUCTS, getSeedProduct } from "../../../lib/seed-products";
 import { getInventoryStatus } from "../../../lib/catalog";
 import { discountPercent } from "../../../lib/product-display";
 import AddToCartButton from "./AddToCartButton";
+import StickyAddToCart from "./StickyAddToCart";
+import { ProductGallery } from "../../../components/product-gallery";
 import { Button } from "../../../components/ui/button";
 import { StockBadge } from "../../../components/ui/stock-badge";
 import { ProductCard, type ProductCardData } from "../../../components/product-card";
@@ -79,59 +81,76 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           <span>NED<span className="text-brand">SPEND</span></span>
         </Link>
       </header>
-      <div className="mx-auto max-w-store px-4 pb-16 pt-6 sm:px-8">
-        <p>
-          <Link href="/" className="inline-flex items-center gap-1 text-sm text-brand no-underline hover:underline">
-            <ArrowLeft size={14} /> Back to all products
+      <div className="mx-auto max-w-store px-4 pb-16 pt-6 max-[767px]:pb-36 sm:px-8">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm">
+          <Link href="/" className="inline-flex items-center gap-1 text-brand no-underline hover:underline">
+            <ArrowLeft size={14} /> All products
           </Link>
-        </p>
+          <ChevronRight size={14} className="text-[#9ba5b2]" aria-hidden="true" />
+          <Link
+            href={`/category/${product.category.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+            className="text-brand no-underline hover:underline"
+          >
+            {product.category}
+          </Link>
+          <ChevronRight size={14} className="text-[#9ba5b2]" aria-hidden="true" />
+          <span className="font-bold text-[#25344c]" aria-current="page">{product.name}</span>
+        </nav>
         <SeedBanner>
           Seed catalog — this is a sample listing from Dec 2026 research. Stock and delivery figures are estimates, not live supplier data, and checkout is not connected yet.
         </SeedBanner>
         <div className="mt-[18px] grid grid-cols-1 gap-9 max-[640px]:gap-[18px] md:grid-cols-2">
-          <div className={`card-art detail ${product.tone} rounded-[16px] border border-brand-line shadow-[0_1px_3px_rgba(26,63,112,0.05)]`}>
-            {product.tag && <span className="product-tag">{product.tag}</span>}
-            <span className="card-emoji">{product.emoji}</span>
-          </div>
+          <ProductGallery
+            name={product.name}
+            emoji={product.emoji}
+            tone={product.tone}
+            tag={product.tag}
+            images={product.images}
+            contents={product.contents}
+          />
           <div>
-            <small className="text-[11px] text-[#8490a1]">{product.category}</small>
-            <h1 className="my-2 font-display text-[30px] font-extrabold tracking-[-0.8px] text-[#142a4c] max-[640px]:text-2xl">
+            <small className="text-[11px] font-bold uppercase tracking-[1.2px] text-brand">{product.category}</small>
+            <h1 className="my-2 font-display text-[32px] font-extrabold leading-tight tracking-[-0.8px] text-[#142a4c] max-[640px]:text-[26px]">
               {product.name}
             </h1>
-            <p className="text-[11px] leading-relaxed text-muted">{product.blurb}</p>
-            <div className="my-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-              <strong className="text-[28px] font-extrabold tracking-[-0.5px] text-[#172b4a]">${product.price.toFixed(2)}</strong>
-              <del className="text-sm text-[#9ba5b2]">${product.compareAtPrice.toFixed(2)}</del>
-              {discount >= 1 && (
-                <span className="rounded-full bg-[#ff3333]/10 px-2.5 py-1 text-[11px] font-bold text-[#ff3333]">
-                  -{discount}%
+            <p className="text-[13px] leading-relaxed text-muted">{product.blurb}</p>
+            <div className="my-4 rounded-[14px] border border-[#dbe7fb] bg-brand-pale p-4">
+              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <strong className="text-[32px] font-extrabold tabular-nums tracking-[-0.5px] text-[#172b4a]">${product.price.toFixed(2)}</strong>
+                {product.compareAtPrice > product.price && (
+                  <del className="text-sm tabular-nums text-[#9ba5b2]">${product.compareAtPrice.toFixed(2)}</del>
+                )}
+                {discount >= 1 && (
+                  <span className="rounded-full bg-[#ff3333]/10 px-2.5 py-1 text-[11px] font-bold text-[#ff3333]">
+                    -{discount}%
+                  </span>
+                )}
+                {product.compareAtPrice > product.price && (
+                  <span className="rounded-full bg-[#e7f6ec] px-2.5 py-1 text-[11px] font-bold text-[#1d7a3a]">
+                    You save ${(product.compareAtPrice - product.price).toFixed(2)} (
+                    {discount}% off)
+                  </span>
+                )}
+              </div>
+              <div className="mt-3 flex flex-col gap-2 text-xs text-[#456184]">
+                <span className="flex flex-wrap items-center gap-2">
+                  <StockBadge info={status} />
+                  {inStock && (
+                    <span>{lowStock ? `Only ${product.availableStock} left in stock` : `${product.availableStock} in stock`}</span>
+                  )}
                 </span>
-              )}
-              {product.compareAtPrice > product.price && (
-                <span className="rounded-full bg-[#e7f6ec] px-2.5 py-1 text-[11px] font-bold text-[#1d7a3a]">
-                  You save ${(product.compareAtPrice - product.price).toFixed(2)} (
-                  {discount}% off)
+                {status.status === "checking" && <FlagNote>⚠ {status.detail}</FlagNote>}
+                <span className="flex items-center gap-1.5">
+                  <Truck size={15} className="shrink-0 text-brand" />
+                  {inStock
+                    ? `Estimated delivery ${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier`
+                    : "Currently out of stock"}
                 </span>
-              )}
+                <span className="flex items-center gap-1.5">
+                  <ShieldCheck size={15} className="shrink-0 text-brand" /> Secure shopping — checkout will be enabled after payments are connected.
+                </span>
+              </div>
             </div>
-            <StockBadge info={status} className="mb-2" />
-            {status.status === "checking" && <FlagNote>⚠ {status.detail}</FlagNote>}
-            <p className="my-2.5 flex items-center gap-1.5 text-xs text-[#456184]">
-              {inStock ? (
-                <>
-                  <Truck size={15} /> Estimated delivery {product.deliveryDaysMin}–{product.deliveryDaysMax} days
-                  {" · "}
-                  {lowStock
-                    ? `Only ${product.availableStock} left in stock`
-                    : `${product.availableStock} in stock`}
-                </>
-              ) : (
-                "Currently out of stock"
-              )}
-            </p>
-            <p className="my-2.5 flex items-center gap-1.5 text-xs text-[#456184]">
-              <ShieldCheck size={15} /> Secure shopping — checkout will be enabled after payments are connected.
-            </p>
             {inStock ? (
               <AddToCartButton slug={product.slug} name={product.name} price={product.price} />
             ) : (
@@ -141,29 +160,59 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             )}
           </div>
         </div>
-        <section className="mt-9">
+        <section className="mt-10">
           <h2 className="my-2 font-display text-xl font-extrabold text-ink">What&apos;s in the bundle</h2>
-          <ul className="text-[13px] leading-[1.9] text-[#4a5a70]">
+          <ul className="mt-3 grid list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-2">
             {product.contents.map((item) => (
-              <li key={item}>{item}</li>
+              <li
+                key={item}
+                className="flex items-center gap-2.5 rounded-[12px] border border-brand-line bg-white px-3.5 py-3 text-[13px] font-bold text-[#25344c] shadow-[0_1px_3px_rgba(26,63,112,0.05)]"
+              >
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#e7f6ec] text-[#1d7a3a]">
+                  <Check size={14} />
+                </span>
+                {item}
+              </li>
             ))}
           </ul>
           {product.flags?.map((flag) => (
             <FlagNote key={flag}>⚠ {flag}</FlagNote>
           ))}
         </section>
-        <section className="mt-9">
+        <section className="mt-10">
           <h2 className="my-2 font-display text-xl font-extrabold text-ink">Delivery &amp; returns</h2>
-          <p className="text-[13px] leading-relaxed text-[#4a5a70]">
-            Estimated delivery {product.deliveryDaysMin}–{product.deliveryDaysMax} days from the supplier, shipped
-            directly to you. Returns are requested from your account&apos;s order page once an order exists — no order
-            can be placed yet, because checkout opens only after payments are connected.
-          </p>
+          <div className="mt-3 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <div className="rounded-[14px] border border-brand-line bg-white p-5 shadow-[0_1px_3px_rgba(26,63,112,0.05)]">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft text-brand">
+                <Truck size={22} />
+              </span>
+              <b className="mt-3 block text-[13px] text-[#142a4c]">Shipped direct to you</b>
+              <p className="m-0 mt-1 text-[12px] leading-relaxed text-muted">
+                Estimated delivery {product.deliveryDaysMin}–{product.deliveryDaysMax} days from the
+                supplier. No supplier is contacted until payment is verified, and tracking shows in
+                your account once an order ships.
+              </p>
+            </div>
+            <div className="rounded-[14px] border border-brand-line bg-white p-5 shadow-[0_1px_3px_rgba(26,63,112,0.05)]">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-soft text-brand">
+                <RotateCcw size={22} />
+              </span>
+              <b className="mt-3 block text-[13px] text-[#142a4c]">Returns, reviewed fairly</b>
+              <p className="m-0 mt-1 text-[12px] leading-relaxed text-muted">
+                Returns are requested from your account&apos;s order page once an order exists and go
+                to pending review — no order can be placed yet, because checkout opens only after
+                payments are connected.
+              </p>
+            </div>
+          </div>
         </section>
-        <section className="mt-9">
-          <h2 className="my-2 text-center font-display text-[28px] font-extrabold capitalize tracking-[-0.8px] text-ink">
-            You may also like
-          </h2>
+        <section className="mt-12">
+          <div className="text-center">
+            <span className="text-[10px] font-extrabold uppercase tracking-[1.4px] text-brand">More to explore</span>
+            <h2 className="my-2 font-display text-[28px] font-extrabold capitalize tracking-[-0.8px] text-ink">
+              You may also like
+            </h2>
+          </div>
           <div className="mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
             {related.map((r) => (
               <ProductCard key={r.id} product={r} />
@@ -179,6 +228,14 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
         <p className="m-0">© 2026 NED SPEND. All rights reserved.</p>
         <div className="flex gap-[18px]"><Link href="/" className="text-[#5d6e84] no-underline hover:text-brand">Shop</Link></div>
       </footer>
+      {inStock && (
+        <StickyAddToCart
+          slug={product.slug}
+          name={product.name}
+          price={product.price}
+          compareAtPrice={product.compareAtPrice}
+        />
+      )}
     </main>
   );
 }

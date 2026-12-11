@@ -37,19 +37,29 @@ export default function AddToCartButton({
   return (
     <div>
       <div className="quantity detail-qty">
-        <button aria-label="Decrease quantity" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+        <span className="mr-1 text-xs font-bold text-[#456184]">Quantity</span>
+        <button
+          aria-label="Decrease quantity"
+          className="transition hover:border-brand hover:text-brand active:scale-95 disabled:opacity-40"
+          disabled={qty <= 1}
+          onClick={() => setQty((q) => Math.max(1, q - 1))}
+        >
           <Minus size={13} />
         </button>
-        <span>{qty}</span>
-        <button aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(99, q + 1))}>
+        <span className="min-w-6 text-center font-bold tabular-nums" aria-live="polite">{qty}</span>
+        <button
+          aria-label="Increase quantity"
+          className="transition hover:border-brand hover:text-brand active:scale-95"
+          onClick={() => setQty((q) => Math.min(99, q + 1))}
+        >
           <Plus size={13} />
         </button>
-        <span className="detail-line-total">${(price * qty).toFixed(2)}</span>
+        <span className="detail-line-total tabular-nums">${(price * qty).toFixed(2)}</span>
       </div>
-      <Button className="w-full" onClick={add}>
+      <Button className="h-12 w-full text-[15px]" onClick={add}>
         <ShoppingCart size={18} /> Add to cart
       </Button>
-      {notice && <p className="detail-notice">{notice} <a href="/">View cart on the homepage →</a></p>}
+      {notice && <p className="detail-notice" aria-live="polite">{notice} <a href="/">View cart on the homepage →</a></p>}
     </div>
   );
 }

@@ -68,6 +68,12 @@ import { computeAnalytics, type AnalyticsOrder } from "../lib/analytics";
 import { mapLiveRowToProduct } from "../lib/storefront-products";
 import { readCart, clampQty, MAX_CART_QTY, CART_KEY } from "../lib/cart";
 import { discountPercent, saveAmount } from "../lib/product-display";
+import {
+  buildGallerySlots,
+  nextGalleryIndex,
+  clampGalleryIndex,
+  MAX_GALLERY_SLOTS,
+} from "../lib/product-gallery";
 import { siteMetadata, siteUrl, SITE_URL } from "../lib/site";
 
 let passed = 0;
@@ -487,6 +493,39 @@ test("product display: discount percent and save amount match the card", () => {
   assert.strictEqual(discountPercent(39.99, 39.99), 0);
   assert.strictEqual(saveAmount(39.99, 39.99), 0);
   assert.strictEqual(discountPercent(54.99, 40.0), 0);
+});
+
+test("gallery: no photos yet -> seed art first, then labelled placeholder slots", () => {
+  const slots = buildGallerySlots({
+    name: "Trunk Command Kit",
+    emoji: "🧳",
+    contents: ["Collapsible trunk organizer", "Cargo net organizer"],
+  });
+  assert.strictEqual(slots.length, 3);
+  assert.deepStrictEqual(slots[0], { kind: "art", emoji: "🧳", label: "Trunk Command Kit — product art" });
+  assert.deepStrictEqual(slots[1], { kind: "placeholder", label: "Collapsible trunk organizer" });
+  assert.deepStrictEqual(slots[2], { kind: "placeholder", label: "Cargo net organizer" });
+});
+test("gallery: real supplier photos replace placeholders, capped, blanks dropped", () => {
+  const slots = buildGallerySlots({
+    name: "Kit",
+    emoji: "🧳",
+    images: ["https://example.com/a.jpg", "  ", ...Array.from({ length: 8 }, (_, i) => `https://example.com/${i}.jpg`)],
+    contents: ["Ignored once photos exist"],
+  });
+  assert.strictEqual(slots.length, MAX_GALLERY_SLOTS);
+  assert.ok(slots.every((s) => s.kind === "image"));
+  assert.strictEqual(slots[0].kind === "image" && slots[0].src, "https://example.com/a.jpg");
+});
+test("gallery: no contents still gets one honest placeholder; navigation wraps", () => {
+  const slots = buildGallerySlots({ name: "Solo", emoji: "🐾" });
+  assert.strictEqual(slots.length, 2);
+  assert.strictEqual(slots[1].kind, "placeholder");
+  assert.strictEqual(nextGalleryIndex(2, 3, 1), 0);
+  assert.strictEqual(nextGalleryIndex(0, 3, -1), 2);
+  assert.strictEqual(nextGalleryIndex(0, 0, 1), 0);
+  assert.strictEqual(clampGalleryIndex(9, 3), 2);
+  assert.strictEqual(clampGalleryIndex(-1, 3), 0);
 });
 
 console.log("\nUI components (variants + cn helper)");

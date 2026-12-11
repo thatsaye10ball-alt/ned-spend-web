@@ -38,13 +38,17 @@ export function SectionHeader({
             onClick={onViewAll}
             className={cn(
               "inline-block rounded-full border border-black/10 bg-white px-8 py-3",
-              "text-sm font-medium text-black transition-all hover:bg-brand hover:text-white hover:border-brand",
+              "text-sm font-medium text-black transition-all hover:bg-brand hover:text-white hover:border-brand active:scale-[0.98]",
             )}
           >
             {viewAllLabel}
           </button>
         )}
-        {count && <span className="text-xs text-[#738198]">{count}</span>}
+        {count && (
+          <span className="rounded-full bg-brand-soft px-3 py-1 text-xs font-bold tabular-nums text-brand">
+            {count}
+          </span>
+        )}
       </div>
     </div>
   );

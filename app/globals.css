@@ -138,3 +138,16 @@ footer>p{margin:18px 0 0;color:#8290a2;font-size:10px}
   .scroll-row::-webkit-scrollbar{display:none}
   .scroll-row>*{flex:0 0 72%;scroll-snap-align:start}
 }
+
+/* UI polish pass (2026-12-11): brand selection colour, comfortable
+   quantity steppers, heart press state, and reduced-motion respect.
+   Gallery zoom/swipe lives in components/product-gallery.tsx; the
+   sticky mobile add-to-cart bar is app/product/[slug]/StickyAddToCart.tsx. */
+::selection{background:#247DE8;color:#fff}
+.quantity button{width:28px;height:28px;border-radius:8px;transition:border-color .15s,color .15s,transform .1s}
+.quantity button:active{transform:scale(.94)}
+.heart:active{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

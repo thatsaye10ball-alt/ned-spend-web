@@ -29,7 +29,8 @@
 "use client";
 
 import Link from "next/link";
-import { Heart, Plus } from "lucide-react";
+import Image from "next/image";
+import { Heart, Plus, Truck } from "lucide-react";
 import { Button, buttonVariants } from "./ui/button";
 import { Badge } from "./ui/badge";
 import { discountPercent, saveAmount } from "../lib/product-display";
@@ -43,6 +44,9 @@ export interface ProductCardData {
   compareAtPrice: number;
   emoji: string;
   tone: string;
+  /** First real supplier photo, when supplied — cards use the first
+      gallery image. Until then the seed emoji art fills the tile. */
+  imageUrl?: string;
   tag?: string;
   blurb?: string;
   availableStock?: number;
@@ -75,11 +79,11 @@ export function ProductCard({
   const outOfStock = p.status?.status === "out_of_stock";
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-[20px] border border-brand-line bg-white shadow-[0_1px_3px_rgba(26,63,112,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c3d6f7] hover:shadow-[0_16px_34px_rgba(26,63,112,0.10)] ${outOfStock ? "opacity-65" : ""}`}
+      className={`group flex flex-col overflow-hidden rounded-[20px] border border-brand-line bg-white shadow-[0_1px_3px_rgba(26,63,112,0.05)] transition-all duration-200 hover:-translate-y-1 hover:border-[#c3d6f7] hover:shadow-[0_16px_34px_rgba(26,63,112,0.10)] active:translate-y-0 ${outOfStock ? "opacity-65" : ""}`}
     >
       <Link
         href={`/product/${p.id}`}
-        className={`card-art ${p.tone} relative block aspect-square w-full overflow-hidden`}
+        className={`card-art ${p.tone} relative block aspect-square w-full overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand`}
         aria-label={`View ${p.name}`}
       >
         {onSave && (
@@ -102,7 +106,25 @@ export function ProductCard({
             {p.tag}
           </Badge>
         )}
-        <span className="card-emoji">{p.emoji}</span>
+        {discount >= 1 && (
+          <span
+            className={`absolute right-3 ${onSave ? "top-[52px]" : "top-3"} rounded-full bg-[#ff3333] px-2 py-0.5 text-[10px] font-extrabold text-white shadow-[0_2px_8px_rgba(255,51,51,0.35)]`}
+            aria-label={`${discount}% off`}
+          >
+            -{discount}%
+          </span>
+        )}
+        {p.imageUrl ? (
+          <Image
+            src={p.imageUrl}
+            alt={p.name}
+            fill
+            sizes="(max-width: 640px) 50vw, (max-width: 900px) 33vw, 300px"
+            className="object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        ) : (
+          <span className="card-emoji" aria-hidden="true">{p.emoji}</span>
+        )}
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <small className="text-[10px] uppercase tracking-wide text-[#8490a1]">
@@ -117,12 +139,12 @@ export function ProductCard({
           <p className="mb-1 line-clamp-2 text-[11px] leading-relaxed text-muted">{p.blurb}</p>
         )}
         <div className="my-2.5 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-          <strong className="text-[20px] font-extrabold text-[#172b4a]">
+          <strong className="text-[20px] font-extrabold tabular-nums text-[#172b4a]">
             ${p.price.toFixed(2)}
           </strong>
           {discount >= 1 && (
             <>
-              <del className="text-[12px] text-[#9ba5b2]">${p.compareAtPrice.toFixed(2)}</del>
+              <del className="text-[12px] tabular-nums text-[#9ba5b2]">${p.compareAtPrice.toFixed(2)}</del>
               <span className="rounded-full bg-[#ff3333]/10 px-2.5 py-1 text-[10px] font-bold text-[#ff3333]">
                 -{discount}%
               </span>
@@ -130,7 +152,7 @@ export function ProductCard({
           )}
         </div>
         {discount >= 1 && (
-          <span className="mb-2 text-[11px] font-bold text-[#1d7a3a]">
+          <span className="mb-2 text-[11px] font-bold tabular-nums text-[#1d7a3a]">
             Save ${saved.toFixed(2)}
           </span>
         )}
@@ -142,8 +164,9 @@ export function ProductCard({
         {p.status?.status === "checking" && (
           <p className="mb-1 text-[11px] leading-relaxed text-muted">{p.status.detail}</p>
         )}
-        {p.deliveryDaysMin !== undefined && (
-          <p className="mb-2 text-[11px] text-muted">
+        {p.deliveryDaysMin !== undefined && !outOfStock && (
+          <p className="mb-2 flex items-center gap-1 text-[11px] text-muted">
+            <Truck size={13} className="shrink-0 text-brand" aria-hidden="true" />
             Delivery {p.deliveryDaysMin}–{p.deliveryDaysMax} days
           </p>
         )}

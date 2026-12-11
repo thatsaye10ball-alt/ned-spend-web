@@ -34,6 +34,10 @@ export interface SeedProduct {
   compareAtPrice: number;
   emoji: string;
   tone: "lavender" | "mint" | "peach" | "pink" | "blue" | "sand";
+  /** Real authorized-supplier photo URLs for the gallery, when
+      supplied. None yet — the gallery shows the seed art plus
+      clearly-marked placeholder slots until photos arrive. */
+  images?: string[];
   tag?: string;
   blurb: string;
   contents: string[];

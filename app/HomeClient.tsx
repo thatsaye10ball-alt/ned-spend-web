@@ -95,6 +95,14 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
   const [mobileMenu, setMobileMenu] = useState(false);
   const [savedCount, setSavedCount] = useState(0);
   const [notice, setNotice] = useState("");
+  const [searchFocused, setSearchFocused] = useState(false);
+  // Search suggestions: real catalog products whose name matches what
+  // the shopper typed — no invented trending terms.
+  const suggestions = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (q.length < 2) return [];
+    return products.filter((p) => p.name.toLowerCase().includes(q)).slice(0, 6);
+  }, [query, products]);
   // Search matches name, description, contents and category. The
   // seed catalog carries the full text; live products (no contents
   // in the client yet) match on name, blurb and category.
@@ -173,9 +181,27 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <span>NED<span className="text-brand">SPEND</span></span>
       </Link>
       <div className="hidden items-center gap-1.5 whitespace-nowrap text-[#31527f] lg:flex"><MapPin size={17} /><div><small className="block text-[10px] text-[#78869a]">Deliver to</small><strong className="text-xs text-[#1d2c43]">United States</strong></div><ChevronDown size={14} /></div>
-      <form className="flex h-11 flex-1 overflow-hidden rounded-xl border-2 border-brand shadow-sm focus-within:shadow-primary max-[640px]:order-5 max-[640px]:h-[41px] max-[640px]:basis-full" onSubmit={(e) => { e.preventDefault(); scrollTo("products"); }}>
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Find products…" aria-label="Search products" className="h-full flex-1 rounded-none border-0 px-3.5 focus-visible:ring-0" />
-        <button aria-label="Search" className="grid w-[54px] place-items-center border-0 bg-brand text-white transition-colors hover:bg-brand-deep"><Search size={20} /></button>
+      <form className="relative flex h-11 flex-1 max-[640px]:order-5 max-[640px]:h-[41px] max-[640px]:basis-full" onSubmit={(e) => { e.preventDefault(); setSearchFocused(false); scrollTo("products"); }}>
+        <div className="flex h-full flex-1 overflow-hidden rounded-xl border-2 border-brand shadow-sm transition-shadow focus-within:shadow-primary">
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} onFocus={() => setSearchFocused(true)} onBlur={() => setTimeout(() => setSearchFocused(false), 150)} placeholder="Find products…" aria-label="Search products" className="h-full flex-1 rounded-none border-0 px-3.5 focus-visible:ring-0" />
+          <button aria-label="Search" className="grid w-[54px] shrink-0 place-items-center border-0 bg-brand text-white transition-colors hover:bg-brand-deep active:bg-brand-dark"><Search size={20} /></button>
+        </div>
+        {searchFocused && suggestions.length > 0 && (
+          <ul className="absolute inset-x-0 top-full z-30 mt-2 list-none overflow-hidden rounded-[12px] border border-brand-line bg-white p-1.5 shadow-[0_16px_34px_rgba(26,63,112,0.16)]" aria-label="Search suggestions">
+            {suggestions.map((p) => (
+              <li key={p.id}>
+                <Link href={`/product/${p.id}`} className="flex items-center gap-3 rounded-[8px] px-2.5 py-2 text-left no-underline transition-colors hover:bg-brand-pale">
+                  <span className={`mini-art ${p.tone} !h-10 !w-10 shrink-0 !text-[19px]`} aria-hidden="true">{p.emoji}</span>
+                  <span className="min-w-0 flex-1">
+                    <b className="block truncate text-[13px] text-[#25344c]">{p.name}</b>
+                    <small className="block text-[11px] text-muted">{p.category}</small>
+                  </span>
+                  <strong className="text-[13px] tabular-nums text-brand">${p.price.toFixed(2)}</strong>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
       </form>
       <Link className="hidden items-center gap-2 text-left text-[#263d5c] no-underline lg:flex" href="/account/orders"><Package size={20} /><span><small className="block text-[10px] text-[#78869a]">Returns</small><strong className="text-xs text-[#1d2c43]">Orders</strong></span></Link>
       <button className="hidden items-center gap-2 border-0 bg-transparent text-left text-[#263d5c] lg:flex" onClick={() => showNotice("Saved items are coming soon.")}><Bookmark size={20} /><span><small className="block text-[10px] text-[#78869a]">Saved</small><strong className="text-xs text-[#1d2c43]">{savedCount > 0 ? `${savedCount} saved` : "Saved items"}</strong></span></button>
@@ -183,11 +209,11 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       <button className="relative flex items-center gap-2 border-0 bg-transparent font-bold text-[#263d5c]" onClick={() => setCartOpen(true)}><ShoppingCart size={25} />{cartLoaded && <b className="absolute -top-2 left-[15px] grid h-[19px] min-w-[19px] place-items-center rounded-full bg-[#ffb52e] text-[11px] text-[#132b50]">{count}</b>}<span className="max-[640px]:hidden">Cart</span></button>
     </header>
     <nav className={`flex h-12 items-center gap-7 border-b border-brand-line px-[max(32px,calc((100%-1240px)/2))] text-[13px] max-[900px]:gap-4 max-[900px]:overflow-auto max-[900px]:px-5 ${mobileMenu ? "max-[640px]:flex max-[640px]:h-auto max-[640px]:flex-wrap max-[640px]:gap-x-[18px] max-[640px]:gap-y-2 max-[640px]:px-4 max-[640px]:py-2.5" : "max-[640px]:hidden"}`} aria-label="Main navigation">
-      <button className="flex items-center gap-2 border-0 bg-transparent font-bold text-[#183c72]" onClick={() => scrollTo("products")}><Menu size={18} /> All Categories</button>
-      <button className="border-0 bg-transparent p-2 text-[#33445d] hover:text-brand" onClick={() => scrollTo("deals")}>Hot Offers</button>
-      <button className="border-0 bg-transparent p-2 text-[#33445d] hover:text-brand" onClick={() => scrollTo("new-arrivals")}>New Arrivals</button>
-      <button className="border-0 bg-transparent p-2 text-[#33445d] hover:text-brand" onClick={() => scrollTo("best-sellers")}>Best Sellers</button>
-      <button className="border-0 bg-transparent p-2 text-[#33445d] hover:text-brand" onClick={() => showNotice("Help center is coming soon.")}>Help</button>
+      <button className="flex items-center gap-2 rounded-full border-0 bg-transparent px-3 py-1.5 font-bold text-[#183c72] transition-colors hover:bg-brand-soft hover:text-brand active:scale-[0.98]" onClick={() => scrollTo("products")}><Menu size={18} /> All Categories</button>
+      <button className="whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-[#33445d] transition-colors hover:bg-brand-soft hover:text-brand active:scale-[0.98]" onClick={() => scrollTo("deals")}>Hot Offers</button>
+      <button className="whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-[#33445d] transition-colors hover:bg-brand-soft hover:text-brand active:scale-[0.98]" onClick={() => scrollTo("new-arrivals")}>New Arrivals</button>
+      <button className="whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-[#33445d] transition-colors hover:bg-brand-soft hover:text-brand active:scale-[0.98]" onClick={() => scrollTo("best-sellers")}>Best Sellers</button>
+      <button className="whitespace-nowrap rounded-full border-0 bg-transparent px-3 py-1.5 text-[#33445d] transition-colors hover:bg-brand-soft hover:text-brand active:scale-[0.98]" onClick={() => showNotice("Help center is coming soon.")}>Help</button>
     </nav>
 
     <div className="mx-auto grid max-w-store grid-cols-[230px_minmax(0,1fr)] gap-7 px-8 max-[900px]:grid-cols-1 max-[900px]:gap-0 max-[900px]:px-5 max-[640px]:px-3">
@@ -196,7 +222,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <ul className="m-0 list-none p-0">
           {SIDEBAR_CATEGORIES.map((c) => (
             <li key={c.display}>
-              <button className={`flex w-full items-center gap-2 rounded-md border-0 px-2 py-2 text-left text-[13px] ${category === c.supabase ? "bg-brand-soft font-bold text-brand" : "bg-transparent text-[#33445d] hover:bg-brand-pale"}`} onClick={() => goToCategory(c.supabase)}>
+              <button className={`flex w-full items-center gap-2 rounded-md border-0 px-2 py-2 text-left text-[13px] transition-colors active:scale-[0.99] ${category === c.supabase ? "bg-brand-soft font-bold text-brand" : "bg-transparent text-[#33445d] hover:bg-brand-pale hover:text-brand"}`} onClick={() => goToCategory(c.supabase)}>
                 <span>{c.emoji}</span> {c.display}
                 <span className="ml-auto text-[11px] text-[#8490a1]">{c.supabase === "All" ? products.length : products.filter((p) => p.category === c.supabase).length}</span>
               </button>
@@ -281,15 +307,15 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
 
         <section className="mb-12" id="deals">
           <SectionHeader eyebrow="Deals & Offers" title="Deals & Offers" sub="Discounted products — compare-at price above the selling price." viewAllLabel="View all" onViewAll={() => scrollTo("products")} count={`${deals.length} deals`} />
-          {deals.length > 0 ? <div className="scroll-row mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <p className="py-11 text-center text-[#7c899c]">No deals right now. Deals appear when a product has a compare-at price above its selling price.</p>}
+          {deals.length > 0 ? <div className="scroll-row mt-6 grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">{deals.map(productCard)}</div> : <div className="mt-6 rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center"><p className="m-0 font-display text-[17px] font-extrabold text-[#142a4c]">No deals right now</p><p className="mx-auto mt-1.5 max-w-[420px] text-xs leading-relaxed text-muted">Deals appear here when a product has a compare-at price above its selling price — no invented discounts.</p></div>}
         </section>
 
         <section className="mb-12" id="departments">
           <SectionHeader eyebrow="Popular Departments" title="Popular Departments" sub="Browse by department — counts are live from the catalog." />
           <div className="mt-6 grid grid-cols-4 gap-3.5 max-[900px]:grid-cols-2">
             {departments.map((d) => (
-              <Link key={d.display} className="flex flex-col items-center gap-1.5 rounded-[10px] border border-brand-line bg-white p-[18px_12px] text-center no-underline transition-all hover:border-[#8ab3f5] hover:shadow-card" href={`/category/${d.slug}`}>
-                <span className="text-[34px]">{d.emoji}</span><b className="text-[13px] text-[#25344c]">{d.display}</b><small className="text-[11px] text-[#8490a1]">{d.count === 0 ? "No products yet" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
+              <Link key={d.display} className="group flex flex-col items-center gap-1.5 rounded-[14px] border border-brand-line bg-white p-[18px_12px] text-center no-underline transition-all hover:-translate-y-0.5 hover:border-[#8ab3f5] hover:shadow-card active:translate-y-0" href={`/category/${d.slug}`}>
+                <span className="text-[34px] transition-transform duration-300 group-hover:scale-110">{d.emoji}</span><b className="text-[13px] text-[#25344c]">{d.display}</b><small className="text-[11px] text-[#8490a1]">{d.count === 0 ? "No products yet" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
               </Link>
             ))}
           </div>
@@ -333,10 +359,16 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <SectionHeader eyebrow="The Ned Spend Edit" title="Find something you love" sub="Explore popular picks across our favorite categories." count={`${filtered.length} products`} />
           {!liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</p>}
           {liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.</p>}
-          <div className="flex gap-2.5 overflow-auto py-[23px]">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs ${category === c.supabase ? "border-[#8ab3f5] bg-brand-soft font-bold text-brand" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}><span className="text-base">{c.emoji}</span>{c.display}</button>)}</div>
+          <div className="flex gap-2.5 overflow-auto py-[23px]">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs transition-all active:scale-[0.97] ${category === c.supabase ? "border-brand bg-brand font-bold text-white shadow-primary" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}><span className="text-base">{c.emoji}</span>{c.display}</button>)}</div>
           <div className="grid grid-cols-4 gap-5 max-[900px]:grid-cols-3 max-[640px]:grid-cols-2 max-[640px]:gap-2.5">
             {filtered.map(productCard)}
-            {filtered.length === 0 && <div className="col-span-full py-11 text-center text-[#7c899c]">No products match that search. Try another term or category.</div>}
+            {filtered.length === 0 && (
+              <div className="col-span-full rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-6 py-11 text-center">
+                <p className="m-0 font-display text-[17px] font-extrabold text-[#142a4c]">No products match that search</p>
+                <p className="mx-auto mt-1.5 max-w-[420px] text-xs leading-relaxed text-muted">Try another term or category — the catalog grows as suppliers are connected.</p>
+                <Button variant="outline" className="mt-4" onClick={() => { setQuery(""); setCategory("All"); }}>Clear search &amp; filters</Button>
+              </div>
+            )}
           </div>
         </section>
       </div>
@@ -355,10 +387,10 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       </div>
       <p className="mt-[18px] text-[10px] text-[#8290a2]">© 2026 NED SPEND. All rights reserved.</p>
     </footer>
-    {notice && <div className="fixed bottom-6 left-1/2 z-20 -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-xs text-white shadow-lg">{notice}</div>}
+    {notice && <div className="fixed bottom-[76px] left-1/2 z-40 max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-lg bg-[#17345d] px-5 py-3 text-center text-xs text-white shadow-lg md:bottom-6">{notice}</div>}
     {cartOpen && <div className="overlay" onClick={() => setCartOpen(false)}><aside className="cart-drawer" onClick={(e) => e.stopPropagation()}><div className="drawer-head"><div><small>YOUR CART</small><h2>My Cart ({count})</h2></div><button className="icon-btn" aria-label="Close cart" onClick={() => setCartOpen(false)}><X /></button></div>
       {count === 0 ? <div className="empty-cart"><span>🛍️</span><h3>Your cart is waiting</h3><p>Add something you love and it will show up here.</p><Button onClick={() => setCartOpen(false)}>Continue shopping</Button></div> : <>
-        <div className="cart-items">{products.filter((p) => cart[p.id] > 0).map((p) => <div className="cart-item" key={p.id}><div className={`mini-art ${p.tone}`}>{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><strong>${p.price.toFixed(2)}</strong><div className="quantity"><button onClick={() => change(p.id, -1)}><Minus size={13} /></button><span>{cart[p.id]}</span><button onClick={() => change(p.id, 1)}><Plus size={13} /></button></div></div><button className="remove" onClick={() => setCart((c) => ({ ...c, [p.id]: 0 }))}>Remove</button></div>)}</div>
+        <div className="cart-items">{products.filter((p) => cart[p.id] > 0).map((p) => <div className="cart-item" key={p.id}><div className={`mini-art ${p.tone}`}>{p.emoji}</div><div className="cart-desc"><b>{p.name}</b><strong>${p.price.toFixed(2)}</strong><div className="quantity"><button aria-label={`Decrease quantity of ${p.name}`} onClick={() => change(p.id, -1)}><Minus size={13} /></button><span className="tabular-nums">{cart[p.id]}</span><button aria-label={`Increase quantity of ${p.name}`} onClick={() => change(p.id, 1)}><Plus size={13} /></button></div></div><button className="remove" onClick={() => setCart((c) => ({ ...c, [p.id]: 0 }))}>Remove</button></div>)}</div>
         <div className="cart-summary"><div><span>Subtotal</span><b>${subtotal.toFixed(2)}</b></div><small>Shipping, taxes and payment options will be calculated at checkout.</small><Link className="primary full" href="/checkout">Continue to checkout</Link></div></>}
     </aside></div>}
   </main>;
