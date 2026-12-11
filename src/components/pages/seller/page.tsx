@@ -30,14 +30,14 @@ export function SellerStorefrontPage({ slug }: { slug: string }) {
           <img src={seller.cover} alt="" className="size-full object-cover" />
         </div>
 
-        <header className="relative -mt-12 flex flex-col gap-6 px-2 md:-mt-16 md:px-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end">
+        <header className="relative flex flex-col gap-6 px-2 md:px-8 lg:flex-row lg:items-end lg:justify-between">
+          <div className="flex flex-col gap-4 md:flex-row md:items-start md:gap-6">
             <img
               src={seller.cover}
               alt=""
-              className="size-24 rounded-full border-4 border-ploy-background-primary object-cover shadow-lg md:size-32"
+              className="-mt-12 size-24 shrink-0 rounded-full border-4 border-ploy-background-primary object-cover shadow-lg md:-mt-16 md:size-32"
             />
-            <div>
+            <div className="md:pt-4">
               <div className="flex flex-wrap items-center gap-2">
                 <h1 className="font-heading typography-heading text-3xl md:text-5xl">{seller.name}</h1>
                 {seller.firstParty ? (

@@ -108,13 +108,13 @@ export function ProductPage({ slug }: { slug: string }) {
                 </p>
               ) : null}
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <div className="flex h-13 items-center rounded-button border border-ploy-input-border bg-ploy-neutral-primary-s0">
+              <div className="mt-5 flex items-center gap-2 md:gap-3">
+                <div className="flex h-11 items-center rounded-button md:h-13 border border-ploy-input-border bg-ploy-neutral-primary-s0">
                   <button
                     type="button"
                     aria-label="Decrease quantity"
                     onClick={() => setQuantity((value) => Math.max(1, value - 1))}
-                    className="grid size-13 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3"
+                    className="grid size-10 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3 md:size-13"
                   >
                     <Minus className="size-4" />
                   </button>
@@ -125,7 +125,7 @@ export function ProductPage({ slug }: { slug: string }) {
                     type="button"
                     aria-label="Increase quantity"
                     onClick={() => setQuantity((value) => Math.min(10, value + 1))}
-                    className="grid size-13 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3"
+                    className="grid size-10 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3 md:size-13"
                   >
                     <Plus className="size-4" />
                   </button>
