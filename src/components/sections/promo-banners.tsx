@@ -29,15 +29,15 @@ export const DEFAULT_PROMO_BANNERS: PromoBanner[] = [
 
 /**
  * @ployComponent
- * @ployComponentId home-promo-banners
- * @ployComponentType section
+ * @ployComponentId promo-banners
+ * @ployComponentType component
  * @ployComponentDescription Two side-by-side full-bleed image promo banners with a dark scrim, headline, one line and a white CTA. Image eases in on hover. Props: banners.
  * @ployComponentTags homepage promo
  * @ployComponentStatus stable
  */
-export function HomePromoBanners({ banners = DEFAULT_PROMO_BANNERS }: { banners?: PromoBanner[] }) {
+export function PromoBanners({ banners = DEFAULT_PROMO_BANNERS }: { banners?: PromoBanner[] }) {
   return (
-    <section className="home-promo-banners mt-16">
+    <section className="promo-banners mt-16">
       <Container className="grid gap-4 md:grid-cols-2">
         {banners.map((banner) => (
           <a

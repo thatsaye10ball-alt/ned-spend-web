@@ -9,7 +9,7 @@ import { HomeBestSellers } from "./sections/best-sellers";
 import { HomeSellerSpotlight } from "./sections/seller-spotlight";
 import { HomeNewArrivals } from "./sections/new-arrivals";
 import { HomeRecentlyViewed } from "./sections/recently-viewed";
-import { HomePromoBanners } from "./sections/promo-banners";
+import { PromoBanners as HomePromoBanners } from "@/components/sections/promo-banners";
 
 /**
  * @ployComponent

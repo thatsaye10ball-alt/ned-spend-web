@@ -3,7 +3,7 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { CatalogBrowser } from "@/components/commerce/catalog-browser";
-import { HomePromoBanners } from "@/components/pages/home/sections/promo-banners";
+import { PromoBanners } from "@/components/sections/promo-banners";
 
 /**
  * @ployComponent
@@ -30,7 +30,7 @@ export function DealsPage() {
         </header>
       </Container>
 
-      <HomePromoBanners />
+      <PromoBanners />
 
       <Container className="mt-14 pb-4">
         <h2 className="mb-6 font-heading typography-heading text-3xl md:text-4xl">Every deal</h2>
