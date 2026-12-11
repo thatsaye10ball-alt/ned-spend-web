@@ -60,7 +60,7 @@ export interface CheckoutProduct {
   category: string;
 }
 
-export default function CheckoutPage({ initialProducts, liveCatalog }: { initialProducts: CheckoutProduct[]; liveCatalog: boolean }) {
+export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestEnabled = false }: { initialProducts: CheckoutProduct[]; liveCatalog: boolean; stripeTestEnabled?: boolean }) {
   const [cart, setCart] = useState<Record<string, number>>({});
   // Products arrive as props from the server — they are never swapped
   // after mount, so prices cannot flicker.
@@ -77,6 +77,8 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
   const [addressErrors, setAddressErrors] = useState<string[]>([]);
   const [blocked, setBlocked] = useState(false);
   const [draftRef, setDraftRef] = useState<string | null>(null);
+  const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
 
   useEffect(() => {
     setCart(readCart());
@@ -112,7 +114,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
     [lines],
   );
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     const draft = prepareOrderDraft(
       lines.map((l) => ({ priceCents: l.product.priceCents, quantity: l.qty })),
@@ -120,10 +122,27 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
     );
     setAddressErrors(draft.errors);
     setDraftRef(draft.draftReference);
-    // Payments are not connected. This is the hard stop: no charge, no
-    // order, no supplier call, no fake success — the shopper sees
-    // exactly why checkout cannot complete yet.
-    setBlocked(true);
+    if (!stripeTestEnabled) {
+      // Hard stop: no charge, no order, no supplier call, no fake success.
+      setBlocked(true);
+      return;
+    }
+    if (draft.errors.length) { setBlocked(false); return; }
+    setPaying(true); setPayError(null); setBlocked(false);
+    try {
+      const res = await fetch("/api/checkout/session", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        // Slugs + quantities only — server validates prices from catalog.
+        body: JSON.stringify({ items: lines.map((l) => ({ slug: l.product.slug, quantity: l.qty })) }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.url) throw new Error(data.error || "Could not start checkout.");
+      window.location.href = data.url;
+    } catch (err) {
+      setPayError(err instanceof Error ? err.message : "Could not start checkout. Nothing was charged.");
+      setPaying(false);
+    }
   };
 
   const set = (key: keyof typeof address) => (e: React.ChangeEvent<HTMLInputElement>) =>
@@ -162,7 +181,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
             <li aria-hidden="true" className="h-px w-8 bg-brand-line" />
             <li className="flex items-center gap-2 text-brand"><span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] text-white">2</span> Shipping address</li>
             <li aria-hidden="true" className="h-px w-8 bg-brand-line" />
-            <li className="flex items-center gap-2 text-[#9ba5b2]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e7edf5] text-[11px]">3</span> Payment — disabled</li>
+            <li className="flex items-center gap-2 text-[#9ba5b2]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e7edf5] text-[11px]">3</span> Payment{stripeTestEnabled ? " — Stripe test mode" : " — disabled"}</li>
           </ol>
           <div className="mt-4 grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
             <section>
@@ -240,21 +259,22 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
 
               <div className="my-4 rounded-lg border border-dashed border-[#d6e2f3] bg-brand-pale p-3.5 text-[#456184]">
                 <CreditCard size={18} />
-                <b className="my-1.5 block text-[13px] text-[#263d5c]">Payment — disabled</b>
+                <b className="my-1.5 block text-[13px] text-[#263d5c]">{stripeTestEnabled ? "Payment — Stripe test mode" : "Payment — disabled"}</b>
                 <p className="m-0 text-xs leading-relaxed">
-                  Stripe is not connected yet, so no payment method can be
-                  taken and no card details are collected or stored on this
-                  page.
+                  {stripeTestEnabled
+                    ? "You will pay on Stripe's hosted checkout with a test card. No real money moves and no supplier order is placed."
+                    : "Stripe account is submitted; test keys are not configured yet, so no payment can be taken and no card details are collected or stored on this page."}
                 </p>
               </div>
 
-              <Button className="w-full" type="submit">
-                <Lock size={15} /> Place order — {formatCents(summary.totalCents)}
+              <Button className="w-full" type="submit" disabled={paying}>
+                <Lock size={15} /> {paying ? "Opening Stripe…" : stripeTestEnabled ? `Pay (test) — ${formatCents(summary.totalCents)}` : `Place order — ${formatCents(summary.totalCents)}`}
               </Button>
+              {payError && <p role="alert" className="my-3 text-[12px] font-bold text-[#b3261e]">{payError}</p>}
               <p className="my-3 text-[11px] leading-relaxed text-muted">
-                Placing the order is blocked until Stripe is connected.
-                Nothing will be charged and no order will be sent to a
-                supplier.
+                {stripeTestEnabled
+                  ? "Test mode only. Prices are re-validated on the server before Stripe opens."
+                  : "Placing the order is blocked until Stripe test keys are configured. Nothing will be charged and no order will be sent to a supplier."}
               </p>
             </aside>
           </div>
@@ -263,12 +283,12 @@ export default function CheckoutPage({ initialProducts, liveCatalog }: { initial
             <div className="mt-[22px] flex gap-3 rounded-lg border border-[#f5d98a] bg-[#fff8e6] p-4 text-[#7a5b12]" role="alert">
               <ShieldAlert size={18} className="shrink-0" />
               <div>
-                <b className="text-[13px]">Stripe not connected yet — checkout cannot complete.</b>
+                <b className="text-[13px]">Stripe test keys not configured yet — checkout cannot complete.</b>
                 <p className="mt-1.5 text-xs leading-relaxed">
                   No payment was taken, no order was created, and nothing
-                  was sent to a supplier. Your cart is unchanged.{draftRef ? ` Order draft prepared (${draftRef}) — not placed, not an order number.` : ""} Checkout
-                  opens once a Stripe account is connected (milestone 9) —
-                  that step needs the account owner.
+                  was sent to a supplier. Your cart is unchanged.{draftRef ? ` Order draft prepared (${draftRef}) — not placed, not an order number.` : ""} The
+                  Stripe account is submitted; checkout opens in test mode
+                  once the owner adds test keys in Vercel (docs/STRIPE_SETUP.md).
                 </p>
               </div>
             </div>

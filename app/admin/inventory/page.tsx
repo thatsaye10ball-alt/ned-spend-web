@@ -42,6 +42,7 @@ import { POLICIES } from "../../../lib/policies";
 import { CATEGORIES } from "../../../lib/catalog";
 import { buildImportReviewQueue, PILOT_ALLOCATION } from "../../../lib/supplier-candidates";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../../../lib/outreach";
+import { OUTREACH_120, OUTREACH_120_COUNTS, validateOutreach120 } from "../../../lib/outreach-120";
 import { OUTREACH_LOG, SUPPLIER_SIGNALS, validateOutreachLog, recommendSupplier } from "../../../lib/supplier-outreach-log";
 import { CONNECTIONS } from "../../../lib/connections";
 import { CATEGORY_MARGIN_TARGETS } from "../../../lib/smart-pricing";
@@ -509,6 +510,24 @@ export default async function InventoryAdminPage() {
             </tbody>
           </table>
         </div>
+        <h4 className="mb-0 mt-4 font-display text-[13px] font-extrabold">120 supplier outreach queue — 20 per platform, never the same supplier again</h4>
+        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">{OUTREACH_120_COUNTS.total} unique targets (CJ/Printful/Wholesale2B/TopDawg/Doba/Alibaba × 20) · {OUTREACH_120_COUNTS.readyToSend} ready to send · {OUTREACH_120_COUNTS.confirmContactFirst} confirm contact first · duplicate guard: <strong className={validateOutreach120().length ? "text-[#ff8a7a]" : "text-[#4ade80]"}>{validateOutreach120().length ? validateOutreach120().join("; ") : "clean — 120 unique, 20 per platform"}</strong>. Full list: docs/OUTREACH_120.md. Permission unknown until reply; log every send in order above.</p>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[12px]">
+            <thead><tr className="border-b border-white/10 text-white/45"><th className="py-2 pr-3 font-bold"># · supplier</th><th className="py-2 pr-3 font-bold">Category · platform batch</th><th className="py-2 pr-3 font-bold">Contact</th><th className="py-2 font-bold">Score · status</th></tr></thead>
+            <tbody>
+              {OUTREACH_120.slice(0, 20).map((e) => (
+                <tr key={e.seq} className="border-b border-white/5 align-top">
+                  <td className="py-2 pr-3 text-white/85">#{e.seq} {e.name}</td>
+                  <td className="py-2 pr-3 text-white/65">{e.category}<span className="block text-[10.5px] text-white/40">{e.platform}{e.accountId ? ` · ${e.accountId}` : ""}</span></td>
+                  <td className="py-2 pr-3 text-white/55">{e.contact}</td>
+                  <td className="py-2 tabular-nums text-white/65">{e.score} · {e.status.replaceAll("_", " ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mb-0 mt-1 text-[11px] text-white/40">Showing top 20 by score; all 120 in docs/OUTREACH_120.md and lib/outreach-120.ts.</p>
         <details className="mt-3 rounded-[10px] border border-white/10 bg-[#0e1e36] p-3">
           <summary className="cursor-pointer text-[12px] font-bold text-[#7db8f0]">Preview professional template (personalized per supplier)</summary>
           <p className="mb-0 mt-2 text-[12px] font-bold text-white/80">Subject: {outreachPreview.subject}</p>

@@ -24,28 +24,49 @@ export const OUTREACH_QUEUE: OutreachTarget[] = [
   { supplier: "Spocket", channel: "—", status: "skipped", nextStep: "No free tier / no custom-store API — revisit only if that changes" },
 ];
 
-export function buildOutreachMessage(supplier: string): { subject: string; body: string } {
+export const PLATFORM_ACCOUNT_IDS: Record<string, string> = {
+  CJdropshipping: "Account ID CJ6163960",
+  Wholesale2B: "Member ID 571220",
+  TopDawg: "Retailer ID 87089",
+  Doba: "Retailer ID 10886691",
+  Printful: "Account email Nedspend689@gmail.com",
+  Alibaba: "Account email Nedspend689@gmail.com",
+};
+
+/** Professional template with everything a supplier needs + logo
+ *  signature block (attach teddy logo image at bottom when channel
+ *  supports attachments). Personalize supplier/category/platform. */
+export function buildOutreachMessage(
+  supplier: string,
+  opts: { category?: string; platform?: string } = {},
+): { subject: string; body: string } {
+  const accountLine = opts.platform && PLATFORM_ACCOUNT_IDS[opts.platform]
+    ? `Our ${opts.platform} account: ${PLATFORM_ACCOUNT_IDS[opts.platform]} (Nedspend689@gmail.com).`
+    : "Account email: Nedspend689@gmail.com.";
   return {
     subject: `NED SPEND × ${supplier} — dropshipping partnership for our own marketplace`,
     body: [
       `Hello ${supplier} team,`,
       "",
-      "We are NED SPEND (ned-spend-web.vercel.app), an online marketplace launching a curated store across Home & Kitchen, Pet Supplies, and Car Accessories. We sell on our own website and need suppliers who ship directly to our customers — we never see or touch a package.",
+      `We are NED SPEND (https://ned-spend-web.vercel.app), an online marketplace launching a curated store${opts.category ? `, starting with ${opts.category}` : ""} across Home & Kitchen, Pet Supplies, and Car Accessories (nine departments total). We sell on our own website and need suppliers who ship directly to our customers — we never see or touch a package.`,
+      accountLine,
+      "Target range: wholesale $10–$35, retail $30–$100, US warehouse/shipping preferred, about 40 pilot products, then scale with suppliers who perform. Our website, admin import queue, pricing (35% margin floor), orders and tracking system are built; checkout connects next.",
       "",
-      "Could you please confirm:",
-      "1. Dropshipping / direct-to-customer fulfillment for an independent custom website (not Shopify)?",
+      "Could you please confirm in writing:",
+      "1. Dropshipping / direct-to-customer fulfillment for an independent custom website (not Shopify), blind/plain packaging?",
       "2. Complete product catalog access, with wholesale prices, descriptions, and variations?",
       "3. Real product photos with written commercial image permission, and permission for NED SPEND to resell your products?",
       "4. Inventory API or CSV/XML feed for stock, prices, and order submission?",
       "5. Shipping rates, warehouse locations, and delivery estimates to US customers?",
-      "6. Tracking updates per order, and your return / refund policy (including damaged or wrong items)?",
+      "6. Tracking updates per order, and your return / refund policy (including damaged or wrong items, who pays return shipping)?",
+      "7. Minimum order, dropship fees, MAP pricing, and any account or plan requirements?",
       "",
-      "We start curated (about 40 products), verify quality and margins, then scale volume with suppliers who perform. Please send details and next steps, including any account or plan requirements.",
+      "Please send details and next steps. Thank you,",
       "",
-      "Thank you,",
       "Jamir Mitchell",
-      "Founder, NED SPEND",
-      "Nedspend689@gmail.com",
+      "Founder, NED SPEND — Shop More. Spend Less.",
+      "https://ned-spend-web.vercel.app · Nedspend689@gmail.com",
+      "[NED SPEND teddy logo attached]",
     ].join("\n"),
   };
 }

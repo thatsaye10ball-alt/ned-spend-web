@@ -1,0 +1,53 @@
+// POST /api/checkout/session — create a Stripe Checkout Session (test
+// mode only). Client sends slugs + quantities only; prices are
+// validated server-side from the catalog. Disabled (503) unless
+// STRIPE_TEST_MODE=true + sk_test_ key + webhook secret are present.
+// No supplier order is placed here or anywhere on payment yet:
+// automatic purchasing stays OFF until test orders/refunds/reconcile.
+import { NextResponse } from "next/server";
+import { fetchActiveProducts } from "../../../../lib/supabase";
+import { mergeLiveCatalog } from "../../../../lib/live-catalog";
+import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutMetadata } from "../../../../lib/stripe-checkout";
+import { getStripe } from "../../../../lib/stripe-server";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+export async function POST(req: Request) {
+  const status = stripeConfigStatus(process.env);
+  const stripe = getStripe();
+  if (!status.enabled || !stripe) {
+    return NextResponse.json(
+      { error: "Checkout is disabled until Stripe test keys are configured.", reasons: status.reasons },
+      { status: 503 },
+    );
+  }
+  let body: { items?: unknown };
+  try { body = await req.json(); } catch {
+    return NextResponse.json({ error: "Invalid JSON." }, { status: 400 });
+  }
+  const rows = await fetchActiveProducts();
+  const catalog = mergeLiveCatalog(rows).map((p) => ({
+    slug: p.slug, name: p.name, priceCents: Math.round(p.price * 100),
+  }));
+  const { lines, errors } = validateCheckoutItems(body.items, catalog);
+  if (errors.length) return NextResponse.json({ error: errors.join(" ") }, { status: 400 });
+
+  const origin = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") || new URL(req.url).origin;
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+      line_items: buildStripeLineItems(lines),
+      success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${origin}/checkout/cancel`,
+      shipping_address_collection: { allowed_countries: ["US"] },
+      metadata: checkoutMetadata(lines),
+      payment_intent_data: { metadata: checkoutMetadata(lines) },
+    });
+    if (!session.url) return NextResponse.json({ error: "Stripe did not return a checkout URL." }, { status: 502 });
+    return NextResponse.json({ url: session.url, sessionId: session.id, mode: "test" });
+  } catch (e) {
+    console.error("[NED SPEND] Stripe session create failed:", e instanceof Error ? e.message : "unknown");
+    return NextResponse.json({ error: "Could not start checkout. Nothing was charged." }, { status: 502 });
+  }
+}

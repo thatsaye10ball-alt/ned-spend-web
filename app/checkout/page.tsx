@@ -8,8 +8,8 @@
 //
 // When Supabase is not configured, returns no rows, or errors, the
 // seed catalog is used — same fallback as before, decided server-side.
-// Payment stays disabled until Stripe is connected: no charge, no
-// order, no supplier call.
+// Payment stays disabled until Stripe TEST keys are in env: no
+// charge, no order, no supplier call. See docs/STRIPE_SETUP.md.
 
 // The catalog must be fresh on every visit (prices change when
 // supplier costs change), not frozen from build time: the Supabase
@@ -20,6 +20,7 @@ import CheckoutClient, { type CheckoutProduct } from "./CheckoutClient";
 import { fetchActiveProducts } from "../../lib/supabase";
 import { mergeLiveCatalog } from "../../lib/live-catalog";
 import { siteMetadata } from "../../lib/site";
+import { stripeTestEnabled } from "../../lib/stripe-server";
 
 export function generateMetadata() {
   return siteMetadata({
@@ -37,5 +38,5 @@ export default async function CheckoutPage() {
     slug: p.slug, name: p.name, priceCents: Math.round(p.price * 100),
     emoji: p.emoji, tone: p.tone, category: p.category,
   }));
-  return <CheckoutClient initialProducts={products} liveCatalog={liveCatalog} />;
+  return <CheckoutClient initialProducts={products} liveCatalog={liveCatalog} stripeTestEnabled={stripeTestEnabled()} />;
 }

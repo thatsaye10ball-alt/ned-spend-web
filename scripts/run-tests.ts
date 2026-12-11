@@ -93,6 +93,8 @@ import {
 import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } from "../lib/candidate-data";
 import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
+import { OUTREACH_120, OUTREACH_120_COUNTS, validateOutreach120 } from "../lib/outreach-120";
+import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutTotals, checkoutMetadata } from "../lib/stripe-checkout";
 import {
   OUTREACH_LOG,
   SUPPLIER_SIGNALS,
@@ -1371,6 +1373,40 @@ test("learning recommendation: ranked with reasons, never auto-send/auto-buy", (
   const scores = rec.ranked.map((r) => r.score ?? -1);
   assert.deepStrictEqual(scores, [...scores].sort((a, b) => b - a));
   assert.strictEqual(rec.ranked[rec.ranked.length - 1].supplier, "Alibaba");
+});
+
+test("outreach 120: 20 per platform, unique, ordered, template has logo + IDs", () => {
+  assert.deepStrictEqual(validateOutreach120(), []);
+  assert.strictEqual(OUTREACH_120.length, 120);
+  assert.strictEqual(OUTREACH_120_COUNTS.readyToSend + OUTREACH_120_COUNTS.confirmContactFirst, 120);
+  const m = buildOutreachMessage("Pet Stores USA", { category: "Pet Supplies", platform: "Doba" });
+  for (const s of ["Retailer ID 10886691", "teddy logo", "$10–$35", "35% margin floor", "never see or touch a package"]) {
+    assert.ok(m.body.includes(s), s);
+  }
+});
+
+test("stripe: checkout disabled unless test flag + sk_test + whsec; live key refused", () => {
+  assert.strictEqual(stripeConfigStatus({}).enabled, false);
+  assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, true);
+  const live = stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_live_x", STRIPE_WEBHOOK_SECRET: "whsec_x" });
+  assert.strictEqual(live.enabled, false);
+  assert.ok(live.reasons.some((r) => r.includes("live key refused")));
+  assert.strictEqual(stripeConfigStatus({ STRIPE_TEST_MODE: "true", STRIPE_SECRET_KEY: "sk_test_x" }).enabled, false);
+  assert.strictEqual(stripeConfigStatus({ STRIPE_SECRET_KEY: "sk_test_x", STRIPE_WEBHOOK_SECRET: "whsec_x" }).enabled, false);
+});
+test("stripe: server price validation ignores client prices, rejects unknown/bad qty", () => {
+  const catalog = [{ slug: "a", name: "A", priceCents: 4499 }, { slug: "b", name: "B", priceCents: 1000 }];
+  const ok = validateCheckoutItems([{ slug: "a", quantity: 2, priceCents: 1 } as never], catalog);
+  assert.deepStrictEqual(ok.errors, []);
+  assert.strictEqual(ok.lines[0].unitAmountCents, 4499);
+  assert.strictEqual(checkoutTotals(ok.lines).totalCents, 4499 * 2 + 599);
+  assert.ok(validateCheckoutItems([{ slug: "nope", quantity: 1 }], catalog).errors.length > 0);
+  assert.ok(validateCheckoutItems([{ slug: "a", quantity: 0 }], catalog).errors.length > 0);
+  assert.ok(validateCheckoutItems([], catalog).errors.length > 0);
+  const items = buildStripeLineItems(ok.lines);
+  assert.strictEqual(items.length, 2); // product + shipping line
+  assert.strictEqual(items[1].price_data.unit_amount, 599);
+  assert.strictEqual(checkoutMetadata(ok.lines).mode, "test");
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);
