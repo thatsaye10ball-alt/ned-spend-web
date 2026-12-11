@@ -199,11 +199,11 @@ export function ProductPage({ slug }: { slug: string }) {
                   <dd className="font-semibold">{product.id}</dd>
                 </div>
               </dl>
-              <div className="mt-4 flex flex-col gap-2 text-base text-ploy-text-secondary">
+              <ul className="mt-4 flex list-disc flex-col gap-1.5 pl-5 text-base text-ploy-text-secondary">
                 {product.details.map((line) => (
-                  <p key={line}>{line}</p>
+                  <li key={line}>{line}</li>
                 ))}
-              </div>
+              </ul>
             </section>
 
             {seller ? (
