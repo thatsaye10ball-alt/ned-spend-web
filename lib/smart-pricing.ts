@@ -301,3 +301,83 @@ export function cartSubtotalCents(
     0,
   );
 }
+
+// ---------------------------------------------------------------------------
+// Blueprint part 2 (2026-12-11): category gross-margin targets,
+// contribution aim, and the contribution pricing formula.
+//
+// Gross margin (price - landed cost) / price is the category target
+// below. Contribution margin is what remains after payment fees, ad
+// allocation and returns — aim 15–20% of price. The user's hard
+// floor stays 35% (DEFAULT_MIN_MARGIN_PERCENT): no category target
+// or formula result may price below it without explicit approval.
+// ---------------------------------------------------------------------------
+
+export interface CategoryMarginTarget {
+  /** Gross-margin range to aim for, percent of selling price. */
+  minPercent: number;
+  maxPercent: number;
+  /** Default gross-margin target when pricing a new product. */
+  defaultPercent: number;
+}
+
+export const CATEGORY_MARGIN_TARGETS: Record<string, CategoryMarginTarget> = {
+  "Home & Kitchen": { minPercent: 40, maxPercent: 50, defaultPercent: 45 },
+  "Pet Supplies": { minPercent: 40, maxPercent: 50, defaultPercent: 45 },
+  "Car Accessories": { minPercent: 40, maxPercent: 50, defaultPercent: 45 },
+  Automotive: { minPercent: 40, maxPercent: 50, defaultPercent: 45 },
+  "Toys & Games": { minPercent: 40, maxPercent: 50, defaultPercent: 45 },
+  "Sports & Fitness": { minPercent: 40, maxPercent: 50, defaultPercent: 45 },
+  Clothing: { minPercent: 45, maxPercent: 55, defaultPercent: 50 },
+  "Fashion & Accessories": { minPercent: 45, maxPercent: 55, defaultPercent: 50 },
+  Accessories: { minPercent: 45, maxPercent: 55, defaultPercent: 50 },
+  "Beauty & Personal Care": { minPercent: 45, maxPercent: 55, defaultPercent: 50 },
+  Beauty: { minPercent: 45, maxPercent: 55, defaultPercent: 50 },
+  "Electronics & Accessories": { minPercent: 25, maxPercent: 40, defaultPercent: 35 },
+  Electronics: { minPercent: 25, maxPercent: 40, defaultPercent: 35 },
+};
+
+/** Contribution-margin aim after ads/fees/returns, percent of price. */
+export const CONTRIBUTION_AIM = { minPercent: 15, maxPercent: 20 } as const;
+
+/** Category gross-margin target; unknown categories use Home's 45%. */
+export function categoryMarginTarget(category?: string | null): CategoryMarginTarget {
+  return (
+    (category ? CATEGORY_MARGIN_TARGETS[category] : undefined) ??
+    CATEGORY_MARGIN_TARGETS["Home & Kitchen"]
+  );
+}
+
+/**
+ * Blueprint pricing formula:
+ *   P = (landed cost + fixed fees) /
+ *       (1 - payment% - ad% - returns% - desired contribution%)
+ * Rates are fractions (0.029 = 2.9%); desiredContributionPercent is
+ * a percent (17.5 = 17.5%, inside the 15–20% aim). Returns the
+ * exact price in cents, rounded UP so contribution never dips
+ * below the desired level. Throws when the percentages leave no
+ * room in the price.
+ */
+export function priceForContribution(inputs: {
+  landedCostCents: number;
+  fixedFeesCents?: number;
+  paymentFeeRate?: number;
+  adAllocationRate?: number;
+  expectedRefundRate?: number;
+  desiredContributionPercent: number;
+}): number {
+  const landed = Math.max(0, Math.round(inputs.landedCostCents));
+  const fixed = Math.max(0, Math.round(inputs.fixedFeesCents ?? 0));
+  const kept =
+    1 -
+    (inputs.paymentFeeRate ?? DEFAULT_PAYMENT_FEE_RATE) -
+    (inputs.adAllocationRate ?? DEFAULT_AD_ALLOCATION_RATE) -
+    (inputs.expectedRefundRate ?? DEFAULT_REFUND_RATE) -
+    inputs.desiredContributionPercent / 100;
+  if (kept <= 0) {
+    throw new Error(
+      "payment% + ad% + returns% + desired contribution% must be below 100% of the price",
+    );
+  }
+  return Math.ceil((landed + fixed) / kept);
+}

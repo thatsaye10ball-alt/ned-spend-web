@@ -87,3 +87,37 @@ Audited with free accounts, outreach sent: CJdropshipping (best so
 far — US warehouse, ~50% margin candidates), TopDawg, Wholesale2B,
 Doba, Printful (merch). Alibaba pending. Spocket skipped (no free
 tier / no custom-store API). Details in `SUPPLIER_PLATFORMS.md`.
+
+## Blueprint part 2 — pilot, margins, product score (2026-12-11)
+
+Launch is a **curated store**: ~40 pilot products, allocated
+Home & Kitchen 14, Pet Supplies 10, Car Accessories 8,
+Sports & Fitness 3, Accessories 2, Electronics 1, Clothing 1,
+Beauty 1, Toys & Games 0 (`PILOT_ALLOCATION` in
+`lib/supplier-candidates.ts`).
+
+Gross-margin targets by category (default in parentheses):
+Home/Pet/Car/Toys/Sports 40–50% (45), Clothing/Accessories/
+Beauty 45–55% (50), Electronics 25–40% (35). Contribution margin
+after payment fees, ads and returns should aim for 15–20% of
+price. The user floor stays **35% minimum** — nothing prices
+below it without explicit approval (`CATEGORY_MARGIN_TARGETS`,
+`CONTRIBUTION_AIM` in `lib/smart-pricing.ts`).
+
+Pricing formula:
+`P = (landed cost + fixed fees) / (1 − payment% − ad% − returns% − desired contribution%)`
+(`priceForContribution` in `lib/smart-pricing.ts`).
+
+Product score /100 (`scoreProduct` in
+`lib/supplier-candidates.ts`): demand 20, profit 20, supplier 15,
+delivery 15, quality 10, competition 10, photo 5,
+return/compliance 5. **80+ launch, 65–79 review, <65 reject.**
+A critical issue (safety/compliance, no photo or resale
+permission, supplier cannot fulfill) overrides the score and
+rejects regardless of total.
+
+Catalog display note: `product_availability` reads 0 when
+supplier feeds go stale (24h default), not only when stock is
+empty. The storefront treats a live 0 as stock *unconfirmed* —
+products stay listed as "Availability checking", counts match the
+catalog, and checkout/order paths still require confirmed stock.

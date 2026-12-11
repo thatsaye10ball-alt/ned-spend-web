@@ -45,8 +45,12 @@
 // hard-coded product lists:
 //   Deals = products with a compare-at price above the selling price
 //     (discount of at least 1%).
-//   Out-of-stock products (availableStock === 0) are excluded from the
-//     shopping sections and show as unavailable on their detail page.
+//   Confirmed out-of-stock products are excluded from the shopping
+//     sections. Live products whose stock is merely UNCONFIRMED
+//     (product_availability reads 0 when supplier feeds go stale,
+//     24h default) stay visible labelled "Availability checking" —
+//     hiding them zeroed every section/count on 2026-12-11 while
+//     the catalog still held 6 active products.
 //   Best Sellers: there is NO sales data yet, so this is NOT a sales
 //     ranking. It is labelled as such and sorted deterministically by
 //     available stock, highest first. Real best-seller ranking needs
@@ -79,8 +83,11 @@ function discountPercent(p: Product): number {
   if (p.oldPrice <= p.price) return 0;
   return Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100);
 }
-function isInStock(p: Product): boolean {
-  return p.availableStock === undefined || p.availableStock > 0;
+function isDisplayable(p: Product): boolean {
+  // Exclude only confirmed-empty stock. Unconfirmed stock
+  // (stockConfirmed === false, availableStock undefined) displays
+  // with an "Availability checking" badge — honest, not hidden.
+  return !(p.stockConfirmed && (p.availableStock ?? 0) <= 0);
 }
 
 export default function Home({ initialProducts, liveCatalog }: { initialProducts: Product[]; liveCatalog: boolean }) {
@@ -135,23 +142,24 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       return matchesQuery(haystack, query);
     });
   }, [category, query, products, priceBand, sort]);
-  const inStockProducts = useMemo(() => products.filter(isInStock), [products]);
-  const deals = useMemo(() => inStockProducts.filter((p) => discountPercent(p) >= 1).sort((a, b) => discountPercent(b) - discountPercent(a) || a.price - b.price), [inStockProducts]);
+  const visibleProducts = useMemo(() => products.filter(isDisplayable), [products]);
+  const hasUnconfirmedStock = visibleProducts.some((p) => p.stockConfirmed === false);
+  const deals = useMemo(() => visibleProducts.filter((p) => discountPercent(p) >= 1).sort((a, b) => discountPercent(b) - discountPercent(a) || a.price - b.price), [visibleProducts]);
   // Real catalog numbers only: biggest genuine saving + price range.
   const biggestSaving = deals.reduce((m, p) => Math.max(m, p.oldPrice - p.price), 0);
-  const priceRange = inStockProducts.length
-    ? { min: Math.min(...inStockProducts.map((p) => p.price)), max: Math.max(...inStockProducts.map((p) => p.price)) }
+  const priceRange = visibleProducts.length
+    ? { min: Math.min(...visibleProducts.map((p) => p.price)), max: Math.max(...visibleProducts.map((p) => p.price)) }
     : null;
   // No sales data yet — labelled on the page, sorted by stock (highest first).
-  const bestSellers = useMemo(() => [...inStockProducts].sort((a, b) => (b.availableStock ?? 0) - (a.availableStock ?? 0)), [inStockProducts]);
+  const bestSellers = useMemo(() => [...visibleProducts].sort((a, b) => (b.availableStock ?? 0) - (a.availableStock ?? 0)), [visibleProducts]);
   // No arrival dates yet — labelled on the page, reverse catalog order.
-  const newArrivals = useMemo(() => [...inStockProducts].reverse(), [inStockProducts]);
-  const departments = useMemo(() => DISPLAY_CATEGORIES.map((c) => ({ ...c, count: products.filter((p) => p.category === c.supabase && isInStock(p)).length })), [products]);
+  const newArrivals = useMemo(() => [...visibleProducts].reverse(), [visibleProducts]);
+  const departments = useMemo(() => DISPLAY_CATEGORIES.map((c) => ({ ...c, count: products.filter((p) => p.category === c.supabase && isDisplayable(p)).length })), [products]);
   const collections = useMemo(() => [
     { name: "Car & Travel", blurb: "Keep the car tidy on every trip.", category: "Car Accessories", slug: "car-accessories" },
     { name: "Pet Care", blurb: "Clean trips and a fur-free home.", category: "Pet Supplies", slug: "pet-supplies" },
     { name: "Home Storage", blurb: "Seasonal storage and closet resets.", category: "Home & Kitchen", slug: "home-kitchen" },
-  ].map((c) => ({ ...c, items: inStockProducts.filter((p) => p.category === c.category) })), [inStockProducts]);
+  ].map((c) => ({ ...c, items: visibleProducts.filter((p) => p.category === c.category) })), [visibleProducts]);
   const count = Object.values(cart).reduce((a, b) => a + b, 0);
   const subtotal = products.reduce((sum, p) => sum + p.price * (cart[p.id] || 0), 0);
   const add = (id: string) => setCart((c) => ({ ...c, [id]: Math.min(MAX_CART_QTY, (c[id] || 0) + 1) }));
@@ -176,9 +184,16 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
       deliveryDaysMin: p.deliveryDaysMin,
       deliveryDaysMax: p.deliveryDaysMax,
       status:
-        p.availableStock === undefined
-          ? null
-          : getInventoryStatus({ slug: p.id, availableStock: p.availableStock }),
+        p.stockConfirmed === false
+          ? {
+              status: "checking" as const,
+              label: "Availability checking",
+              detail:
+                "Supplier stock sync is stale — confirming availability before checkout.",
+            }
+          : p.availableStock === undefined
+            ? null
+            : getInventoryStatus({ slug: p.id, availableStock: p.availableStock }),
     };
     return (
       <ProductCard
@@ -286,14 +301,14 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <div className="relative z-[1]">
             <div className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[1.4px] text-[#4771b3]"><Sparkles size={15} /> NED SPEND COLLECTION</div>
             <h1 className="my-[18px] font-display text-[52px] font-extrabold leading-[1.08] tracking-[-2px] text-[#142a4c] max-[900px]:text-[43px] max-[640px]:text-[42px]">Discover More.<br /><em className="not-italic text-brand">Spend Less.</em></h1>
-            <p className="max-w-[440px] text-sm leading-relaxed text-[#5f6f85] max-[640px]:text-[13px]">Everyday finds and bundle deals from trusted suppliers, shipped direct to your door.{priceRange ? ` In stock now from $${priceRange.min.toFixed(2)} to $${priceRange.max.toFixed(2)}.` : ""}</p>
+            <p className="max-w-[440px] text-sm leading-relaxed text-[#5f6f85] max-[640px]:text-[13px]">Everyday finds and bundle deals from trusted suppliers, shipped direct to your door.{priceRange ? ` ${hasUnconfirmedStock ? "Catalog prices" : "In stock now"} from $${priceRange.min.toFixed(2)} to $${priceRange.max.toFixed(2)}.` : ""}</p>
             <Button className="mt-3" onClick={() => scrollTo("products")}>Shop the collection <ArrowRight size={18} /></Button>
             <div className="mt-[26px] flex gap-[23px] text-[11px] text-[#456184]"><span className="flex items-center gap-1.5"><ShieldCheck size={16} /> Secure shopping</span><span className="flex items-center gap-1.5"><Truck size={16} /> Order tracking</span></div>
             {/* Shopco-style stat row — real catalog numbers only, no
                 invented counts: products in stock, departments with
                 products, and live deals. */}
             <div className="mt-[26px] flex items-center gap-5 text-[#142a4c] max-[640px]:gap-3">
-              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{inStockProducts.length}</span><span className="mt-1 text-[11px] text-black/60">Products in stock</span></div>
+              <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{visibleProducts.length}</span><span className="mt-1 text-[11px] text-black/60">{hasUnconfirmedStock ? "Products in catalog" : "Products in stock"}</span></div>
               <div className="h-10 w-px bg-black/10" aria-hidden="true" />
               <div className="flex flex-col"><span className="font-display text-[26px] font-extrabold leading-none max-[640px]:text-[21px]">{departments.filter((d) => d.count > 0).length}</span><span className="mt-1 text-[11px] text-black/60">Departments</span></div>
               <div className="h-10 w-px bg-black/10" aria-hidden="true" />
@@ -439,7 +454,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
         <section className="mb-12" id="products">
           <SectionHeader eyebrow="The Ned Spend Edit" title="Find something you love" sub="Explore popular picks across our favorite categories." count={`${filtered.length} products`} />
           {!liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and checkout is not connected yet.</p>}
-          {liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.</p>}
+          {liveCatalog && <p className="mt-3.5 rounded-lg border border-[#f5d98a] bg-[#fff8e6] px-3.5 py-2.5 text-xs leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.{hasUnconfirmedStock ? " Supplier stock sync is stale, so availability is being confirmed — products stay listed, checkout stays off until stock and payments are verified." : ""}</p>}
           <div className="flex gap-2.5 overflow-auto py-[23px]">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs transition-all active:scale-[0.97] ${category === c.supabase ? "border-brand bg-brand font-bold text-white shadow-primary" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}>{"slug" in c ? <CategoryChip slug={c.slug} size={24} /> : <LayoutGrid size={15} />}{c.display}</button>)}</div>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {([

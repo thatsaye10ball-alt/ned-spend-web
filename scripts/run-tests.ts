@@ -18,6 +18,9 @@ import {
   adjustPriceOnCostChange,
   buildPriceHistoryRecord,
   cartSubtotalCents,
+  categoryMarginTarget,
+  priceForContribution,
+  CONTRIBUTION_AIM,
 } from "../lib/smart-pricing";
 import { buildOrder, buildOrderEvents } from "../lib/order-engine";
 import { importFeed, parseCsv } from "../lib/feed-import";
@@ -82,6 +85,9 @@ import {
   buildImportReviewQueue,
   supplierCanReceiveOrders,
   nextSupplierStatus,
+  scoreProduct,
+  PILOT_ALLOCATION,
+  PILOT_TOTAL,
   type SupplierCandidate,
 } from "../lib/supplier-candidates";
 import {
@@ -911,6 +917,7 @@ test("live row maps to storefront product (server render, no client swap)", () =
   assert.strictEqual(p.oldPrice, 59.99);
   assert.strictEqual(p.category, "Car Accessories");
   assert.strictEqual(p.availableStock, 324);
+  assert.strictEqual(p.stockConfirmed, true);
   assert.strictEqual(p.emoji, "🚗");
 });
 
@@ -925,6 +932,27 @@ test("live row without compare-at or stock still maps (no crash)", () => {
   });
   assert.strictEqual(p.oldPrice, 10);
   assert.strictEqual(p.availableStock, undefined);
+  assert.strictEqual(p.stockConfirmed, false);
+});
+
+test("live row with 0 availability is unconfirmed, not out of stock", () => {
+  // Regression 2026-12-11: product_availability reads 0 when supplier
+  // feeds go stale (>24h), which zeroed every homepage section while
+  // 6 active products existed. 0 must map to unconfirmed stock so
+  // the product stays visible as "Availability checking".
+  const p = mapLiveRowToProduct({
+    id: "prod-3",
+    name: "Trunk Command Kit",
+    slug: "trunk-command-kit",
+    price_cents: 4499,
+    compare_at_price_cents: 4799,
+    categories: { name: "Car Accessories" },
+    available_stock: 0,
+  });
+  assert.strictEqual(p.availableStock, undefined);
+  assert.strictEqual(p.stockConfirmed, false);
+  assert.strictEqual(p.price, 44.99);
+  assert.strictEqual(p.oldPrice, 47.99);
 });
 
 test("cart quantities clamp at 99 and reject bad values", () => {
@@ -1115,6 +1143,50 @@ test("supplier lifecycle: only approved + permissions can receive orders", () =>
   assert.strictEqual(supplierCanReceiveOrders({ ...base, status: "approved", imagePermission: "pending" }), false);
   assert.strictEqual(nextSupplierStatus("contacted"), "under_review");
   assert.strictEqual(nextSupplierStatus("approved"), null);
+});
+
+test("blueprint part 2: category margin targets and contribution aim", () => {
+  assert.deepStrictEqual(categoryMarginTarget("Home & Kitchen"), { minPercent: 40, maxPercent: 50, defaultPercent: 45 });
+  assert.strictEqual(categoryMarginTarget("Pet Supplies").defaultPercent, 45);
+  assert.strictEqual(categoryMarginTarget("Car Accessories").defaultPercent, 45);
+  assert.strictEqual(categoryMarginTarget("Clothing").defaultPercent, 50);
+  assert.strictEqual(categoryMarginTarget("Beauty & Personal Care").defaultPercent, 50);
+  assert.deepStrictEqual(categoryMarginTarget("Electronics & Accessories"), { minPercent: 25, maxPercent: 40, defaultPercent: 35 });
+  assert.deepStrictEqual(CONTRIBUTION_AIM, { minPercent: 15, maxPercent: 20 });
+});
+
+test("blueprint part 2: pricing formula P=(landed+fixed)/(1-fees-ads-returns-contribution)", () => {
+  // landed $20 + fixed $1, payment 2.9%, ad 5%, returns 2%, contribution 17.5%
+  const price = priceForContribution({ landedCostCents: 2000, fixedFeesCents: 100, desiredContributionPercent: 17.5 });
+  const kept = 1 - 0.029 - 0.05 - 0.02 - 0.175;
+  assert.strictEqual(price, Math.ceil(2100 / kept));
+  const contribution = (price - 2100 - price * (0.029 + 0.05 + 0.02)) / price * 100;
+  assert.ok(contribution >= 17.5, `contribution ${contribution}`);
+  assert.throws(() => priceForContribution({ landedCostCents: 2000, desiredContributionPercent: 95 }));
+});
+
+test("blueprint part 2: pilot allocation sums to 40, Toys 0", () => {
+  assert.strictEqual(PILOT_TOTAL, 40);
+  assert.strictEqual(PILOT_ALLOCATION["Home & Kitchen"], 14);
+  assert.strictEqual(PILOT_ALLOCATION["Pet Supplies"], 10);
+  assert.strictEqual(PILOT_ALLOCATION["Car Accessories"], 8);
+  assert.strictEqual(PILOT_ALLOCATION["Toys & Games"], 0);
+});
+
+test("blueprint part 2: product score 80+ launch, 65-79 review, <65 reject, critical overrides", () => {
+  const strong = scoreProduct({ demand: 18, profit: 18, supplier: 13, delivery: 13, quality: 8, competition: 7, photo: 5, returnCompliance: 4 });
+  assert.strictEqual(strong.total, 86);
+  assert.strictEqual(strong.verdict, "launch");
+  const mid = scoreProduct({ demand: 14, profit: 14, supplier: 10, delivery: 10, quality: 7, competition: 6, photo: 4, returnCompliance: 4 });
+  assert.strictEqual(mid.total, 69);
+  assert.strictEqual(mid.verdict, "review");
+  const weak = scoreProduct({ demand: 8, profit: 8, supplier: 6, delivery: 6, quality: 4, competition: 4, photo: 2, returnCompliance: 2 });
+  assert.strictEqual(weak.verdict, "reject");
+  const critical = scoreProduct({ demand: 20, profit: 20, supplier: 15, delivery: 15, quality: 10, competition: 10, photo: 5, returnCompliance: 5, criticalIssue: "no photo permission" });
+  assert.strictEqual(critical.total, 100);
+  assert.strictEqual(critical.verdict, "reject");
+  const clamped = scoreProduct({ demand: 99, profit: 20, supplier: 15, delivery: 15, quality: 10, competition: 10, photo: 5, returnCompliance: 5 });
+  assert.strictEqual(clamped.total, 100);
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

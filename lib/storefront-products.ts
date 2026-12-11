@@ -24,6 +24,20 @@ export type Product = {
   tone: string;
   blurb?: string;
   availableStock?: number;
+  /**
+   * True only when availableStock comes from a fresh supplier sync.
+   * The product_availability view returns 0 both for genuinely empty
+   * stock AND when every supplier feed is stale (sync older than the
+   * supplier's max age, 24h by default) — it cannot distinguish the
+   * two. So a live 0 is "stock unconfirmed", never proof of empty:
+   * the product stays in the catalog labelled "Availability
+   * checking" instead of vanishing from every homepage section
+   * (the 2026-12-11 zero-count bug: seed sync aged past 24h, all 6
+   * live products read 0, homepage showed 0/0/0 while the shop grid
+   * still listed 6). Checkout/order paths still require confirmed
+   * stock; display does not invent it.
+   */
+  stockConfirmed?: boolean;
   deliveryDaysMin?: number;
   deliveryDaysMax?: number;
 };
@@ -39,6 +53,7 @@ export const seedProducts: Product[] = SEED_PRODUCTS.map((p) => ({
   tone: p.tone,
   blurb: p.blurb,
   availableStock: p.availableStock,
+  stockConfirmed: true,
   deliveryDaysMin: p.deliveryDaysMin,
   deliveryDaysMax: p.deliveryDaysMax,
 }));
@@ -100,6 +115,14 @@ export function mapLiveRowToProduct(r: LiveProductRow): Product {
     oldPrice: (r.compare_at_price_cents ?? r.price_cents) / 100,
     emoji: emojiForCategory[category] ?? "🛍️",
     tone: toneForCategory[category] ?? "blue",
-    availableStock: r.available_stock,
+    // Only a positive fresh-sync figure is confirmed stock. 0 or
+    // missing means unconfirmed (stale feed or genuinely empty —
+    // the view cannot tell), so expose no stock number at all.
+    availableStock:
+      r.available_stock !== undefined && r.available_stock > 0
+        ? r.available_stock
+        : undefined,
+    stockConfirmed:
+      r.available_stock !== undefined && r.available_stock > 0,
   };
 }

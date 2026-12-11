@@ -278,3 +278,90 @@ export function buildImportReviewQueue(candidates: SupplierCandidate[]): {
   }
   return queue;
 }
+
+// ---------------------------------------------------------------------------
+// Blueprint part 2 (2026-12-11): curated pilot allocation + product
+// score. Launch is a curated store of ~40 pilot products, not
+// thousands of random listings.
+// ---------------------------------------------------------------------------
+
+/** Pilot catalog allocation by department (sums to 40). */
+export const PILOT_ALLOCATION: Record<string, number> = {
+  "Home & Kitchen": 14,
+  "Pet Supplies": 10,
+  "Car Accessories": 8,
+  "Sports & Fitness": 3,
+  Accessories: 2,
+  Electronics: 1,
+  Clothing: 1,
+  Beauty: 1,
+  "Toys & Games": 0,
+};
+
+export const PILOT_TOTAL = Object.values(PILOT_ALLOCATION).reduce(
+  (a, b) => a + b,
+  0,
+);
+
+/**
+ * Product score /100. Each component is scored up to its cap;
+ * out-of-range inputs are clamped, never trusted as-is.
+ * 80+ launch, 65–79 review, <65 reject. A critical issue (safety,
+ * compliance, no photo/resale permission, supplier cannot fulfill)
+ * overrides the score and rejects regardless of total.
+ */
+export interface ProductScoreInputs {
+  demand: number; // /20
+  profit: number; // /20
+  supplier: number; // /15
+  delivery: number; // /15
+  quality: number; // /10
+  competition: number; // /10
+  photo: number; // /5
+  returnCompliance: number; // /5
+  criticalIssue?: string | null;
+}
+
+export interface ProductScore {
+  total: number; // /100
+  verdict: "launch" | "review" | "reject";
+  criticalIssue: string | null;
+  reasons: string[];
+}
+
+const SCORE_CAPS: [keyof Omit<ProductScoreInputs, "criticalIssue">, number][] = [
+  ["demand", 20],
+  ["profit", 20],
+  ["supplier", 15],
+  ["delivery", 15],
+  ["quality", 10],
+  ["competition", 10],
+  ["photo", 5],
+  ["returnCompliance", 5],
+];
+
+export function scoreProduct(inputs: ProductScoreInputs): ProductScore {
+  const reasons: string[] = [];
+  let total = 0;
+  for (const [key, cap] of SCORE_CAPS) {
+    const raw = inputs[key];
+    const clamped = Math.max(0, Math.min(cap, Number.isFinite(raw) ? raw : 0));
+    if (clamped !== raw) reasons.push(`${key} clamped to ${clamped}/${cap}`);
+    total += clamped;
+  }
+  total = Math.round(total);
+  const criticalIssue = inputs.criticalIssue?.trim() ? inputs.criticalIssue.trim() : null;
+  if (criticalIssue) {
+    reasons.push(`critical issue overrides score: ${criticalIssue}`);
+    return { total, verdict: "reject", criticalIssue, reasons };
+  }
+  const verdict = total >= 80 ? "launch" : total >= 65 ? "review" : "reject";
+  reasons.push(
+    verdict === "launch"
+      ? `score ${total}/100 — launch candidate`
+      : verdict === "review"
+        ? `score ${total}/100 — review before launch`
+        : `score ${total}/100 — below 65, reject`,
+  );
+  return { total, verdict, criticalIssue: null, reasons };
+}
