@@ -45,7 +45,7 @@ export function HomeHero({
             className="home-hero__image absolute inset-0 -z-10 size-full object-cover object-[70%_center] md:object-right"
           />
           {/* Readability wash on small screens where the products sit behind the copy */}
-          <div className="absolute inset-0 -z-10 bg-ploy-accent-primary/70 md:hidden" aria-hidden="true" />
+          <div className="absolute inset-0 -z-10 bg-ploy-accent-primary/85 md:hidden" aria-hidden="true" />
           <div className="flex min-h-96 flex-col justify-center px-6 pt-10 pb-28 md:min-h-128 md:px-12 md:pb-28 lg:min-h-144 lg:px-16">
             <h1 className="home-hero__title font-heading typography-heading max-w-xl text-5xl text-ploy-text-on-accent-primary md:text-6xl lg:text-7xl">
               {headline}

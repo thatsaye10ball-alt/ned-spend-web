@@ -81,7 +81,7 @@ function Newsletter() {
             type="email"
             required
             placeholder="you@example.com"
-            className="h-12 flex-1 rounded-input border-2 border-transparent bg-ploy-neutral-primary-s0 px-5 text-base text-ploy-text-primary outline-none focus:border-ploy-background-inverse"
+            className="h-12 min-h-12 w-full rounded-input sm:flex-1 border-2 border-transparent bg-ploy-neutral-primary-s0 px-5 text-base text-ploy-text-primary outline-none focus:border-ploy-background-inverse"
           />
           <Button type="submit" variant="navy" size="lg" disabled={status === "sending"}>
             {status === "sending" ? "Signing up" : "Sign up"}
