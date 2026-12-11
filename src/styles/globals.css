@@ -199,51 +199,53 @@
 /* ploy-theme-start */
 :root {
   /* ============================================
-     PLACEHOLDER THEME — TODO: Replace with workspace brand radius and colors (light mode)
+     NED SPEND theme (light mode)
+     Palette from the owner's design upload: blue #1769C2, navy #14243A,
+     light #F3F7FC, deal red #E62E04, savings green #12805C.
      ============================================ */
   /* Border radius */
-  --radius: 0.625rem;
-  --radius-button: 0.375rem;
-  --radius-card: 0.75rem;
-  --radius-input: 0.375rem;
+  --radius: 1rem;
+  --radius-button: 999px;
+  --radius-card: 1.25rem;
+  --radius-input: 999px;
 
   /* Font families */
-  --font-heading: system-ui, sans-serif, -apple-system;
-  --font-body: system-ui, sans-serif, -apple-system;
+  --font-heading: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-body: "Figtree Variable", system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
-  --font-eyebrow: system-ui, sans-serif, -apple-system;
-  --font-button: system-ui, sans-serif, -apple-system;
+  --font-eyebrow: "Figtree Variable", system-ui, sans-serif;
+  --font-button: "Figtree Variable", system-ui, sans-serif;
 
   /* Font sizes (type scale) */
   --font-size-9xl: 8rem;
   --font-size-8xl: 6rem;
-  --font-size-7xl: 4.5rem;
-  --font-size-6xl: 3.75rem;
+  --font-size-7xl: 4.75rem;
+  --font-size-6xl: 3.875rem;
   --font-size-5xl: 3rem;
   --font-size-4xl: 2.25rem;
-  --font-size-3xl: 1.875rem;
-  --font-size-2xl: 1.5rem;
-  --font-size-xl: 1.25rem;
-  --font-size-lg: 1.125rem;
-  --font-size-base: 1rem;
-  --font-size-sm: 0.875rem;
-  --font-size-xs: 0.75rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-2xl: 1.375rem;
+  --font-size-xl: 1.1875rem;
+  --font-size-lg: 1.0625rem;
+  --font-size-base: 0.9375rem;
+  --font-size-sm: 0.8125rem;
+  --font-size-xs: 0.71875rem;
 
   /* Typography role weights, letter-spacing, line-height */
-  --font-heading-weight: 500;
-  --font-heading-bold-weight: 700;
-  --font-heading-letter-spacing: -0.02em;
-  --font-heading-line-height: 1.2;
-  --font-body-weight: 400;
-  --font-body-bold-weight: 600;
+  --font-heading-weight: 750;
+  --font-heading-bold-weight: 800;
+  --font-heading-letter-spacing: -0.03em;
+  --font-heading-line-height: 1.05;
+  --font-body-weight: 450;
+  --font-body-bold-weight: 650;
   --font-body-letter-spacing: normal;
   --font-body-line-height: 1.5;
-  --font-button-weight: 500;
-  --font-button-letter-spacing: normal;
+  --font-button-weight: 700;
+  --font-button-letter-spacing: -0.005em;
   --font-button-line-height: 1;
 
   /* Shadows */
-  --ploy-shadow-color: var(--ploy-border-primary);
+  --ploy-shadow-color: oklch(0.258 0.047 256.6 / 12%);
 
   /* Borders */
   --border-width: 1px;
@@ -251,66 +253,38 @@
 
   /* Ploy theme colors (light mode) */
   --ploy-neutral-primary: oklch(1 0 0);
-  --ploy-neutral-secondary: oklch(0.97 0 0);
-  --ploy-neutral-inverse: oklch(0 0 0);
+  --ploy-neutral-secondary: oklch(0.975 0.008 253.9);
+  --ploy-neutral-inverse: oklch(0.258 0.047 256.6);
   --ploy-neutral-light: oklch(1 0 0);
-  --ploy-neutral-dark: oklch(0 0 0);
+  --ploy-neutral-dark: oklch(0.258 0.047 256.6);
   --ploy-neutral-primary-s0: white;
   --ploy-neutral-primary-s1: var(--ploy-neutral-primary);
   --ploy-neutral-primary-s2: var(--ploy-neutral-secondary);
-  --ploy-neutral-primary-s3: color-mix(
-    in oklch,
-    var(--ploy-neutral-primary) 95%,
-    var(--ploy-neutral-inverse)
-  );
-  --ploy-neutral-primary-s4: color-mix(
-    in oklch,
-    var(--ploy-neutral-primary) 88%,
-    var(--ploy-neutral-inverse)
-  );
-  --ploy-neutral-primary-s5: color-mix(
-    in oklch,
-    var(--ploy-neutral-primary) 76%,
-    var(--ploy-neutral-inverse)
-  );
-  --ploy-neutral-inverse-s0: black;
+  --ploy-neutral-primary-s3: oklch(0.955 0.012 253.9);
+  --ploy-neutral-primary-s4: oklch(0.935 0.017 252);
+  --ploy-neutral-primary-s5: oklch(0.905 0.02 250.4);
+  --ploy-neutral-inverse-s0: oklch(0.22 0.042 256.6);
   --ploy-neutral-inverse-s1: var(--ploy-neutral-inverse);
-  --ploy-neutral-inverse-s2: color-mix(
-    in oklch,
-    var(--ploy-neutral-inverse) 84%,
-    var(--ploy-neutral-primary)
-  );
-  --ploy-neutral-inverse-s3: color-mix(
-    in oklch,
-    var(--ploy-neutral-inverse) 66%,
-    var(--ploy-neutral-primary)
-  );
-  --ploy-neutral-inverse-s4: color-mix(
-    in oklch,
-    var(--ploy-neutral-inverse) 48%,
-    var(--ploy-neutral-primary)
-  );
-  --ploy-neutral-inverse-s5: color-mix(
-    in oklch,
-    var(--ploy-neutral-inverse) 30%,
-    var(--ploy-neutral-primary)
-  );
-  --ploy-accent-primary: oklch(0 0 0);
-  --ploy-accent-secondary: oklch(1 0 0);
-  --ploy-accent-tertiary: oklch(0 0 0);
+  --ploy-neutral-inverse-s2: oklch(0.3 0.05 256.6);
+  --ploy-neutral-inverse-s3: oklch(0.34 0.052 256.6);
+  --ploy-neutral-inverse-s4: oklch(0.39 0.05 256.6);
+  --ploy-neutral-inverse-s5: oklch(0.44 0.045 256.6);
+  --ploy-accent-primary: oklch(0.524 0.158 254.8);
+  --ploy-accent-secondary: oklch(0.599 0.222 32.5);
+  --ploy-accent-tertiary: oklch(0.533 0.108 164.3);
   --ploy-text-primary: var(--ploy-neutral-inverse);
-  --ploy-text-secondary: var(--ploy-neutral-inverse-700);
+  --ploy-text-secondary: oklch(0.522 0.037 254.2);
   --ploy-text-inverse: oklch(1 0 0);
-  --ploy-text-inverse-secondary: oklch(1 0 0 / 60%);
+  --ploy-text-inverse-secondary: oklch(0.86 0.04 254);
   --ploy-text-on-accent-primary: oklch(1 0 0);
   --ploy-text-on-accent-secondary: oklch(1 0 0);
-  --ploy-text-on-accent-tertiary: oklch(0 0 0);
-  --ploy-button-primary-background: var(--ploy-background-inverse);
-  --ploy-button-primary-text: var(--ploy-background-primary);
-  --ploy-button-primary-border: var(--ploy-text-primary);
+  --ploy-text-on-accent-tertiary: oklch(1 0 0);
+  --ploy-button-primary-background: var(--ploy-accent-primary);
+  --ploy-button-primary-text: oklch(1 0 0);
+  --ploy-button-primary-border: var(--ploy-accent-primary);
   --ploy-button-secondary-background: var(--ploy-background-primary);
-  --ploy-button-secondary-text: var(--ploy-background-inverse);
-  --ploy-button-secondary-border: var(--ploy-neutral-inverse-300);
+  --ploy-button-secondary-text: var(--ploy-neutral-inverse);
+  --ploy-button-secondary-border: var(--ploy-neutral-primary-s5);
   --ploy-background-primary: var(--ploy-neutral-primary-s1);
   --ploy-background-secondary: var(--ploy-neutral-secondary);
   --ploy-background-accent-primary: var(--ploy-accent-primary);
@@ -318,77 +292,73 @@
   --ploy-background-accent-tertiary: var(--ploy-accent-tertiary);
   --ploy-background-inverse: var(--ploy-neutral-inverse-s1);
   --ploy-border-primary: var(--ploy-neutral-primary-s5);
-  --ploy-border-inverse: color-mix(
-    in srgb,
-    var(--ploy-neutral-inverse-s0) 20%,
-    transparent
-  );
-  --ploy-input-background: var(--ploy-neutral-primary);
+  --ploy-border-inverse: oklch(1 0 0 / 14%);
+  --ploy-input-background: var(--ploy-neutral-primary-s2);
   --ploy-input-border: var(--ploy-neutral-primary-s5);
   --destructive: oklch(0.55 0.22 27);
   --border: var(--ploy-border-primary);
   --background: var(--ploy-background-primary);
   --foreground: var(--ploy-text-primary);
-  --card: var(--ploy-background-secondary);
+  --card: var(--ploy-background-primary);
   --card-foreground: var(--ploy-text-primary);
-  --popover: var(--ploy-background-secondary);
+  --popover: var(--ploy-background-primary);
   --popover-foreground: var(--ploy-text-primary);
-  --primary: var(--ploy-background-inverse);
-  --primary-foreground: var(--ploy-text-inverse);
+  --primary: var(--ploy-accent-primary);
+  --primary-foreground: var(--ploy-text-on-accent-primary);
   --secondary: var(--ploy-background-secondary);
   --secondary-foreground: var(--ploy-text-primary);
   --muted: var(--ploy-background-secondary);
   --muted-foreground: var(--ploy-text-secondary);
-  --accent: var(--ploy-background-primary);
-  --accent-foreground: var(--ploy-text-inverse);
+  --accent: var(--ploy-background-secondary);
+  --accent-foreground: var(--ploy-text-primary);
   --input: var(--ploy-input-border);
-  --ring: var(--ploy-border-inverse);
+  --ring: var(--ploy-accent-primary);
 
   /* Color scales (50-950) */
-  --ploy-neutral-primary-50: oklch(1 0 0);
-  --ploy-neutral-primary-100: oklch(0.964 0 0.2);
-  --ploy-neutral-primary-200: oklch(0.911 0 0.4);
-  --ploy-neutral-primary-300: oklch(0.849 0 0.6);
-  --ploy-neutral-primary-400: oklch(0.781 0 0.8);
-  --ploy-neutral-primary-500: oklch(0.708 0 1);
-  --ploy-neutral-primary-600: oklch(0.629 0 1.2);
-  --ploy-neutral-primary-700: oklch(0.547 0 1.4);
-  --ploy-neutral-primary-800: oklch(0.461 0 1.6);
-  --ploy-neutral-primary-900: oklch(0.372 0 1.8);
-  --ploy-neutral-primary-950: oklch(0.28 0 2);
-  --ploy-neutral-inverse-50: oklch(0.98 0 352);
-  --ploy-neutral-inverse-100: oklch(0.941 0 352.8);
-  --ploy-neutral-inverse-200: oklch(0.877 0 353.6);
-  --ploy-neutral-inverse-300: oklch(0.798 0 354.4);
-  --ploy-neutral-inverse-400: oklch(0.708 0 355.2);
-  --ploy-neutral-inverse-500: oklch(0.609 0 356);
-  --ploy-neutral-inverse-600: oklch(0.501 0 356.8);
-  --ploy-neutral-inverse-700: oklch(0.385 0 357.6);
-  --ploy-neutral-inverse-800: oklch(0.263 0 358.4);
-  --ploy-neutral-inverse-900: oklch(0.134 0 359.2);
-  --ploy-neutral-inverse-950: oklch(0 0 0);
-  --ploy-accent-primary-50: oklch(0.98 0 352);
-  --ploy-accent-primary-100: oklch(0.941 0 352.8);
-  --ploy-accent-primary-200: oklch(0.877 0 353.6);
-  --ploy-accent-primary-300: oklch(0.798 0 354.4);
-  --ploy-accent-primary-400: oklch(0.708 0 355.2);
-  --ploy-accent-primary-500: oklch(0.609 0 356);
-  --ploy-accent-primary-600: oklch(0.501 0 356.8);
-  --ploy-accent-primary-700: oklch(0.385 0 357.6);
-  --ploy-accent-primary-800: oklch(0.263 0 358.4);
-  --ploy-accent-primary-900: oklch(0.134 0 359.2);
-  --ploy-accent-primary-950: oklch(0 0 0);
-  --ploy-accent-secondary-50: oklch(1 0 0);
-  --ploy-accent-secondary-100: oklch(0.964 0 0.2);
-  --ploy-accent-secondary-200: oklch(0.911 0 0.4);
-  --ploy-accent-secondary-300: oklch(0.849 0 0.6);
-  --ploy-accent-secondary-400: oklch(0.781 0 0.8);
-  --ploy-accent-secondary-500: oklch(0.708 0 1);
-  --ploy-accent-secondary-600: oklch(0.629 0 1.2);
-  --ploy-accent-secondary-700: oklch(0.547 0 1.4);
-  --ploy-accent-secondary-800: oklch(0.461 0 1.6);
-  --ploy-accent-secondary-900: oklch(0.372 0 1.8);
-  --ploy-accent-secondary-950: oklch(0.28 0 2);
+  --ploy-neutral-primary-50: oklch(0.975 0.009 254.2);
+  --ploy-neutral-primary-100: oklch(0.94 0.009 254.2);
+  --ploy-neutral-primary-200: oklch(0.88 0.02 254.2);
+  --ploy-neutral-primary-300: oklch(0.8 0.037 254.2);
+  --ploy-neutral-primary-400: oklch(0.7 0.037 254.2);
+  --ploy-neutral-primary-500: oklch(0.6 0.037 254.2);
+  --ploy-neutral-primary-600: oklch(0.51 0.037 254.2);
+  --ploy-neutral-primary-700: oklch(0.43 0.037 254.2);
+  --ploy-neutral-primary-800: oklch(0.36 0.037 254.2);
+  --ploy-neutral-primary-900: oklch(0.29 0.03 254.2);
+  --ploy-neutral-primary-950: oklch(0.22 0.03 254.2);
+  --ploy-neutral-inverse-50: oklch(0.975 0.012 256.6);
+  --ploy-neutral-inverse-100: oklch(0.94 0.012 256.6);
+  --ploy-neutral-inverse-200: oklch(0.88 0.026 256.6);
+  --ploy-neutral-inverse-300: oklch(0.8 0.047 256.6);
+  --ploy-neutral-inverse-400: oklch(0.7 0.047 256.6);
+  --ploy-neutral-inverse-500: oklch(0.6 0.047 256.6);
+  --ploy-neutral-inverse-600: oklch(0.51 0.047 256.6);
+  --ploy-neutral-inverse-700: oklch(0.43 0.047 256.6);
+  --ploy-neutral-inverse-800: oklch(0.36 0.047 256.6);
+  --ploy-neutral-inverse-900: oklch(0.29 0.038 256.6);
+  --ploy-neutral-inverse-950: oklch(0.22 0.038 256.6);
+  --ploy-accent-primary-50: oklch(0.975 0.015 254.8);
+  --ploy-accent-primary-100: oklch(0.94 0.035 254.8);
+  --ploy-accent-primary-200: oklch(0.88 0.07 254.8);
+  --ploy-accent-primary-300: oklch(0.8 0.11 254.8);
+  --ploy-accent-primary-400: oklch(0.7 0.15 254.8);
+  --ploy-accent-primary-500: oklch(0.6 0.158 254.8);
+  --ploy-accent-primary-600: oklch(0.524 0.158 254.8);
+  --ploy-accent-primary-700: oklch(0.45 0.145 254.8);
+  --ploy-accent-primary-800: oklch(0.38 0.125 254.8);
+  --ploy-accent-primary-900: oklch(0.3 0.1 254.8);
+  --ploy-accent-primary-950: oklch(0.22 0.07 254.8);
+  --ploy-accent-secondary-50: oklch(0.975 0.015 32.5);
+  --ploy-accent-secondary-100: oklch(0.94 0.04 32.5);
+  --ploy-accent-secondary-200: oklch(0.88 0.08 32.5);
+  --ploy-accent-secondary-300: oklch(0.8 0.13 32.5);
+  --ploy-accent-secondary-400: oklch(0.7 0.19 32.5);
+  --ploy-accent-secondary-500: oklch(0.599 0.222 32.5);
+  --ploy-accent-secondary-600: oklch(0.53 0.2 32.5);
+  --ploy-accent-secondary-700: oklch(0.45 0.17 32.5);
+  --ploy-accent-secondary-800: oklch(0.38 0.14 32.5);
+  --ploy-accent-secondary-900: oklch(0.3 0.11 32.5);
+  --ploy-accent-secondary-950: oklch(0.22 0.08 32.5);
 }
 
 .dark {
