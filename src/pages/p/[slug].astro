@@ -1,0 +1,20 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { ProductPage } from "@/components/pages/product/page";
+import { getProduct, products } from "@/lib/catalog";
+
+export const prerender = true;
+
+/** Sample product for the Pages Manager preview. */
+export const ployPreviewParams = { slug: "cabin-clean-organize-kit" };
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const product = getProduct(Astro.params.slug ?? "") ?? products[0];
+---
+
+<Layout title={`${product.name} | NED SPEND`} description={product.blurb} image={product.image} imageAlt={product.name}>
+  <ProductPage client:load slug={product.slug} />
+</Layout>
