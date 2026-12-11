@@ -34,8 +34,34 @@ export default function AddToCartButton({
     setTimeout(() => setNotice(""), 3000);
   };
 
+  const packs = [1, 2, 3];
   return (
     <div>
+      {/* Quantity / bundle selector — same honest unit price at every
+          pack size; no invented bundle discount. */}
+      <div className="mb-3 grid grid-cols-3 gap-2" role="radiogroup" aria-label="Pack size">
+        {packs.map((n) => (
+          <button
+            key={n}
+            type="button"
+            role="radio"
+            aria-checked={qty === n}
+            onClick={() => setQty(n)}
+            className={`rounded-[12px] border px-3 py-2.5 text-left transition-all active:scale-[0.98] ${
+              qty === n
+                ? "border-brand bg-brand-pale shadow-[0_0_0_1px_#1769C2]"
+                : "border-brand-line bg-white hover:border-[#8ab3f5]"
+            }`}
+          >
+            <span className="block text-[12px] font-extrabold text-[#142a4c]">
+              {n === 1 ? "Single" : `${n}-pack`}
+            </span>
+            <span className="block text-[11px] tabular-nums text-muted">
+              ${(price * n).toFixed(2)} total · ${price.toFixed(2)} each
+            </span>
+          </button>
+        ))}
+      </div>
       <div className="quantity detail-qty">
         <span className="mr-1 text-xs font-bold text-[#456184]">Quantity</span>
         <button

@@ -14,12 +14,13 @@
 import { BrandLogo } from "../../../components/brand-logo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight } from "lucide-react";
+import { ShieldCheck, Truck, ArrowLeft, Check, RotateCcw, ChevronRight, Star, BadgeCheck } from "lucide-react";
 import { SEED_PRODUCTS, getSeedProduct } from "../../../lib/seed-products";
 import { getInventoryStatus } from "../../../lib/catalog";
 import { discountPercent } from "../../../lib/product-display";
 import AddToCartButton from "./AddToCartButton";
 import StickyAddToCart from "./StickyAddToCart";
+import WishlistButton from "./WishlistButton";
 import { ProductGallery } from "../../../components/product-gallery";
 import { Button } from "../../../components/ui/button";
 import { StockBadge } from "../../../components/ui/stock-badge";
@@ -114,9 +115,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
             <p className="text-[13px] leading-relaxed text-muted">{product.blurb}</p>
             <div className="my-4 rounded-[14px] border border-[#dbe7fb] bg-brand-pale p-4">
               <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-                <strong className="text-[32px] font-extrabold tabular-nums tracking-[-0.5px] text-[#172b4a]">${product.price.toFixed(2)}</strong>
+                <span className="w-full text-[10px] font-extrabold uppercase tracking-[1.2px] text-muted">Selling price</span>
+                <strong className="text-[36px] font-extrabold tabular-nums tracking-[-0.5px] text-[#172b4a]">${product.price.toFixed(2)}</strong>
                 {product.compareAtPrice > product.price && (
-                  <del className="text-sm tabular-nums text-[#9ba5b2]">${product.compareAtPrice.toFixed(2)}</del>
+                  <span className="text-sm text-muted">Regular <del className="tabular-nums">${product.compareAtPrice.toFixed(2)}</del></span>
                 )}
                 {discount >= 1 && (
                   <span className="rounded-full bg-[#ff3333]/10 px-2.5 py-1 text-[11px] font-bold text-[#ff3333]">
@@ -130,6 +132,11 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
                   </span>
                 )}
               </div>
+              {discount >= 1 && (
+                <p className="m-0 mt-2 flex items-center gap-1.5 text-[11px] font-bold text-[#1d7a3a]">
+                  <BadgeCheck size={14} /> Verified discount — {discount}% below the regular price, calculated from the prices above.
+                </p>
+              )}
               <div className="mt-3 flex flex-col gap-2 text-xs text-[#456184]">
                 <span className="flex flex-wrap items-center gap-2">
                   <StockBadge info={status} />
@@ -150,7 +157,10 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
               </div>
             </div>
             {inStock ? (
-              <AddToCartButton slug={product.slug} name={product.name} price={product.price} />
+              <div className="grid grid-cols-[1fr_auto] items-start gap-2.5">
+                <AddToCartButton slug={product.slug} name={product.name} price={product.price} />
+                <WishlistButton slug={product.slug} name={product.name} />
+              </div>
             ) : (
               <Button className="mt-1 w-full" disabled>
                 Out of stock
@@ -176,6 +186,37 @@ export default function ProductDetailPage({ params }: { params: { slug: string }
           {product.flags?.map((flag) => (
             <FlagNote key={flag}>⚠ {flag}</FlagNote>
           ))}
+        </section>
+        <section className="mt-10">
+          <h2 className="my-2 font-display text-xl font-extrabold text-ink">Specifications</h2>
+          <dl className="mt-3 overflow-hidden rounded-[14px] border border-brand-line bg-white text-[13px]">
+            {[
+              ["Department", product.category],
+              ["SKU", product.slug],
+              ["What you get", `${product.contents.length} item${product.contents.length === 1 ? "" : "s"}: ${product.contents.join(", ")}`],
+              ["Options", "Pack size 1, 2 or 3 at the same unit price — no variants on this listing yet"],
+              ["Shipping estimate", `${product.deliveryDaysMin}–${product.deliveryDaysMax} days, shipped direct from the supplier (seed estimate, confirmed at listing)`],
+              ["Stock", inStock ? `${product.availableStock} available (seed figure, confirming with supplier)` : "Out of stock"],
+              ["Returns", "Request from your account order page; reviewed before any refund is marked complete"],
+            ].map(([k, v], i) => (
+              <div key={k} className={`grid grid-cols-[160px_1fr] gap-3 px-4 py-3 max-[640px]:grid-cols-[110px_1fr] ${i % 2 ? "bg-brand-pale/60" : ""}`}>
+                <dt className="font-extrabold text-[#25344c]">{k}</dt>
+                <dd className="m-0 text-muted">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <section className="mt-10">
+          <h2 className="my-2 font-display text-xl font-extrabold text-ink">Customer reviews</h2>
+          <div className="mt-3 rounded-[14px] border border-dashed border-[#c3d6f7] bg-brand-pale px-5 py-7 text-center">
+            <span className="inline-flex gap-1 text-[#c3d6f7]" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={20} />)}
+            </span>
+            <p className="m-0 mt-2 font-display text-[15px] font-extrabold text-[#142a4c]">No reviews yet</p>
+            <p className="mx-auto mb-0 mt-1 max-w-[440px] text-xs leading-relaxed text-muted">
+              Reviews appear here only from verified purchases. We never invent ratings, review counts or testimonials.
+            </p>
+          </div>
         </section>
         <section className="mt-10">
           <h2 className="my-2 font-display text-xl font-extrabold text-ink">Delivery &amp; returns</h2>

@@ -385,11 +385,12 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <SectionHeader title="Shop by Category" sub="Browse by department — counts are live from the catalog." />
           <div className="mt-3 grid grid-cols-4 gap-3 max-[640px]:grid-cols-4 max-[640px]:gap-2">
             {departments.map((d) => (
-              <Link key={d.display} className="group overflow-hidden rounded-[10px] border border-brand-line bg-white text-center no-underline transition-all hover:-translate-y-0.5 hover:border-[#b9d2f2] hover:shadow-[0_10px_24px_rgba(20,36,58,0.10)]" href={`/category/${d.slug}`}>
-                <CategoryArt slug={d.slug} className="h-28 w-full max-[640px]:h-16" />
-                <span className="block px-2 py-2">
-                  <b className="block truncate text-[12.5px] text-ink max-[640px]:text-[11px]">{d.display}</b>
-                  <small className="text-[10.5px] text-muted">{d.count === 0 ? "Coming soon" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
+              <Link key={d.display} className="group overflow-hidden rounded-[14px] border border-brand-line bg-white no-underline transition-all hover:-translate-y-0.5 hover:border-[#b9d2f2] hover:shadow-[0_14px_30px_rgba(20,36,58,0.14)]" href={`/category/${d.slug}`}>
+                <CategoryArt slug={d.slug} className="h-36 w-full max-[900px]:h-24 max-[640px]:h-16" />
+                <span className="block px-3 py-2.5 text-left max-[640px]:px-2">
+                  <b className="block truncate font-display text-[15px] font-extrabold text-ink max-[640px]:text-[11px]">{d.display}</b>
+                  <small className="block truncate text-[11.5px] text-muted max-[640px]:hidden">{d.subtitle}</small>
+                  <small className="text-[10.5px] font-bold text-brand-deep">{d.count === 0 ? "Coming soon" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
                 </span>
               </Link>
             ))}

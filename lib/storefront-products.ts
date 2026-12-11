@@ -62,14 +62,14 @@ export const seedProducts: Product[] = SEED_PRODUCTS.map((p) => ({
 // Car, Sports/Fitness, Accessories/Clothing, Electronics gadgets,
 // then Beauty and Toys.
 export const DISPLAY_CATEGORIES = [
-  { display: "Home & Kitchen", supabase: "Home & Kitchen", slug: "home-kitchen", emoji: "🏠" },
-  { display: "Pet Supplies", supabase: "Pet Supplies", slug: "pet-supplies", emoji: "🐾" },
-  { display: "Automotive", supabase: "Car Accessories", slug: "car-accessories", emoji: "🚗" },
-  { display: "Sports & Fitness", supabase: "Sports & Fitness", slug: "sports-fitness", emoji: "🏃" },
-  { display: "Fashion & Accessories", supabase: "Fashion & Accessories", slug: "fashion-accessories", emoji: "👟" },
-  { display: "Electronics Gadgets", supabase: "Electronics & Accessories", slug: "electronics-accessories", emoji: "🎧" },
-  { display: "Beauty", supabase: "Beauty & Personal Care", slug: "beauty-personal-care", emoji: "✨" },
-  { display: "Toys & Games", supabase: "Toys & Games", slug: "toys-games", emoji: "🧩" },
+  { display: "Home & Living", supabase: "Home & Kitchen", slug: "home-kitchen", subtitle: "Kitchen, storage, decor", emoji: "🏠" },
+  { display: "Pet Supplies", supabase: "Pet Supplies", slug: "pet-supplies", subtitle: "Pet accessories and essentials", emoji: "🐾" },
+  { display: "Car Accessories", supabase: "Car Accessories", slug: "car-accessories", subtitle: "Organizers, cleaning, convenience", emoji: "🚗" },
+  { display: "Sports & Fitness", supabase: "Sports & Fitness", slug: "sports-fitness", subtitle: "Training and outdoor gear", emoji: "🏃" },
+  { display: "Fashion", supabase: "Fashion & Accessories", slug: "fashion-accessories", subtitle: "Clothing, shoes, bags", emoji: "👟" },
+  { display: "Electronics", supabase: "Electronics & Accessories", slug: "electronics-accessories", subtitle: "Gadgets, accessories, audio", emoji: "🎧" },
+  { display: "Beauty", supabase: "Beauty & Personal Care", slug: "beauty-personal-care", subtitle: "Skincare, personal care", emoji: "✨" },
+  { display: "Toys & Games", supabase: "Toys & Games", slug: "toys-games", subtitle: "Games and fun finds", emoji: "🧩" },
 ] as const;
 
 export const SIDEBAR_CATEGORIES = [

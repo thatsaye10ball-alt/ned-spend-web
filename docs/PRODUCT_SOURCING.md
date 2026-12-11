@@ -62,3 +62,11 @@ customer experience. **We never see or touch a package.**
 
 Full evaluation: `SUPPLIER_PLATFORMS.md`. Direction:
 `BLUEPRINT.md`.
+
+## Automation flow (summary)
+
+Supplier catalog → NED SPEND product system (import / verify /
+margins / approve / publish) → customer order with payment
+confirmed → supplier receives order via API or approved
+integration → supplier ships direct → tracking syncs to customer.
+Full detail and database map: `BLUEPRINT.md`.

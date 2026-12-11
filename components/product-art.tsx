@@ -32,15 +32,17 @@ const SCENE_BY_KEY: Record<string, string> = {
 };
 
 const BACKDROP: Record<string, [string, string, string]> = {
-  // [top, bottom, accent]
-  car: ["#e8f1fd", "#cfe2fa", "#1769C2"],
-  pet: ["#fdf3e3", "#f7e3c2", "#c47a1a"],
-  home: ["#eef0fd", "#d9defa", "#5b5bd6"],
-  tech: ["#e6f4fd", "#c9e6f7", "#0b7ea8"],
-  fashion: ["#fdf0e6", "#f9ddc8", "#d96c2c"],
-  beauty: ["#fdeef4", "#f9d7e6", "#c2437e"],
-  sports: ["#e7f7ee", "#c9ecd9", "#1c8a54"],
-  toys: ["#fdf6e0", "#f7e7b8", "#c9920a"],
+  // [top, bottom, accent] — rich studio backdrops in the spirit of the
+  // reference category tiles: gadgets on blue, pet toys on yellow,
+  // colorful fitness gear, warm fashion flat-lay, cream beauty shelf.
+  car: ["#dcecfb", "#b9d6f5", "#1769C2"],
+  pet: ["#ffe45c", "#ffc21f", "#c47a1a"],
+  home: ["#f2f0e6", "#ddd6bf", "#5b5bd6"],
+  tech: ["#8ec9f7", "#2f8fe0", "#0b5ea8"],
+  fashion: ["#f7e8d8", "#e3c39c", "#d96c2c"],
+  beauty: ["#fdf3e7", "#f0d7bd", "#c2437e"],
+  sports: ["#ffe9a8", "#ffb84d", "#1c8a54"],
+  toys: ["#ffe9f3", "#f9c6dd", "#c9920a"],
   bag: ["#e8f1fd", "#d3e4fa", "#1769C2"],
 };
 
@@ -245,6 +247,110 @@ function Scene({ scene, accent }: { scene: string; accent: string }) {
   }
 }
 
+/** Layered foreground props so tiles read as rich studio scenes. */
+function Extras({ scene, accent }: { scene: string; accent: string }) {
+  switch (scene) {
+    case "tech":
+      return (
+        <g>
+          <rect x="322" y="66" width="46" height="92" rx="10" fill={NAVY} transform="rotate(8 345 112)" />
+          <rect x="330" y="78" width="30" height="62" rx="5" fill={SKY} transform="rotate(8 345 112)" />
+          <rect x="30" y="86" width="40" height="66" rx="12" fill={WHITE} stroke={NAVY} strokeWidth="4" />
+          <circle cx="50" cy="108" r="10" fill="none" stroke={accent} strokeWidth="4" />
+          <circle cx="50" cy="132" r="6" fill={accent} />
+          <path d="M64 250 q14 -16 30 -6" fill="none" stroke={WHITE} strokeWidth="5" strokeLinecap="round" />
+          <rect x="92" y="240" width="18" height="26" rx="5" fill={WHITE} stroke={NAVY} strokeWidth="3" />
+        </g>
+      );
+    case "pet":
+      return (
+        <g>
+          <circle cx="56" cy="84" r="24" fill="#ff5d5d" stroke={NAVY} strokeWidth="4" />
+          <path d="M36 72 Q56 88 76 72 M38 98 Q56 84 74 98" fill="none" stroke={WHITE} strokeWidth="4" />
+          <g transform="rotate(-24 336 84)" fill={WHITE} stroke={NAVY} strokeWidth="4">
+            <rect x="308" y="76" width="56" height="16" rx="8" />
+            <circle cx="308" cy="76" r="11" /><circle cx="308" cy="92" r="11" />
+            <circle cx="364" cy="76" r="11" /><circle cx="364" cy="92" r="11" />
+          </g>
+          <circle cx="352" cy="168" r="17" fill="none" stroke="#1c8a54" strokeWidth="9" />
+          <path d="M40 176 q22 14 44 0" fill="none" stroke="#c2437e" strokeWidth="8" strokeLinecap="round" strokeDasharray="2 12" />
+          <circle cx="66" cy="262" r="7" fill="#8a5a2b" /><circle cx="86" cy="270" r="6" fill="#a06a35" /><circle cx="330" cy="266" r="7" fill="#8a5a2b" />
+        </g>
+      );
+    case "home":
+      return (
+        <g>
+          <rect x="34" y="150" width="46" height="64" rx="8" fill={WHITE} stroke={NAVY} strokeWidth="4" />
+          <rect x="42" y="136" width="30" height="16" rx="5" fill="#b07a45" stroke={NAVY} strokeWidth="3" />
+          <circle cx="57" cy="178" r="12" fill="#e8b04b" /><circle cx="57" cy="200" r="9" fill="#d98e32" />
+          <path d="M322 214 h44 l-6 52 h-32 Z" fill={SKY} stroke={NAVY} strokeWidth="4" strokeLinejoin="round" />
+          <path d="M330 214 q14 -22 28 0" fill="none" stroke={NAVY} strokeWidth="4" />
+          <rect x="316" y="96" width="52" height="38" rx="7" fill="#ffd34d" stroke={NAVY} strokeWidth="3.5" />
+          <rect x="332" y="108" width="20" height="7" rx="3.5" fill={WHITE} />
+        </g>
+      );
+    case "fashion":
+      return (
+        <g>
+          <path d="M306 120 h58 l8 74 q1 12 -11 12 h-52 q-12 0 -11 -12 Z" fill="#8a5a2b" stroke={NAVY} strokeWidth="4" strokeLinejoin="round" />
+          <path d="M322 120 q13 -26 26 0" fill="none" stroke={NAVY} strokeWidth="6" />
+          <rect x="326" y="146" width="18" height="14" rx="3" fill="#ffd34d" stroke={NAVY} strokeWidth="3" />
+          <g stroke={NAVY} strokeWidth="4" fill={NAVY}>
+            <circle cx="58" cy="226" r="15" fillOpacity="0.85" /><circle cx="96" cy="226" r="15" fillOpacity="0.85" />
+            <path d="M73 226 h8 M43 220 L30 206 M111 220 l13 -14" fill="none" strokeLinecap="round" />
+          </g>
+          <circle cx="66" cy="84" r="20" fill={WHITE} stroke={NAVY} strokeWidth="4" />
+          <path d="M66 72 v12 l9 6" fill="none" stroke={accent} strokeWidth="4" strokeLinecap="round" />
+          <path d="M52 66 l-8 -14 M80 66 l8 -14" stroke="#8a5a2b" strokeWidth="7" strokeLinecap="round" />
+        </g>
+      );
+    case "beauty":
+      return (
+        <g>
+          <rect x="36" y="238" width="330" height="12" rx="6" fill="#d9b48c" />
+          <rect x="300" y="140" width="40" height="98" rx="10" fill="#2f6fd0" stroke={NAVY} strokeWidth="4" />
+          <rect x="310" y="118" width="20" height="24" rx="5" fill="#ffd34d" stroke={NAVY} strokeWidth="3" />
+          <rect x="308" y="168" width="24" height="34" rx="6" fill={WHITE} opacity="0.92" />
+          <rect x="46" y="168" width="34" height="70" rx="9" fill="#7fc8a9" stroke={NAVY} strokeWidth="4" />
+          <rect x="54" y="150" width="18" height="20" rx="5" fill={WHITE} stroke={NAVY} strokeWidth="3" />
+          <ellipse cx="262" cy="246" rx="34" ry="8" fill={NAVY} opacity="0.12" />
+        </g>
+      );
+    case "sports":
+      return (
+        <g>
+          <circle cx="58" cy="92" r="30" fill="#ff7a59" stroke={NAVY} strokeWidth="4" />
+          <path d="M32 78 Q58 96 84 78 M36 110 Q58 94 80 110" fill="none" stroke={WHITE} strokeWidth="4" />
+          <path d="M318 96 q30 34 0 68" fill="none" stroke="#c2437e" strokeWidth="11" strokeLinecap="round" />
+          <path d="M342 96 q30 34 0 68" fill="none" stroke="#5b5bd6" strokeWidth="11" strokeLinecap="round" />
+          <rect x="292" y="216" width="72" height="34" rx="9" fill="#2f8fe0" stroke={NAVY} strokeWidth="4" transform="rotate(-8 328 233)" />
+          <rect x="36" y="238" width="64" height="26" rx="8" fill="#c2437e" stroke={NAVY} strokeWidth="4" transform="rotate(6 68 251)" />
+        </g>
+      );
+    case "car":
+      return (
+        <g>
+          <rect x="316" y="84" width="42" height="72" rx="9" fill={NAVY} transform="rotate(10 337 120)" />
+          <rect x="324" y="96" width="26" height="44" rx="4" fill={SKY} transform="rotate(10 337 120)" />
+          <path d="M52 96 q26 -18 44 4 l-10 34 h-38 Z" fill={accent} stroke={NAVY} strokeWidth="4" strokeLinejoin="round" />
+          <rect x="58" y="128" width="30" height="12" rx="6" fill={WHITE} stroke={NAVY} strokeWidth="3" />
+        </g>
+      );
+    case "toys":
+      return (
+        <g>
+          <circle cx="58" cy="80" r="22" fill="#5ea3e8" stroke={NAVY} strokeWidth="4" />
+          <path d="M40 68 Q58 84 76 68" fill="none" stroke={WHITE} strokeWidth="4" />
+          <path d="M330 70 l6 16 17 2 -12 12 3 17 -14 -9 -15 9 3 -17 -12 -12 17 -2 Z" fill="#ffd34d" stroke={NAVY} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="316" y="150" width="48" height="48" rx="9" fill="#7fc8a9" stroke={NAVY} strokeWidth="4" transform="rotate(12 340 174)" />
+          <text x="340" y="184" textAnchor="middle" fontFamily="Manrope, Arial, sans-serif" fontSize="26" fontWeight="800" fill={WHITE} transform="rotate(12 340 174)">E</text>
+        </g>
+      );
+    default:
+      return null;
+  }
+}
+
 export function ProductArt({
   category,
   className = "",
@@ -277,6 +383,7 @@ export function ProductArt({
       <circle cx="52" cy="262" r="56" fill="#ffffff" opacity="0.3" />
       <ellipse cx="200" cy="272" rx="138" ry="16" fill={NAVY} opacity="0.14" />
       <Scene scene={scene} accent={accent} />
+      <Extras scene={scene} accent={accent} />
     </svg>
   );
 }

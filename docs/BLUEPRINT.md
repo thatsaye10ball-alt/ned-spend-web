@@ -121,3 +121,50 @@ supplier feeds go stale (24h default), not only when stock is
 empty. The storefront treats a live 0 as stock *unconfirmed* —
 products stay listed as "Availability checking", counts match the
 catalog, and checkout/order paths still require confirmed stock.
+
+## Database structure
+
+Supabase migrations 0001–0007 hold the records and relationships.
+Blueprint entity → where it lives:
+
+| Entity | Table(s) / status |
+| --- | --- |
+| Products | `products`, `product_images` (name, SKU, images, cost server-side, selling price) |
+| Categories | `categories` (department names; tile art is designed illustration) |
+| Suppliers | `suppliers`, `supplier_products`, `supplier_events` (company, contact, API/feed connection, terms) |
+| Inventory | `supplier_products` stock + `inventory_reservations`, `inventory_events` (stock, availability, supplier SKU, freshness) |
+| Customers | `profiles` (account, role, delivery details) |
+| Orders | `orders`, `order_events` (items, payment, shipping status) |
+| Order Items | `order_items` (individual products and quantities) |
+| Payments | `payment_events` (transaction references and status; Stripe not yet connected) |
+| Reviews | `reviews` (rating, verified purchase, comments — genuine only) |
+| Discounts | Compare-at pricing on `products` + `price_history`; coupon codes not built yet |
+| Sellers | `sellers` (future marketplace vendor profiles, Stage 3) |
+| Commissions | Not built yet — seller fees/payouts arrive with Stage 3 |
+| Returns | `returns` (reason, approval, refund status) |
+| Fulfillment | `supplier_orders`, `shipments`, `fulfillment_exceptions`, `import_jobs`, `audit_logs` |
+
+Supplier costs live server/admin-side only (migration 0003 locks
+them from public reads) and never reach shopper HTML.
+
+## Supplier automation flow
+
+The supplier connection layer is separate from the storefront
+design, so suppliers can be added without rebuilding the shop.
+Shown in the admin control center (`/admin/inventory`):
+
+1. **Supplier catalog** — product information, images, costs, stock.
+2. **NED SPEND product system** — import, verify photo/resale
+   permission, calculate margins (35% floor), approve, publish.
+3. **Customer places order** — payment confirmed and order recorded
+   first; no supplier order before payment.
+4. **Supplier receives order** — API or approved integration sends
+   it once (idempotent); failures go to the exception queue.
+5. **Tracking to customer** — supplier ships direct (we never touch
+   a package); tracking syncs to the customer account.
+
+Automatic supplier purchasing stays disabled until test orders,
+reconciliation and refund handling are proven. Base44 supports
+catalog imports and custom supplier API integrations, but provides
+no universal built-in supplier marketplace — actual suppliers must
+be chosen and connected individually, same as here.

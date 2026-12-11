@@ -25,6 +25,8 @@ import Link from "next/link";
 import {
   LayoutDashboard, Package, Users, ShoppingCart, RotateCcw, BarChart3,
   Settings, Boxes, TriangleAlert, CircleCheck, CreditCard, PlugZap,
+  ArrowLeftRight, MessageSquare, Warehouse, CircleHelp, DollarSign,
+  TrendingUp, Truck, Import, SlidersHorizontal, ArrowRight,
 } from "lucide-react";
 import { getSessionUser } from "../../../lib/supabase-server";
 import { SEED_PRODUCTS } from "../../../lib/seed-products";
@@ -68,32 +70,45 @@ function fmtDate(value: string | Date | null): string {
   });
 }
 
-function StatCard({ value, label, tone, icon }: { value: number; label: string; tone?: "warn" | "bad"; icon: React.ReactNode }) {
-  const color =
-    tone === "warn" ? "text-[#b3541e]" : tone === "bad" ? "text-[#b3261e]" : "text-ink";
-  const chip =
-    tone === "warn" ? "bg-[#fff4e0] text-[#b3541e]" : tone === "bad" ? "bg-[#fdecea] text-[#b3261e]" : "bg-brand-soft text-brand-deep";
+function DarkStat({ value, label, sub, icon }: { value: string; label: string; sub: string; icon: React.ReactNode }) {
   return (
-    <Card className="rounded-[10px]">
-      <CardContent className="flex items-center gap-3 p-4">
-        <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-full ${chip}`}>{icon}</span>
-        <span>
-          <b className={`block font-display text-[24px] font-extrabold leading-none ${color}`}>{value}</b>
-          <span className="mt-1 block text-[11px] text-muted">{label}</span>
-        </span>
-      </CardContent>
-    </Card>
+    <div className="rounded-[12px] border border-white/10 bg-[#12263f] p-4">
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-[11px] font-bold uppercase tracking-wide text-white/55">{label}</span>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-white/10 text-[#7db8f0]">{icon}</span>
+      </div>
+      <b className="mt-1 block font-display text-[26px] font-extrabold leading-none text-white">{value}</b>
+      <span className="mt-1.5 block text-[11px] leading-snug text-white/50">{sub}</span>
+    </div>
   );
 }
 
-const ADMIN_NAV = [
-  { label: "Dashboard", icon: LayoutDashboard, active: true },
-  { label: "Products", icon: Package },
-  { label: "Suppliers", icon: Users },
-  { label: "Orders", icon: ShoppingCart },
-  { label: "Returns & refunds", icon: RotateCcw },
-  { label: "Reports", icon: BarChart3 },
-  { label: "Settings", icon: Settings },
+const ADMIN_NAV: { group: string; items: { label: string; icon: typeof LayoutDashboard; active?: boolean }[] }[] = [
+  { group: "General", items: [
+    { label: "Overview", icon: LayoutDashboard, active: true },
+    { label: "Transactions", icon: ArrowLeftRight },
+    { label: "Messages", icon: MessageSquare },
+  ]},
+  { group: "Tools", items: [
+    { label: "Inventory", icon: Warehouse },
+    { label: "Orders", icon: ShoppingCart },
+    { label: "Analytics", icon: BarChart3 },
+    { label: "Products", icon: Package },
+    { label: "Suppliers", icon: Users },
+    { label: "Returns & refunds", icon: RotateCcw },
+  ]},
+  { group: "Support", items: [
+    { label: "Settings", icon: Settings },
+    { label: "Help", icon: CircleHelp },
+  ]},
+];
+
+const AUTOMATION_FLOW = [
+  { title: "Supplier catalog", sub: "Products, images, costs and stock from approved suppliers" },
+  { title: "NED SPEND product system", sub: "Import, verify permissions, calculate margins (35% floor), approve, publish" },
+  { title: "Customer places order", sub: "Payment confirmed first — no supplier order before payment" },
+  { title: "Supplier receives order", sub: "API or approved integration, idempotent, exception queue on failure" },
+  { title: "Tracking to customer", sub: "Supplier ships direct; tracking syncs to the customer account" },
 ];
 
 export default async function InventoryAdminPage() {
@@ -181,88 +196,172 @@ export default async function InventoryAdminPage() {
   const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
   return (
-    <PageShell backHref="/" eyebrow="NED SPEND · ADMIN" title="Inventory control">
+    <PageShell backHref="/" eyebrow="NED SPEND · ADMIN" title="Control center">
+      <div className="rounded-[18px] bg-[#0b1626] p-4 text-white shadow-[0_24px_60px_rgba(11,22,38,0.35)] max-[640px]:p-3">
       <div className="grid items-start gap-4 lg:grid-cols-[196px_minmax(0,1fr)]">
-        {/* Admin sidebar (reference dashboard layout). Sections other
-            than Dashboard are not built yet — shown disabled, never
-            as working links. */}
-        <aside className="overflow-hidden rounded-[10px] border border-brand-line bg-white max-lg:hidden" aria-label="Admin sections">
-          <p className="m-0 border-b border-brand-line px-3.5 py-3 text-[11px] font-extrabold uppercase tracking-wide text-muted">Admin</p>
-          <ul className="m-0 list-none p-1.5">
-            {ADMIN_NAV.map((item) => (
-              <li key={item.label}>
-                <span className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] ${item.active ? "bg-brand font-bold text-white" : "text-muted"}`} aria-current={item.active ? "page" : undefined} title={item.active ? undefined : "Not built yet"}>
-                  <item.icon size={16} /> {item.label}
-                  {!item.active && <small className="ml-auto text-[9px] font-bold uppercase tracking-wide text-[#b3bfcf]">Soon</small>}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <div className="border-t border-brand-line px-3.5 py-3 text-[11px] leading-relaxed text-muted">
-            Revenue is never shown as profit — sales, costs and contribution stay separate.
+        {/* Dark control-center sidebar (reference dashboard). Sections
+            other than Overview are not built yet — disabled "Soon",
+            never fake working links. */}
+        <aside className="rounded-[12px] border border-white/10 bg-[#0e1e36] p-2 max-lg:hidden" aria-label="Admin sections">
+          {ADMIN_NAV.map((g) => (
+            <div key={g.group} className="mb-2">
+              <p className="m-0 px-2.5 pb-1 pt-2 text-[10px] font-extrabold uppercase tracking-[1.2px] text-white/40">{g.group}</p>
+              <ul className="m-0 list-none p-0">
+                {g.items.map((item) => (
+                  <li key={item.label}>
+                    <span className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] ${item.active ? "bg-[#1769C2] font-bold text-white" : "text-white/60"}`} aria-current={item.active ? "page" : undefined} title={item.active ? undefined : "Not built yet"}>
+                      <item.icon size={16} /> {item.label}
+                      {!item.active && <small className="ml-auto text-[9px] font-bold uppercase tracking-wide text-white/35">Soon</small>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <div className="border-t border-white/10 px-2.5 py-3 text-[11px] leading-relaxed text-white/50">
+            Revenue is never shown as profit — sales, gross profit and contribution stay separate.
           </div>
         </aside>
         <div className="min-w-0">
-      <PageNote>
-        Seed data — no live supplier feeds are connected. Stock, delivery and
-        reliability figures are illustrative placeholders from Dec 2026
-        research, not live inventory. Supplier costs are single-unit
-        AliExpress/Alibaba prices before shipping and duty, not verified live
-        prices. When Supabase is connected, this page should read the
-        inventory_dashboard view from migration 0002 instead.
-      </PageNote>
-      <FlagNote>
-        Signed in as admin ({user.email ?? "admin"}). This page is gated
-        to the admin role — visitors and non-admins see a sign-in /
-        not-authorized page instead, and the seed costs below are never
-        rendered for them.
-      </FlagNote>
+      <p className="m-0 rounded-[10px] border border-[#ffd34d]/30 bg-[#ffd34d]/10 px-3 py-2 text-[12px] leading-relaxed text-[#ffe9a8]">
+        Seed data — no live supplier feeds or payments connected. Stock and
+        costs below are illustrative placeholders, not live inventory.
+        Signed in as admin ({user.email ?? "admin"}); this page is gated to
+        the admin role.
+      </p>
 
-      <div className="my-4 grid grid-cols-2 gap-3 xl:grid-cols-4">
-        <StatCard value={rows.length} label="Products monitored" icon={<Boxes size={20} />} />
-        <StatCard value={lowStock} label="Low-stock products" tone={lowStock > 0 ? "warn" : undefined} icon={<TriangleAlert size={20} />} />
-        <StatCard value={outOfStock} label="Out of stock" tone={outOfStock > 0 ? "bad" : undefined} icon={<Package size={20} />} />
-        <StatCard value={syncErrors} label="Sync errors" tone={syncErrors > 0 ? "warn" : undefined} icon={<PlugZap size={20} />} />
+      <h2 className="mb-3 mt-5 font-display text-[16px] font-extrabold">Revenue statistics</h2>
+      <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+        <DarkStat value={money(sales.totals.revenueCents)} label="Total revenue" sub="No orders yet — checkout not connected" icon={<DollarSign size={18} />} />
+        <DarkStat value={String(sales.totals.orders)} label="Total orders" sub="Paid orders only; cancelled/pending excluded" icon={<ShoppingCart size={18} />} />
+        <DarkStat value={String(rows.length)} label="Total products" sub={`${lowStock} low-stock · ${outOfStock} out of stock · ${syncErrors} sync errors (seed)`} icon={<Boxes size={18} />} />
+        <DarkStat value="—" label="Total customers" sub="No customer accounts with orders yet" icon={<Users size={18} />} />
+        <DarkStat value={money(sales.totals.grossProfitCents)} label="Gross profit" sub="Revenue − supplier cost − shipping − fees − refunds" icon={<TrendingUp size={18} />} />
+        <DarkStat value={money(sales.totals.grossProfitCents)} label="Contribution profit" sub="After variable costs; ads counted when entered" icon={<BarChart3 size={18} />} />
+        <DarkStat value="0" label="Awaiting fulfillment" sub="Orders paid, supplier not yet shipped" icon={<Package size={18} />} />
+        <DarkStat value="0" label="In transit" sub="Shipped, tracking active, not delivered" icon={<Truck size={18} />} />
       </div>
 
-      <div className="mb-6 grid gap-3 xl:grid-cols-[1.6fr_1fr]">
-        <section className="rounded-[10px] border border-brand-line bg-white p-4">
+      <div className="mt-4 grid gap-3 xl:grid-cols-[1.6fr_1fr]">
+        <section className="rounded-[12px] border border-white/10 bg-[#12263f] p-4">
           <div className="flex items-baseline justify-between gap-2">
-            <h2 className="m-0 font-display text-[15px] font-extrabold text-ink">Sales overview</h2>
-            <span className="text-[11px] text-muted">Revenue vs contribution, once orders exist</span>
+            <h3 className="m-0 font-display text-[15px] font-extrabold">Sales performance</h3>
+            <span className="text-[11px] text-white/50">Revenue vs contribution, once orders exist</span>
           </div>
           {sales.totals.orders === 0 ? (
             <>
-              <svg viewBox="0 0 560 150" className="mt-3 w-full" role="img" aria-label="Sales chart — no orders yet">
-                {[30, 65, 100, 135].map((y) => <line key={y} x1="8" y1={y} x2="552" y2={y} stroke="#e7edf5" strokeWidth="1" />)}
-                <polyline points="8,135 120,135 232,135 344,135 456,135 552,135" fill="none" stroke="#b9d2f2" strokeWidth="2.5" strokeDasharray="6 5" />
+              <svg viewBox="0 0 560 170" className="mt-3 w-full" role="img" aria-label="Sales performance chart — no orders yet">
+                <defs>
+                  <linearGradient id="admin-sales-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#1769C2" stopOpacity="0.45" />
+                    <stop offset="100%" stopColor="#1769C2" stopOpacity="0.02" />
+                  </linearGradient>
+                </defs>
+                {[35, 75, 115, 150].map((y) => <line key={y} x1="8" y1={y} x2="552" y2={y} stroke="#ffffff" strokeOpacity="0.08" strokeWidth="1" />)}
+                <path d="M8 150 L552 150 L552 160 L8 160 Z" fill="url(#admin-sales-fill)" />
+                <polyline points="8,150 120,150 232,150 344,150 456,150 552,150" fill="none" stroke="#5ea3e8" strokeWidth="2.5" strokeDasharray="6 5" />
+                {["Jan", "Mar", "May", "Jul", "Sep", "Nov"].map((m, i) => (
+                  <text key={m} x={20 + i * 104} y="168" fill="#ffffff" fillOpacity="0.4" fontSize="10">{m}</text>
+                ))}
               </svg>
-              <p className="m-0 text-[12px] leading-relaxed text-muted">No orders yet — the chart stays flat and empty until a real paid order is recorded. Nothing is estimated or filled in.</p>
+              <p className="m-0 text-[12px] leading-relaxed text-white/55">No orders yet — the chart stays flat and empty until a real paid order is recorded. Nothing is estimated or filled in.</p>
             </>
           ) : (
-            <p className="mt-3 text-[12px] leading-relaxed text-muted">
-              {sales.totals.orders} order{sales.totals.orders === 1 ? "" : "s"} · revenue {money(sales.totals.revenueCents)} · supplier cost {money(sales.totals.supplierCostCents)} · shipping {money(sales.totals.shippingCents)} · fees {money(sales.totals.paymentFeeCents)} · refunds {money(sales.totals.refundCents)} · gross profit <strong className="text-ink">{money(sales.totals.grossProfitCents)}</strong> ({sales.totals.marginPercent.toFixed(1)}% margin).
+            <p className="mt-3 text-[12px] leading-relaxed text-white/70">
+              {sales.totals.orders} order{sales.totals.orders === 1 ? "" : "s"} · revenue {money(sales.totals.revenueCents)} · supplier cost {money(sales.totals.supplierCostCents)} · shipping {money(sales.totals.shippingCents)} · fees {money(sales.totals.paymentFeeCents)} · refunds {money(sales.totals.refundCents)} · gross profit <strong className="text-white">{money(sales.totals.grossProfitCents)}</strong> ({sales.totals.marginPercent.toFixed(1)}% margin).
             </p>
           )}
         </section>
-        <div className="grid gap-3">
-          <section className="rounded-[10px] border border-brand-line bg-white p-4">
-            <h2 className="m-0 font-display text-[15px] font-extrabold text-ink">Recent orders</h2>
-            <p className="mb-0 mt-2 text-[12px] leading-relaxed text-muted">{sales.totals.orders === 0 ? "No orders yet. Customer orders, supplier orders and tracking will list here." : `${sales.totals.orders} order(s) recorded.`}</p>
-          </section>
-          <section className="rounded-[10px] border border-brand-line bg-white p-4">
-            <h2 className="m-0 font-display text-[15px] font-extrabold text-ink">System overview</h2>
-            <ul className="m-0 mt-2 list-none space-y-1.5 p-0 text-[12px] text-muted">
-              <li className="flex items-center gap-2"><CircleCheck size={14} className="shrink-0 text-[#1d7a3a]" /> Catalog loaded (seed data)</li>
-              <li className="flex items-center gap-2"><CreditCard size={14} className="shrink-0 text-[#b3541e]" /> Payments not connected — checkout disabled</li>
-              <li className="flex items-center gap-2"><PlugZap size={14} className="shrink-0 text-[#b3541e]" /> Supplier feeds not connected — stock is seed data</li>
-            </ul>
-          </section>
-        </div>
+        <section className="rounded-[12px] border border-white/10 bg-[#12263f] p-4">
+          <h3 className="m-0 font-display text-[15px] font-extrabold">Top selling products</h3>
+          <p className="mb-0 mt-3 text-[12px] leading-relaxed text-white/55">No sales yet. Ranked by real paid orders once they exist — never by invented counts.</p>
+          <h3 className="mb-0 mt-5 font-display text-[15px] font-extrabold">Stock level <span className="text-[11px] font-bold text-white/40">(seed)</span></h3>
+          <ul className="m-0 mt-3 list-none space-y-3 p-0">
+            {rows.map(({ product, totalStock, totalAvailable }) => (
+              <li key={product.slug}>
+                <div className="flex items-baseline justify-between gap-2 text-[12px]">
+                  <span className="truncate text-white/80">{product.name}</span>
+                  <span className="shrink-0 tabular-nums text-white/50">{totalAvailable}/{totalStock} units</span>
+                </div>
+                <div className="mt-1 h-2 overflow-hidden rounded-full bg-white/10" role="img" aria-label={`${product.name}: ${totalAvailable} of ${totalStock} units available (seed)`}>
+                  <div className="h-full rounded-full bg-[#ffd34d]" style={{ width: `${totalStock > 0 ? Math.min(100, (totalAvailable / totalStock) * 100) : 0}%` }} />
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
+      <div className="mt-3 grid gap-3 xl:grid-cols-[1.6fr_1fr]">
+        <section className="rounded-[12px] border border-white/10 bg-[#12263f] p-4">
+          <h3 className="m-0 font-display text-[15px] font-extrabold">Recent orders</h3>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[12px]">
+              <thead>
+                <tr className="border-b border-white/10 text-white/45">
+                  <th className="py-2 pr-3 font-bold">Order ID</th>
+                  <th className="py-2 pr-3 font-bold">Customer</th>
+                  <th className="py-2 pr-3 font-bold">Date</th>
+                  <th className="py-2 pr-3 font-bold">Total</th>
+                  <th className="py-2 font-bold">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td colSpan={5} className="py-4 text-white/55">No orders yet. Customer orders, supplier orders and tracking will list here.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+        <section className="rounded-[12px] border border-white/10 bg-[#12263f] p-4">
+          <h3 className="m-0 font-display text-[15px] font-extrabold">System overview</h3>
+          <ul className="m-0 mt-3 list-none space-y-2 p-0 text-[12px] text-white/65">
+            <li className="flex items-center gap-2"><CircleCheck size={14} className="shrink-0 text-[#4ade80]" /> Catalog loaded (seed data)</li>
+            <li className="flex items-center gap-2"><CreditCard size={14} className="shrink-0 text-[#ffd34d]" /> Payments not connected — checkout disabled</li>
+            <li className="flex items-center gap-2"><PlugZap size={14} className="shrink-0 text-[#ffd34d]" /> Supplier feeds not connected — stock is seed data</li>
+            <li className="flex items-center gap-2"><TriangleAlert size={14} className="shrink-0 text-[#ffd34d]" /> Automatic supplier purchasing disabled until tested</li>
+          </ul>
+        </section>
+      </div>
+
+      <div className="mt-3 grid grid-cols-2 gap-3 xl:grid-cols-4">
+        {[
+          { icon: <RotateCcw size={17} />, title: "Refunds & returns", sub: "0 requests — reviewed before any refund completes" },
+          { icon: <BarChart3 size={17} />, title: "Product performance", sub: "Units, revenue and contribution per product once orders exist" },
+          { icon: <Users size={17} />, title: "Supplier performance", sub: "Delivery, defects, cancellations per approved supplier" },
+          { icon: <Import size={17} />, title: "Import & approval", sub: "Review queue: publish-ready / needs-review / rejected" },
+          { icon: <SlidersHorizontal size={17} />, title: "Pricing & margin controls", sub: "35% contribution floor · category targets 35–50% · admin approval below floor" },
+          { icon: <ArrowLeftRight size={17} />, title: "Transactions", sub: "Payment references and status once Stripe connects" },
+          { icon: <MessageSquare size={17} />, title: "Messages", sub: "Customer support and supplier replies in one place" },
+          { icon: <Settings size={17} />, title: "Settings", sub: "Shipping, tax, payment, policies, permissions" },
+        ].map((c) => (
+          <section key={c.title} className="rounded-[12px] border border-white/10 bg-[#12263f] p-4">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-white/10 text-[#7db8f0]">{c.icon}</span>
+            <h3 className="mb-0 mt-2.5 font-display text-[13.5px] font-extrabold">{c.title} <small className="text-[9px] font-bold uppercase tracking-wide text-white/35">Soon</small></h3>
+            <p className="mb-0 mt-1 text-[11.5px] leading-relaxed text-white/55">{c.sub}</p>
+          </section>
+        ))}
+      </div>
+
+      <section className="mt-3 rounded-[12px] border border-white/10 bg-[#12263f] p-4">
+        <h3 className="m-0 font-display text-[15px] font-extrabold">Supplier automation</h3>
+        <p className="mb-0 mt-1 text-[12px] text-white/55">Supplier connection layer stays separate from the storefront design, so suppliers can be added without rebuilding the shop. Automatic purchasing stays off until test orders, reconciliation and refunds are proven.</p>
+        <ol className="m-0 mt-4 grid list-none gap-2 p-0 md:grid-cols-5">
+          {AUTOMATION_FLOW.map((step, i) => (
+            <li key={step.title} className="relative rounded-[10px] border border-white/10 bg-[#0e1e36] p-3">
+              <span className="text-[10px] font-extrabold uppercase tracking-wide text-[#7db8f0]">Step {i + 1}</span>
+              <b className="mt-1 block text-[13px] leading-snug">{step.title}</b>
+              <span className="mt-1 block text-[11px] leading-relaxed text-white/55">{step.sub}</span>
+              {i < AUTOMATION_FLOW.length - 1 && (
+                <ArrowRight size={15} className="absolute -right-2 top-1/2 z-10 hidden -translate-y-1/2 text-[#7db8f0] md:block" aria-hidden="true" />
+              )}
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <h3 className="mb-1 mt-6 font-display text-[15px] font-extrabold">Inventory detail <span className="text-[11px] font-bold text-white/40">(seed supplier offers)</span></h3>
       {rows.map(({ product, supplierData, selection, offers, totalAvailable, syncProblems, status }) => (
-        <section key={product.slug} className="mb-6">
+        <section key={product.slug} className="mb-4 rounded-[12px] bg-white p-4 text-ink">
           <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">
             {product.name} — {product.category}
           </h3>
@@ -338,6 +437,7 @@ export default async function InventoryAdminPage() {
         </section>
       ))}
         </div>
+      </div>
       </div>
     </PageShell>
   );
