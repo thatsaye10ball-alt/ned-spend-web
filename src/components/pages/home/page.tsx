@@ -1,5 +1,6 @@
 import { StoreShell } from "@/components/layout/store-shell";
 import { HomeHero } from "./sections/hero";
+import { HomePromises } from "./sections/promises";
 
 /**
  * @ployComponent
@@ -13,6 +14,7 @@ export function HomePage() {
   return (
     <StoreShell activeTab="home">
       <HomeHero />
+      <HomePromises />
     </StoreShell>
   );
 }
