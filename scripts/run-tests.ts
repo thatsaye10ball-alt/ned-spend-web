@@ -93,6 +93,15 @@ import {
 import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } from "../lib/candidate-data";
 import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
+import {
+  OUTREACH_LOG,
+  SUPPLIER_SIGNALS,
+  validateOutreachLog,
+  canSendToSupplier,
+  nextBatchNumber,
+  scoreSupplierLearning,
+  recommendSupplier,
+} from "../lib/supplier-outreach-log";
 import { CONNECTIONS } from "../lib/connections";
 import { prepareOrderDraft, validateAddress } from "../lib/checkout-draft";
 import { parseWishlist } from "../lib/wishlist";
@@ -1316,6 +1325,52 @@ test("cart drawer: unknown slug named, missing delivery never guessed", () => {
   const empty = buildCartSummary({}, []);
   assert.strictEqual(empty.count, 0);
   assert.strictEqual(empty.deliveryEstimate, null);
+});
+
+test("outreach log: numbered in order, seeded batch 1 sends + batch 2 follow-ups", () => {
+  assert.deepStrictEqual(validateOutreachLog(OUTREACH_LOG), []);
+  assert.deepStrictEqual(OUTREACH_LOG.map((e) => e.seq), OUTREACH_LOG.map((_, i) => i + 1));
+  const batch1 = OUTREACH_LOG.filter((e) => e.batch === 1);
+  assert.deepStrictEqual(batch1.map((e) => e.supplier), ["CJdropshipping", "Printful", "Wholesale2B", "TopDawg", "Doba"]);
+  assert.ok(batch1.every((e) => e.sentDate === "2026-12-11"));
+  assert.ok(batch1.find((e) => e.supplier === "Wholesale2B")?.confirmation?.includes("625369"));
+  assert.strictEqual(batch1.find((e) => e.supplier === "Doba")?.accountId, "Retailer ID 10886691");
+  const batch2 = OUTREACH_LOG.filter((e) => e.batch === 2);
+  assert.strictEqual(batch2.length, 5);
+  assert.ok(batch2.every((e) => e.replyStatus === "sending_pending_report" && e.sentDate === null));
+});
+test("outreach log: duplicate-send guard — never same supplier twice per batch", () => {
+  assert.strictEqual(canSendToSupplier(OUTREACH_LOG, "CJdropshipping", 1), false);
+  assert.strictEqual(canSendToSupplier(OUTREACH_LOG, "cjdropshipping", 2), false);
+  assert.strictEqual(canSendToSupplier(OUTREACH_LOG, "Alibaba", 2), true);
+  assert.strictEqual(nextBatchNumber(OUTREACH_LOG), 3);
+  const dup = [...OUTREACH_LOG, { ...OUTREACH_LOG[0], seq: 99 }];
+  assert.ok(validateOutreachLog(dup).some((e) => e.includes("duplicate send")));
+  const outOfOrder = [OUTREACH_LOG[1], OUTREACH_LOG[0]];
+  assert.ok(validateOutreachLog(outOfOrder).some((e) => e.includes("out of order")));
+});
+test("learning scorecard: unmeasured excluded, confidence honest, blockers gate publish", () => {
+  const alibaba = scoreSupplierLearning(SUPPLIER_SIGNALS.find((s) => s.supplier === "Alibaba")!);
+  assert.strictEqual(alibaba.score, null);
+  assert.strictEqual(alibaba.confidence, 0);
+  const doba = scoreSupplierLearning(SUPPLIER_SIGNALS.find((s) => s.supplier === "Doba")!);
+  assert.strictEqual(doba.confidence, 80); // margin unmeasured (20 weight)
+  assert.ok(!doba.blockers.some((b) => b.includes("cannot publish")));
+  const cj = scoreSupplierLearning(SUPPLIER_SIGNALS.find((s) => s.supplier === "CJdropshipping")!);
+  assert.ok(cj.blockers.some((b) => b.includes("cannot publish")));
+  assert.ok(cj.strengths.includes("margin"));
+});
+test("learning recommendation: ranked with reasons, never auto-send/auto-buy", () => {
+  const rec = recommendSupplier();
+  assert.strictEqual(rec.autoSend, false);
+  assert.strictEqual(rec.autoBuy, false);
+  assert.ok(rec.bestPotential && rec.bestPotential.score !== null);
+  assert.ok(rec.bestPublishablePath);
+  assert.ok(!rec.bestPublishablePath!.blockers.some((b) => b.includes("cannot publish")));
+  assert.ok(rec.decision.includes("owner approves"));
+  const scores = rec.ranked.map((r) => r.score ?? -1);
+  assert.deepStrictEqual(scores, [...scores].sort((a, b) => b - a));
+  assert.strictEqual(rec.ranked[rec.ranked.length - 1].supplier, "Alibaba");
 });
 
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

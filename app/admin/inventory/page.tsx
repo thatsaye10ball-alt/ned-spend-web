@@ -42,6 +42,7 @@ import { POLICIES } from "../../../lib/policies";
 import { CATEGORIES } from "../../../lib/catalog";
 import { buildImportReviewQueue, PILOT_ALLOCATION } from "../../../lib/supplier-candidates";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../../../lib/outreach";
+import { OUTREACH_LOG, SUPPLIER_SIGNALS, validateOutreachLog, recommendSupplier } from "../../../lib/supplier-outreach-log";
 import { CONNECTIONS } from "../../../lib/connections";
 import { CATEGORY_MARGIN_TARGETS } from "../../../lib/smart-pricing";
 import { Card, CardContent } from "../../../components/ui/card";
@@ -206,6 +207,8 @@ export default async function InventoryAdminPage() {
   const bySupplier = candidatesBySupplier();
   const byCategory = candidatesByCategory();
   const outreachPreview = buildOutreachMessage("CJdropshipping");
+  const outreachLogErrors = validateOutreachLog(OUTREACH_LOG);
+  const supplierRecommendation = recommendSupplier();
   const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
   return (
@@ -453,8 +456,45 @@ export default async function InventoryAdminPage() {
       </section>
 
       <section id="outreach" className="mt-3 scroll-mt-4 rounded-[12px] border border-white/10 bg-[#12263f] p-4">
-        <h3 className="m-0 font-display text-[15px] font-extrabold">Supplier outreach — professional mass-send queue</h3>
-        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">Website first, then outreach. Sending is <strong className="text-[#ffd34d]">{OUTREACH_SENDING_ENABLED ? "ON" : "OFF"}</strong> — this queue sends nothing. When the owner approves, messages go one by one, personalized per supplier, never bulk-spam.</p>
+        <h3 className="m-0 font-display text-[15px] font-extrabold">Supplier outreach log — numbered, never the same supplier twice per batch</h3>
+        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">Every send logged in order (docs/SUPPLIER_OUTREACH_LOG.md). Duplicate-send guard: <strong className={outreachLogErrors.length ? "text-[#ff8a7a]" : "text-[#4ade80]"}>{outreachLogErrors.length ? outreachLogErrors.join("; ") : "clean — no supplier repeats in any batch"}</strong>. Follow-ups are a new batch, never a repeat. Auto-send and auto-buy are always OFF — the scorecard recommends, the owner decides.</p>
+        <div className="mt-3 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[12px]">
+            <thead><tr className="border-b border-white/10 text-white/45"><th className="py-2 pr-3 font-bold"># · Batch</th><th className="py-2 pr-3 font-bold">Supplier · channel · account</th><th className="py-2 pr-3 font-bold">Sent · logo · confirmation</th><th className="py-2 pr-3 font-bold">Reply · outcome</th><th className="py-2 pr-3 font-bold">Permission / photo / feed</th><th className="py-2 font-bold">Next follow-up</th></tr></thead>
+            <tbody>
+              {OUTREACH_LOG.map((e) => (
+                <tr key={e.seq} className="border-b border-white/5 align-top">
+                  <td className="py-2 pr-3 tabular-nums text-white/85">#{e.seq}<span className="block text-[10.5px] text-white/40">batch {e.batch}</span></td>
+                  <td className="py-2 pr-3 text-white/85">{e.supplier}<span className="block text-[10.5px] text-white/40">{e.channel}{e.accountId ? ` · ${e.accountId}` : ""}</span></td>
+                  <td className="py-2 pr-3 text-white/65">{e.sentDate ?? "pending report"}<span className="block text-[10.5px] text-white/40">logo: {e.logoSignature}{e.confirmation ? ` · ${e.confirmation}` : ""}</span></td>
+                  <td className="py-2 pr-3 text-white/65">{e.replyStatus.replaceAll("_", " ")}<span className="block text-[10.5px] text-white/40">{e.outcome.replaceAll("_", " ")}</span></td>
+                  <td className="py-2 pr-3 text-white/65">{e.answers.permission} / {e.answers.photo} / {e.answers.feed}</td>
+                  <td className="py-2 text-white/55">{e.nextFollowUp}<span className="block text-[10.5px] text-white/40">{e.notes}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h4 className="mb-0 mt-4 font-display text-[13px] font-extrabold">Learning scorecard — always optimizing to the best decision</h4>
+        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">Signals: reply speed, permission clarity, feed/API, shipping, margin, returns. Unknown = unmeasured, never guessed; confidence shows how much is measured. Permission/photo unconfirmed blocks publishing at any score.</p>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[12px]">
+            <thead><tr className="border-b border-white/10 text-white/45"><th className="py-2 pr-3 font-bold">Rank · supplier</th><th className="py-2 pr-3 font-bold">Score · confidence</th><th className="py-2 pr-3 font-bold">Strengths</th><th className="py-2 font-bold">Blockers · evidence</th></tr></thead>
+            <tbody>
+              {supplierRecommendation.ranked.map((r, i) => (
+                <tr key={r.supplier} className="border-b border-white/5 align-top">
+                  <td className="py-2 pr-3 text-white/85">{i + 1}. {r.supplier}</td>
+                  <td className="py-2 pr-3 tabular-nums text-white/65">{r.score ?? "unmeasured"}{r.score !== null ? ` · ${r.confidence}% measured` : ""}</td>
+                  <td className="py-2 pr-3 text-white/65">{r.strengths.length ? r.strengths.join(", ") : "—"}</td>
+                  <td className="py-2 text-white/55">{r.blockers.length ? r.blockers.join("; ") : "none"}<span className="block text-[10.5px] text-white/40">{SUPPLIER_SIGNALS.find((s) => s.supplier === r.supplier)?.evidence}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mb-0 mt-3 rounded-[10px] border border-[#4ade80]/25 bg-[#4ade80]/10 px-3 py-2 text-[12px] leading-relaxed text-[#c9f5d8]"><strong>Recommended decision:</strong> {supplierRecommendation.decision}</p>
+        <h4 className="mb-0 mt-4 font-display text-[13px] font-extrabold">Professional mass-send queue</h4>
+        <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">Website first, then outreach. Sending from this page is <strong className="text-[#ffd34d]">{OUTREACH_SENDING_ENABLED ? "ON" : "OFF"}</strong> — this queue sends nothing. When the owner approves, messages go one by one, personalized per supplier, never bulk-spam.</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-[12px]">
             <thead><tr className="border-b border-white/10 text-white/45"><th className="py-2 pr-3 font-bold">Supplier</th><th className="py-2 pr-3 font-bold">Status</th><th className="py-2 font-bold">Next step</th></tr></thead>

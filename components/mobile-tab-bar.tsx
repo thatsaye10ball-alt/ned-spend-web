@@ -27,7 +27,7 @@ import { readCart } from "../lib/cart";
 const TABS = [
   { label: "Home", href: "/", icon: Home },
   { label: "Categories", href: "/#departments", icon: LayoutGrid },
-  { label: "Cart", href: "/checkout", icon: ShoppingCart },
+  { label: "Checkout", href: "/checkout", icon: ShoppingCart },
   { label: "Account", href: "/account/orders", icon: UserRound },
 ] as const;
 
@@ -77,7 +77,7 @@ export function MobileTabBar() {
           >
             <span className="relative">
               <Icon size={22} />
-              {label === "Cart" && count !== null && count > 0 && (
+              {label === "Checkout" && count !== null && count > 0 && (
                 <b className="absolute -right-2.5 -top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-[#ffb52e] px-1 text-[10px] leading-none text-[#132b50]">
                   {count > 99 ? "99+" : count}
                 </b>
