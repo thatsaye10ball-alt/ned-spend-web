@@ -1,5 +1,5 @@
 import { COLLECTION_IMAGES } from "@/lib/catalog";
-import { ButtonLink } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 
 export interface PromoBanner {
@@ -54,10 +54,9 @@ export function HomePromoBanners({ banners = DEFAULT_PROMO_BANNERS }: { banners?
             <span className="absolute inset-0 -z-10 bg-gradient-to-t from-ploy-neutral-inverse via-ploy-neutral-inverse/50 to-transparent" />
             <h2 className="font-heading typography-heading max-w-md text-3xl md:text-4xl">{banner.title}</h2>
             <p className="mt-2 max-w-md text-base text-ploy-text-inverse-secondary md:text-lg">{banner.body}</p>
-            <span className="mt-5">
-              <ButtonLink as="span" variant="white" size="md">
-                {banner.cta}
-              </ButtonLink>
+            {/* The whole banner is the link; this is its visual CTA. */}
+            <span className={buttonVariants({ variant: "white", size: "md", className: "mt-5 self-start" })}>
+              {banner.cta}
             </span>
           </a>
         ))}

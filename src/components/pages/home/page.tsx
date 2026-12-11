@@ -9,6 +9,7 @@ import { HomeBestSellers } from "./sections/best-sellers";
 import { HomeSellerSpotlight } from "./sections/seller-spotlight";
 import { HomeNewArrivals } from "./sections/new-arrivals";
 import { HomeRecentlyViewed } from "./sections/recently-viewed";
+import { HomePromoBanners } from "./sections/promo-banners";
 
 /**
  * @ployComponent
@@ -27,6 +28,7 @@ export function HomePage() {
       <HomeDeals />
       <HomeDepartments />
       <HomeRecommended />
+      <HomePromoBanners />
       <HomeBestSellers />
       <HomeSellerSpotlight />
       <HomeNewArrivals />
