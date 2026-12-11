@@ -46,7 +46,7 @@ export function HomeHero({
           />
           {/* Readability wash on small screens where the products sit behind the copy */}
           <div className="absolute inset-0 -z-10 bg-ploy-accent-primary/70 md:hidden" aria-hidden="true" />
-          <div className="flex min-h-96 flex-col justify-center px-6 pt-10 pb-32 md:min-h-128 md:px-12 md:pb-36 lg:min-h-144 lg:px-16">
+          <div className="flex min-h-96 flex-col justify-center px-6 pt-10 pb-28 md:min-h-128 md:px-12 md:pb-28 lg:min-h-144 lg:px-16">
             <h1 className="home-hero__title font-heading typography-heading max-w-xl text-5xl text-ploy-text-on-accent-primary md:text-6xl lg:text-7xl">
               {headline}
             </h1>
@@ -62,14 +62,14 @@ export function HomeHero({
           </div>
         </div>
 
-        <div className="relative z-10 -mt-20 grid grid-cols-1 gap-3 px-3 sm:grid-cols-3 md:-mt-24 md:gap-4 md:px-8">
+        <div className="relative z-10 -mt-24 grid grid-cols-1 gap-3 px-3 sm:grid-cols-3 md:-mt-20 md:gap-4 md:px-8">
           {collections.map((collection) => (
             <a
               key={collection.title}
               href={collection.href}
-              className="group flex items-center gap-4 rounded-card bg-ploy-neutral-primary-s0 p-3 shadow-lg transition-shadow hover:shadow-xl sm:flex-col sm:items-stretch sm:p-4"
+              className="group flex items-center gap-4 rounded-card bg-ploy-neutral-primary-s0 p-3 shadow-lg transition-shadow hover:shadow-xl"
             >
-              <span className="block aspect-square w-20 shrink-0 overflow-hidden rounded-xl sm:aspect-[4/3] sm:w-full">
+              <span className="block aspect-square w-20 shrink-0 overflow-hidden rounded-xl md:w-28">
                 <img
                   src={collection.image}
                   alt=""
