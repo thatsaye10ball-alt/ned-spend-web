@@ -78,3 +78,11 @@ change. If it fails, your change is broken. Other scripts:
 | [`content`](./.agents/skills/content/SKILL.md)                 | Adding Markdown/MDX content collections                      |
 | [`git`](./.agents/skills/git/SKILL.md)                         | Commits, pushes, rollback, deploying outside Ploy            |
 | [`troubleshooting`](./.agents/skills/troubleshooting/SKILL.md) | Build/dev errors, stale sandbox                              |
+
+<!-- ploy:design-references -->
+## Design references
+
+Before you build a new page, read [DESIGN.md](./DESIGN.md).
+Before you write or change copy, read [COPYWRITING.md](./COPYWRITING.md).
+Keep the homepage hero for the homepage.
+<!-- /ploy:design-references -->
