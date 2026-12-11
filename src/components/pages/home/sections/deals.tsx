@@ -40,7 +40,7 @@ export function HomeDeals({
           </div>
 
           <div className="grid gap-6 lg:grid-cols-12">
-            <article className="group relative overflow-hidden rounded-card bg-ploy-neutral-primary-s0 lg:col-span-5">
+            <article className="group relative overflow-hidden rounded-card bg-ploy-neutral-primary-s0 lg:col-span-4">
               <a href={`/p/${featured.slug}`} className="block aspect-[4/3] overflow-hidden bg-ploy-neutral-primary-s3">
                 <img
                   src={featured.image}
@@ -65,7 +65,7 @@ export function HomeDeals({
                 <p className="text-base text-ploy-text-secondary">{featured.blurb}</p>
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-baseline gap-2">
-                    <span className="font-heading text-4xl font-bold text-ploy-accent-secondary">
+                    <span className="font-heading text-3xl font-bold text-ploy-accent-secondary">
                       {formatPrice(featured.price)}
                     </span>
                     {featured.compareAt ? (
@@ -79,8 +79,8 @@ export function HomeDeals({
               </div>
             </article>
 
-            <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:col-span-7">
-              {rest.slice(0, 4).map((product) => (
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 md:grid-cols-4 lg:col-span-8">
+              {rest.slice(0, 8).map((product) => (
                 <ProductCard key={product.slug} product={product} density="compact" />
               ))}
             </div>
