@@ -35,6 +35,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { CreditCard, Lock, Package, ShieldAlert } from "lucide-react";
 import { readCart, writeCart, clampQty } from "../../lib/cart";
+import { parseCartTransfer, applyCartTransfer } from "../../lib/cart-transfer";
 import { prepareOrderDraft } from "../../lib/checkout-draft";
 import {
   buildCheckoutSummary,
@@ -79,10 +80,26 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
   const [draftRef, setDraftRef] = useState<string | null>(null);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  const [transferredCount, setTransferredCount] = useState(0);
   const checkoutAttempt = useRef<{ signature: string; key: string } | null>(null);
 
   useEffect(() => {
-    setCart(readCart());
+    // Ploy cart carry-over: ?source=ploy&cart=slug:qty,... replaces the
+    // stored cart once, then the params are stripped so a refresh or
+    // shared link never re-applies (or leaks) the cart. Prices are
+    // re-resolved from the backend catalog below; unknown slugs warn.
+    const params = new URLSearchParams(window.location.search);
+    const lines = parseCartTransfer(params.get("cart"));
+    const { cart: next, applied, itemCount } = applyCartTransfer(readCart(), lines);
+    if (applied) {
+      writeCart(next);
+      setTransferredCount(itemCount);
+      params.delete("cart");
+      params.delete("source");
+      const qs = params.toString();
+      window.history.replaceState(null, "", window.location.pathname + (qs ? `?${qs}` : ""));
+    }
+    setCart(next);
   }, []);
 
   const lines = useMemo(() => {
@@ -163,6 +180,11 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
         quote and a tax provider are connected.
       </PageNote>
 
+      {transferredCount > 0 && (
+        <div role="status" className="mt-4 rounded-lg border border-[#bcd8f5] bg-[#eef5fd] p-4 text-[13px] text-[#174a7c]">
+          Your cart ({transferredCount} item{transferredCount === 1 ? "" : "s"}) was brought over from the NED SPEND storefront. Review it below before paying.
+        </div>
+      )}
       {unknownSlugs.length > 0 && (
         <div role="alert" className="mt-4 rounded-lg border border-[#f5d98a] bg-[#fff8e6] p-4 text-[13px] text-[#7a5b12]">
           {unknownSlugs.length} cart item(s) are no longer in the catalog and cannot be checked out.{" "}

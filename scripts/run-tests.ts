@@ -1,4 +1,6 @@
 import { AUTOMATIONS, autoBuyAllowed, planAutomation, allowedFrontOriginTest, toPublicProductTest, trackingSummaryTest } from "./test-helpers-ploy";
+import { serializeCartTransfer, parseCartTransfer, applyCartTransfer } from "../lib/cart-transfer";
+import { SUPPLIER_APIS, supplierApiStatus, normalizeSupplierProduct, draftImportPlan, supplierOrderDraft, normalizeTracking } from "../lib/supplier-apis";
 // NED SPEND — QA tests (run with `npm test`, no network, no DB).
 //
 // Covers the three things that must never silently break:
@@ -1227,18 +1229,18 @@ test("blueprint part 2: product score 80+ launch, 65-79 review, <65 reject, crit
 });
 
 test("website-first: researched candidates loaded DRAFT, none publish-ready", () => {
-  assert.strictEqual(RESEARCHED_CANDIDATES.length, 200);
-  assert.deepStrictEqual(candidatesBySupplier(), { CJdropshipping: 40, Printful: 40, Wholesale2B: 40, TopDawg: 40, Doba: 40 });
+  assert.strictEqual(RESEARCHED_CANDIDATES.length, 208);
+  assert.deepStrictEqual(candidatesBySupplier(), { CJdropshipping: 40, Printful: 40, Wholesale2B: 40, TopDawg: 40, Doba: 40, "Kole Imports": 8 });
   const byCat = candidatesByCategory();
-  assert.strictEqual(Object.values(byCat).reduce((a, b) => a + b, 0), 200);
+  assert.strictEqual(Object.values(byCat).reduce((a, b) => a + b, 0), 208);
   assert.ok(byCat["Home & Kitchen"] > 0 && byCat["Pet Supplies"] > 0 && byCat["Car Accessories"] > 0);
-  assert.strictEqual(new Set(RESEARCHED_CANDIDATES.map((c) => `${c.supplier}|${c.name}`)).size, 200, "no duplicate candidates");
-  assert.strictEqual(SUPPLIER_RECORDS.reduce((a, r) => a + r.candidatesImported, 0), 200);
+  assert.strictEqual(new Set(RESEARCHED_CANDIDATES.map((c) => `${c.supplier}|${c.name}`)).size, 208, "no duplicate candidates");
+  assert.strictEqual(SUPPLIER_RECORDS.reduce((a, r) => a + r.candidatesImported, 0), 208);
   assert.strictEqual(DEPARTMENTS.length, 9);
   assert.ok(SUPPLIER_RECORDS.every((r) => r.status !== "approved"), "no supplier approved yet");
   assert.ok(RESEARCHED_CANDIDATES.every((c) => c.status === "draft"));
   const by = candidatesBySupplier();
-  for (const k of ["CJdropshipping", "Printful", "Wholesale2B", "TopDawg", "Doba"]) assert.ok(by[k] > 0, k);
+  for (const k of ["CJdropshipping", "Printful", "Wholesale2B", "TopDawg", "Doba", "Kole Imports"]) assert.ok(by[k] > 0, k);
   const q = buildImportReviewQueue(RESEARCHED_CANDIDATES);
   assert.strictEqual(q.publishReady.length, 0);
   assert.strictEqual(q.needsReview.length + q.rejected.length, RESEARCHED_CANDIDATES.length);
@@ -1546,6 +1548,8 @@ test("ploy backend: CORS only ploy origins, public product hides cost/stock", ()
   assert.strictEqual(allowedFrontOriginTest("https://ploy.ai"), "https://ploy.ai");
   assert.strictEqual(allowedFrontOriginTest("https://nedspend.ploy.ai"), "https://nedspend.ploy.ai");
   assert.strictEqual(allowedFrontOriginTest("https://evil.example"), null);
+  assert.strictEqual(allowedFrontOriginTest("https://my-site-1e23c710.ploy.build"), "https://my-site-1e23c710.ploy.build");
+  assert.strictEqual(allowedFrontOriginTest("https://someone-else.ploy.build"), null);
   const pub = toPublicProductTest();
   assert.strictEqual(pub.availability, "checking");
   assert.strictEqual(pub.availableStock, null);
@@ -1560,5 +1564,44 @@ test("automations: registry complete, auto-buy off until all gates pass", () => 
   assert.strictEqual(autoBuyAllowed({ testOrdersPassed: true, reconciliationPassed: true, refundsPassed: true, ownerEnabled: true }), true);
   const plan = planAutomation("payment_verified");
   assert.strictEqual(plan.find((p) => p.id === "auto_buy")?.action, "held_off");
+});
+test("supplier APIs: six adapters draft-only, permission/stock/pricing/order/tracking gates", () => {
+  assert.deepStrictEqual(SUPPLIER_APIS.map(s=>s.id), ["kole","printful","cj","topdawg","doba","wholesale2b"]);
+  assert.ok(supplierApiStatus({}).every(s=>!s.configured && !s.autoBuy && s.publishMode==="draft_only"));
+  const kole = normalizeSupplierProduct("kole", { sku:"OB826", name:"Lantern", cost:2.75, stock:10116, imageUrl:"https://example.com/x.jpg" });
+  assert.strictEqual(kole.status, "draft"); assert.strictEqual(kole.wholesaleCents, 275);
+  assert.strictEqual(kole.photoPermissionConfirmed, false);
+  const plan = draftImportPlan(RESEARCHED_CANDIDATES);
+  assert.strictEqual(plan.length, 208); assert.ok(plan.every(p=>!p.publishReady && p.stockState==="checking"));
+  assert.strictEqual(supplierOrderDraft({orderId:"o1", paymentVerified:true, supplier:"Kole Imports"}).action, "awaiting_admin_approval");
+  assert.strictEqual(supplierOrderDraft({orderId:"o1", paymentVerified:false, supplier:"Kole Imports"}).supplierOrderPlaced, false);
+  assert.strictEqual(normalizeTracking({trackingUrl:"javascript:alert(1)"}).trackingUrl, null);
+});
+test("ploy cart carry-over: serialize/parse round-trip, tamper-proof, replaces once", () => {
+  const param = serializeCartTransfer([
+    { slug: "trunk-command-kit", quantity: 2 },
+    { slug: "fur-free-home-kit", quantity: 1 },
+    { slug: "trunk-command-kit", quantity: 1 },
+    { slug: "Bad Slug!", quantity: 5 },
+    { slug: "closet-refresh-kit", quantity: 0 },
+  ]);
+  assert.strictEqual(param, "trunk-command-kit:3,fur-free-home-kit:1");
+  assert.deepStrictEqual(parseCartTransfer(param), [
+    { slug: "trunk-command-kit", quantity: 3 },
+    { slug: "fur-free-home-kit", quantity: 1 },
+  ]);
+  // Tampered / malformed input drops lines, never guesses prices.
+  assert.deepStrictEqual(parseCartTransfer("trunk-command-kit:2:999,../etc:1,x:abc,y:0,z:-3,ok-slug:999"), [
+    { slug: "ok-slug", quantity: 99 },
+  ]);
+  assert.deepStrictEqual(parseCartTransfer(null), []);
+  assert.deepStrictEqual(parseCartTransfer(""), []);
+  const applied = applyCartTransfer({ "stale-item": 4 }, parseCartTransfer(param));
+  assert.strictEqual(applied.applied, true);
+  assert.strictEqual(applied.itemCount, 4);
+  assert.deepStrictEqual(applied.cart, { "trunk-command-kit": 3, "fur-free-home-kit": 1 });
+  const untouched = applyCartTransfer({ "stale-item": 4 }, []);
+  assert.strictEqual(untouched.applied, false);
+  assert.deepStrictEqual(untouched.cart, { "stale-item": 4 });
 });
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);

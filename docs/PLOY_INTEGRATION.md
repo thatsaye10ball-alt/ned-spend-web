@@ -62,3 +62,28 @@ reply checks every 30 min on Nedspend689 (business only).
    return → refund → reconciliation. Only then discuss auto-buy
    enable and live money (payout bank, public support details,
    domain, tax/shipping, legal — docs/GO_LIVE_CHECKLIST.md).
+
+## Supplier APIs -> Ploy (draft import)
+Adapters in `lib/supplier-apis.ts` for Kole Imports, Printful,
+CJdropshipping, TopDawg, Doba, Wholesale2B. Admin status:
+`GET /api/admin/suppliers` (env var names only). 208 draft candidates
+(200 audited + 8 Kole). Normalization keeps unknown cost/shipping/
+stock null; permission, fresh-stock (24h), 35% margin, and admin
+approval gates all block publish/checkout. Paid orders become manual
+supplier-order drafts only; tracking URLs https-only. Auto-buy OFF,
+no live supplier purchasing. Credentials are owner-entered in Vercel
+server env only — never Ploy, never chat.
+
+## Ploy cart carry-over -> backend checkout (2026-12-11)
+Ploy cart and Buy now link to
+`/checkout?source=ploy&cart=slug:qty,slug:qty` (slugs + quantities
+only, no prices/personal data). Backend `lib/cart-transfer.ts`
+validates (slug format, qty clamped 1-99, max 50 lines, malformed
+lines dropped), replaces the stored backend cart once, shows a
+"brought over" notice, and strips the params from the URL so refresh
+never re-applies. Prices re-resolve from the backend catalog; the
+Stripe session endpoint re-validates price/stock server-side.
+Unknown/demo slugs warn at checkout instead of silently dropping.
+CORS allows ploy.ai, *.ploy.ai, and the exact Ploy site origin
+my-site-1e23c710.ploy.build (never all *.ploy.build tenants);
+extra origins via PLOY_FRONT_ORIGINS.

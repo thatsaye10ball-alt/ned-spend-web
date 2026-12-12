@@ -1,7 +1,7 @@
 // NED SPEND — researched supplier candidates, DRAFT / import-queue only.
 // SERVER/ADMIN ONLY: wholesale costs must never reach shopper HTML.
 // Source: supplier audits 2026-12-11 (CJdropshipping, Printful,
-// Wholesale2B, TopDawg, Doba batches 1–2 (all 200 audited candidates)). Costs/shipping/stock are as shown
+// Wholesale2B, TopDawg, Doba batches 1–2 (200 audited + 8 Kole draft candidates)). Costs/shipping/stock are as shown
 // in those audits; null = platform hid it (never guessed). NOTHING here
 // is published: photo + resale permission must be confirmed in writing
 // per supplier/product before any listing goes live.
@@ -273,7 +273,28 @@ export const RESEARCHED_CANDIDATES: ResearchedCandidate[] = [
   cand("Doba", "Motion Sensor Ceiling Light", "Home & Kitchen", null, null, 3499, "Doba batch 2", "Wholesale hidden on free tier unless shown; retail was audit estimate"),
   cand("Doba", "Floating Shelves 2-pc", "Home & Kitchen", 1874, null, 3999, "Doba batch 2", "Wholesale hidden on free tier unless shown; retail was audit estimate"),
   cand("Doba", "Floating Shelves 3-pc", "Home & Kitchen", 1232, null, 3499, "Doba batch 2", "Wholesale hidden on free tier unless shown; retail was audit estimate"),
+  // Kole Imports draft candidates (public Best Sellers 2026-12-11;
+  // wholesale shown, dropship shipping/feed price + photo permission
+  // unverified until account activation — bundle low-cost items)
+  ...([
+    ["OB826","Rechargeable 2-In-1 Flashlight and COB Lantern",275,10116],
+    ["OF984","4-In-1 Foldable Solar LED Camping Lantern",300,6768],
+    ["CA208","Ultra-Bright 3-LED Motion Sensor Light",300,17292],
+    ["OC136","3-Pack Microfiber Kitchen Towels 15x25",325,9504],
+    ["AI079","45L Collapsible Laundry Basket",440,11064],
+    ["AB992","6-Piece Diamond Knife Set",330,4704],
+    ["FD500","1.5L Plastic Airtight Food Container",143,22080],
+    ["OC129","10-Pack Microfiber Cleaning Cloths 12x12",280,10728],
+  ] as const).map(([sku,name,wholesaleCents,stockQuantity]) => ({
+    name, supplier: "Kole Imports", supplierSku: sku, category: "Home & Kitchen",
+    wholesaleCents, shippingCents: null, warehouse: "Kole Imports (confirm dropship warehouse)",
+    deliveryDaysMin: null, deliveryDaysMax: null, stockQuantity, retailCents: null,
+    photoPermissionConfirmed: false, resalePermissionConfirmed: false,
+    status: "draft" as const, batch: "Kole draft 2026-12-11",
+    note: "Public wholesale/stock only; verify dropship feed price, shipping, photo permission after activation; bundle to $30-$100 retail",
+  })),
 ];
+
 
 export function candidatesBySupplier(): Record<string, number> {
   const out: Record<string, number> = {};

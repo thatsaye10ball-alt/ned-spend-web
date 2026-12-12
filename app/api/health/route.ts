@@ -11,6 +11,6 @@ export async function GET(req: Request) {
     supabaseConfigured: isSupabaseConfigured,
     stripeTestCheckout: stripeTestEnabled(),
     livePayments: false,
-    endpoints: ["/api/catalog", "/api/checkout/session", "/api/orders", "/api/orders/[id]", "/api/returns", "/api/admin/overview", "/api/admin/refunds", "/api/stripe/webhook"],
+    endpoints: ["/api/catalog", "/api/checkout/session", "/api/orders", "/api/orders/[id]", "/api/returns", "/api/admin/overview", "/api/admin/automations", "/api/admin/suppliers", "/api/admin/refunds", "/api/stripe/webhook"],
   }, { headers: corsHeaders(req) });
 }

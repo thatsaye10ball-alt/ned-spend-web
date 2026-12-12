@@ -18,6 +18,9 @@ export function allowedFrontOrigin(
   try { url = new URL(origin); } catch { return null; }
   if (url.protocol !== "https:" && url.hostname !== "localhost") return null;
   if (url.hostname === "ploy.ai" || url.hostname.endsWith(".ploy.ai")) return origin;
+  // The NED SPEND Ploy site's own published origin (exact host only —
+  // never all of *.ploy.build, which would credential any Ploy tenant).
+  if (url.hostname === "my-site-1e23c710.ploy.build") return origin;
   const extra = (envOrigins ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   return extra.includes(origin) ? origin : null;
 }
