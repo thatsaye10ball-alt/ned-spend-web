@@ -29,7 +29,7 @@ export function PageShell({
   const Heading = titleAsH1 ? "h1" : "h2";
   return (
     <main className="mx-auto max-w-store px-4 pb-16 pt-5 sm:px-8">
-      {/* Real logo top-left on every inner page (checkout, sign-in,
+      {/* Clean wordmark top-left on every inner page (checkout, sign-in,
           seller, supplier, admin, account, orders) — same lockup as
           the storefront header. */}
       <div className="mb-6 flex items-center justify-between gap-4 border-b border-brand-line pb-4">

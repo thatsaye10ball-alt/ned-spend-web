@@ -39,6 +39,12 @@ export function generateMetadata({ params }: { params: { id: string } }) {
   });
 }
 
+/** "pending_review" -> "Pending review" — raw status values never show. */
+function statusLabel(value: string): string {
+  const words = value.replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 const EVENT_LABELS: Record<string, string> = {
   order_placed: "Order placed",
   payment_pending: "Payment pending",
@@ -100,7 +106,7 @@ export default async function OrderDetailPage({
     <PageShell backHref="/account/orders" backLabel="← Back to your orders" eyebrow={`NED SPEND · ORDER ${order.order_number}`} title={`Order ${order.order_number}`}>
       <PageNote>
         Placed {new Date(order.created_at).toLocaleString()} · Status:{" "}
-        <b>{order.status.replaceAll("_", " ")}</b>
+        <b>{statusLabel(order.status)}</b>
         {order.shipping_city
           ? ` · Shipping to ${order.shipping_city}, ${order.shipping_state ?? ""} ${order.shipping_postal_code ?? ""}`
           : ""}
@@ -148,8 +154,9 @@ export default async function OrderDetailPage({
       <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Shipments &amp; tracking</h3>
       {shipments.length === 0 ? (
         <PageNote>
-          No shipment yet — nothing has been sent to a carrier, so there
-          is no tracking number to show.
+          Not shipped yet — nothing has been handed to a carrier, so
+          there is no tracking number to show. Tracking will appear
+          here as soon as the supplier ships your order.
         </PageNote>
       ) : (
         <Table>
@@ -174,7 +181,7 @@ export default async function OrderDetailPage({
                     (s.tracking_number ?? "No tracking number yet")
                   )}
                 </TableCell>
-                <TableCell>{s.status.replaceAll("_", " ")}</TableCell>
+                <TableCell>{statusLabel(s.status)}</TableCell>
                 <TableCell>{new Date(s.updated_at).toLocaleString()}</TableCell>
               </TableRow>
             ))}
@@ -212,7 +219,7 @@ export default async function OrderDetailPage({
           not filed, until it can be verified.
         </InfoNote>
       ) : returns.length === 0 ? (
-        <PageNote>No returns requested for this order.</PageNote>
+        <PageNote>No return has been requested for this order. If something arrives damaged, wrong, or missing, you can request a return below.</PageNote>
       ) : (
         <Table>
           <TableHeader>
@@ -227,10 +234,10 @@ export default async function OrderDetailPage({
               <TableRow key={r.id}>
                 <TableCell>{new Date(r.requested_at).toLocaleDateString()}</TableCell>
                 <TableCell>
-                  {r.reason.replaceAll("_", " ")}
+                  {statusLabel(r.reason)}
                   {r.reason_detail ? ` — ${r.reason_detail}` : ""}
                 </TableCell>
-                <TableCell>{r.status.replaceAll("_", " ")}</TableCell>
+                <TableCell>{statusLabel(r.status)}</TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -8,8 +8,7 @@
 // No supplier costs anywhere on this page.
 //
 // Styling: Tailwind utilities + shared page shell. The header/footer
-// chrome matches the homepage (logo top left, teddy bear in the logo
-// only).
+// chrome matches the homepage (clean wordmark top left, no logo image).
 
 import { notFound } from "next/navigation";
 import Link from "next/link";

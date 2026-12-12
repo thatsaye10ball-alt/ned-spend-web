@@ -27,8 +27,8 @@ center, supplier engine and admin dashboard.
 
 - Primary blue `#1769C2`, bright brand blue `#247DE8`, navy
   `#14243A`, light `#F3F7FC`, white.
-- Teddy-bear mascot in the logo only, top left. Selective use
-  elsewhere (empty states at most) — never decoration everywhere.
+- Clean NEDSPEND wordmark only, top left. No logo image / mascot
+  (removed 2026-12-11). Favicon: simple white "N" on brand blue.
 - Amazon-style organization + Temu-style discovery/deals. Copy the
   layout language, never either brand's logo, name or copy.
 

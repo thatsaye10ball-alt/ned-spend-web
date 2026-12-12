@@ -2,7 +2,7 @@
 
 Figma-style design specification for the NED SPEND storefront. Written
 2026-12-07. This is the **locked** design from the ChatGPT plan: blue
-#247DE8, white, teddy-bear mascot in the logo only, clean professional
+#247DE8, white, clean NEDSPEND wordmark (logo image removed 2026-12-11), clean professional
 shopping interface, Amazon + Temu inspiration. It is a faithful spec of
 that design — not a redesign. The live site implements this spec
 (`app/globals.css`, `tailwind.config.ts`, `components/ui/`).
@@ -17,7 +17,7 @@ that design — not a redesign. The live site implements this spec
 | --- | --- |
 | Brand name | NED SPEND |
 | Tagline | Shop More. Spend Less. |
-| Logo | `public/ned-spend-logo.png` — teddy bear + wordmark, **top left in the header only**. No teddy-bear decoration anywhere else on any page. The footer may reuse the same logo file at 40px. |
+| Logo | Clean NEDSPEND wordmark only, **top left in the header** (footer reuses the wordmark). No logo image / mascot anywhere. Favicon is a simple white "N" on brand blue (`public/favicon.svg`). |
 | Inspiration | Amazon (organized storefront, search, cart, checkout, accounts) + Temu (huge catalog, low prices, product discovery). Copy the layout language, never either brand's logo, name, or copy. |
 
 ## 2. Color tokens

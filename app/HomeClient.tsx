@@ -36,9 +36,7 @@
 // banners. Product cards are the shared components/product-card.tsx.
 // Section order is unchanged.
 //
-// Logo: the teddy bear is IN the logo only — public/ned-spend-logo.png
-// (teddy bear + wordmark), top left in the header. No teddy-bear
-// decoration anywhere else on the page.
+// Clean NEDSPEND wordmark top left in the header, no logo image.
 //
 // All shopping sections are populated from the product catalog
 // (lib/seed-products.ts, or Supabase when configured) — never from
@@ -214,7 +212,6 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
     <div className="bg-gradient-to-r from-navy via-brand-deep to-navy py-2 text-center text-[11.5px] font-semibold tracking-wide text-white">Shop More. Spend Less. <span className="px-1.5 text-white/40">|</span> Supplier-direct deals with tracked delivery</div>
     <header className="sticky top-0 z-20 flex h-[80px] shadow-[0_8px_28px_rgba(20,36,58,0.08)] items-center gap-5 border-b border-brand-line bg-white px-[max(16px,calc((100%-1280px)/2))] max-[900px]:gap-3 max-[640px]:h-auto max-[640px]:min-h-[64px] max-[640px]:flex-wrap max-[640px]:gap-2 max-[640px]:px-3 max-[640px]:py-2">
       <button className="hidden items-center border-0 bg-transparent p-1.5 text-[#263d5c] max-[640px]:flex" aria-label="Open menu" aria-expanded={mobileMenu} onClick={() => setMobileMenu(!mobileMenu)}><Menu /></button>
-      {/* Logo top left: teddy bear + wordmark, the only teddy bear on the page. */}
       <div className="mr-auto"><BrandLogo priority /></div>
       <div className="hidden items-center gap-1.5 whitespace-nowrap text-[#31527f] lg:flex"><MapPin size={17} /><div><small className="block text-[10px] text-[#78869a]">Deliver to</small><strong className="text-xs text-[#1d2c43]">United States</strong></div><ChevronDown size={14} /></div>
       {/* Regular Temu-style search bar: one big rounded pill, plain

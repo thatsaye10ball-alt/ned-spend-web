@@ -4,7 +4,7 @@
 //
 // Familiar delivery-app cart patterns the user asked for: slide-in
 // right panel on desktop, full-screen sheet on mobile, store header
-// row (teddy logo + NED SPEND), item rows with thumbnail / title /
+// row (NED SPEND wordmark), item rows with thumbnail / title /
 // options / price / pill quantity stepper / remove, "Add more items",
 // subtotal + honest delivery/tax lines (calculated at checkout, never
 // invented), genuine compare-at savings only, promo field present but
@@ -17,7 +17,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import {
   X,
   Plus,
@@ -126,19 +125,10 @@ export function CartDrawer({
           closing ? "cart-sheet-out" : "cart-sheet-in"
         }`}
       >
-        {/* Store header row — teddy logo + NED SPEND, like a
+        {/* Store header row — clean NED SPEND wordmark, like a
             delivery-app store cart header. */}
         <div className="shrink-0 border-b border-brand-line px-5 pb-4 pt-4">
           <div className="flex items-start gap-3">
-            <span className="relative shrink-0 overflow-hidden rounded-[12px] bg-white ring-1 ring-black/5">
-              <Image
-                src="/ned-spend-logo.png"
-                alt="NED SPEND teddy bear logo"
-                width={46}
-                height={46}
-                className="h-[46px] w-[46px] object-cover"
-              />
-            </span>
             <div className="min-w-0 flex-1">
               <h2 className="m-0 truncate font-display text-[19px] font-extrabold leading-tight tracking-tight text-ink">
                 NED SPEND

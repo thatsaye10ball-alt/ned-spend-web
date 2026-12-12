@@ -5,9 +5,8 @@
 // The canonical site is the Vercel production deployment:
 // https://ned-spend-web.vercel.app
 //
-// Open Graph images use the teddy-bear logo (public/ned-spend-logo.png)
-// — the brand mark — because there are no real product photographs yet
-// and no fake product photos are ever generated for listings.
+// Open Graph image is the simple "N" mark (public/favicon.svg) —
+// no logo image, and no fake product photos for listings.
 
 import type { Metadata } from "next";
 
@@ -16,7 +15,7 @@ export const SITE_NAME = "NED SPEND";
 export const SITE_TAGLINE = "Shop More. Spend Less.";
 export const SITE_DESCRIPTION =
   "NED SPEND — everyday essentials from trusted suppliers, shipped direct to you. Discover more, spend less.";
-export const SITE_OG_IMAGE = "/ned-spend-logo.png";
+export const SITE_OG_IMAGE = "/favicon.svg";
 
 export interface SiteMetadataInput {
   /** Page title without the site name (the template appends it). */
@@ -24,7 +23,7 @@ export interface SiteMetadataInput {
   description: string;
   /** Path from the site root, e.g. "/category/car-accessories". */
   path: string;
-  /** Open Graph image path. Defaults to the logo. */
+  /** Open Graph image path. Defaults to the "N" mark. */
   ogImage?: string;
   /** Gated/private pages: keep out of search indexes. */
   noindex?: boolean;

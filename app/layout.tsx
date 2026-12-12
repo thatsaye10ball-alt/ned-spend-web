@@ -22,15 +22,15 @@ export const metadata: Metadata = {
     title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
     url: SITE_URL,
-    images: [{ url: "/ned-spend-logo.png", alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
+    images: [{ url: "/favicon.svg", alt: `${SITE_NAME} — ${SITE_TAGLINE}` }],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
-    images: ["/ned-spend-logo.png"],
+    images: ["/favicon.svg"],
   },
-  icons: { icon: "/favicon.png", apple: "/ned-spend-logo.png" },
+  icons: { icon: "/favicon.svg", apple: "/favicon.png" },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
