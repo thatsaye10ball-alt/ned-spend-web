@@ -488,6 +488,72 @@ export async function cjSync(env: Env, req: Request) {
   }
   return json({ synced, autoBuy: false });
 }
+export function normalizeCjTracking(raw: unknown) {
+  const r = obj(raw);
+  const events = arr(r.trackingEvents ?? r.events ?? r.list).map((e) => { const x = obj(e);
+    return { status: str(x.status ?? x.trackStatus), message: str(x.message ?? x.description), at: str(x.time ?? x.createTime) }; });
+  const rawStatus = (str(r.status ?? r.trackStatus) ?? events[0]?.status ?? "unknown").toLowerCase();
+  const status = /deliver/.test(rawStatus) ? "delivered"
+    : /out for delivery/.test(rawStatus) ? "out_for_delivery"
+    : /transit|shipped|depart|arriv|customs/.test(rawStatus) ? "in_transit"
+    : /exception|fail|return/.test(rawStatus) ? "exception" : "unknown";
+  return { trackingNumber: str(r.trackNumber ?? r.trackingNumber), carrier: str(r.logisticName ?? r.carrier),
+    status, events };
+}
+/** Admin sets supplier tracking on an order (manual approval, never guessed). */
+export async function adminSetTracking(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!serviceConfigured(env)) return json({ error: "SUPABASE_SERVICE_ROLE_KEY missing." }, 503);
+  const body = obj(await req.json().catch(() => null));
+  const orderId = str(body.orderId) ?? "", trackingNumber = str(body.trackingNumber) ?? "";
+  if (!/^[0-9a-f-]{36}$/i.test(orderId) || !trackingNumber)
+    return json({ error: "orderId and trackingNumber required." }, 400);
+  if (body.adminApproved !== true) return json({ error: "Admin approval required." }, 400);
+  const trackingUrl = str(body.trackingUrl);
+  if (trackingUrl && !trackingUrl.startsWith("https://")) return json({ error: "trackingUrl must be https." }, 400);
+  const existing = arr((await service(env, `shipments?select=id&order_id=eq.${orderId}&order=updated_at.desc&limit=1`)).data)[0];
+  const payload = { carrier: str(body.carrier), tracking_number: trackingNumber,
+    tracking_url: trackingUrl, status: "in_transit", updated_at: new Date().toISOString() };
+  const res = existing
+    ? await service(env, `shipments?id=eq.${existing.id}`, { method: "PATCH", body: payload })
+    : await service(env, "shipments", { method: "POST", body: { order_id: orderId, ...payload } });
+  if (!res.ok) return json({ error: "Tracking could not be saved." }, 503);
+  await service(env, `orders?id=eq.${orderId}`, { method: "PATCH",
+    body: { fulfillment_status: "shipped", updated_at: new Date().toISOString() } });
+  await service(env, "order_events", { method: "POST",
+    body: { order_id: orderId, event_type: "shipped", message: "Your package is on its way. Tracking is in your account." } });
+  return json({ saved: true, orderId, trackingNumber });
+}
+/** CJ tracking sync (admin): refresh shipments that have a tracking number. */
+export async function cjTrackingSync(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!cjConfigured(env) || !serviceConfigured(env))
+    return json({ error: "CJ_API_KEY and SUPABASE_SERVICE_ROLE_KEY required in Ploy env." }, 503);
+  const ships = arr((await service(env,
+    "shipments?select=id,order_id,carrier,tracking_number,status&tracking_number=not.is.null&status=neq.delivered&limit=100")).data);
+  let synced = 0;
+  for (const ship of ships) {
+    try {
+      const t = normalizeCjTracking(await cjCall(env,
+        `/logistic/trackInfo?trackNumber=${encodeURIComponent(ship.tracking_number)}`));
+      if (t.status === "unknown") continue;
+      await service(env, `shipments?id=eq.${ship.id}`, { method: "PATCH",
+        body: { carrier: t.carrier ?? ship.carrier, status: t.status, updated_at: new Date().toISOString() } });
+      if (t.status === "delivered" || t.status === "out_for_delivery") {
+        await service(env, `orders?id=eq.${ship.order_id}`, { method: "PATCH",
+          body: { fulfillment_status: t.status === "delivered" ? "delivered" : "shipped",
+            updated_at: new Date().toISOString() } });
+        await service(env, "order_events", { method: "POST", body: { order_id: ship.order_id,
+          event_type: t.status === "delivered" ? "delivered" : "out_for_delivery",
+          message: t.status === "delivered" ? "Delivered." : "Out for delivery." } });
+      }
+      synced++;
+    } catch { /* keep last known status; never guess tracking */ }
+  }
+  return json({ synced, checked: ships.length, autoBuy: false });
+}
 export async function approveProduct(env: Env, req: Request) {
   const auth = await requireAdmin(env, req);
   if (auth.error) return auth.error;
@@ -551,7 +617,7 @@ export const AUTOMATIONS = [
   { id: "smart_pricing", mode: "manual_approval", blockedBy: "verified cost + real-time freight" },
   { id: "order_routing", mode: "manual_approval", blockedBy: "Stripe test order + admin approval" },
   { id: "auto_buy", mode: "off", blockedBy: "test orders + reconciliation + refunds + owner enable" },
-  { id: "tracking_sync", mode: "manual_approval", blockedBy: "supplier tracking feed" },
+  { id: "tracking_sync", mode: "manual_approval", blockedBy: "CJ tracking number on shipment + admin run" },
   { id: "returns", mode: "manual_approval", blockedBy: null },
   { id: "refunds", mode: "manual_approval", blockedBy: "Stripe test + admin approval" },
   { id: "emails", mode: "off", blockedBy: "email provider decision" },
