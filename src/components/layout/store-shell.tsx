@@ -34,7 +34,7 @@ function CartToast() {
             transition={{ type: "spring", stiffness: 420, damping: 32 }}
             className="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-card bg-ploy-background-inverse p-3 text-ploy-text-inverse shadow-2xl"
           >
-            <img src={product.image} alt="" className="size-14 rounded-xl object-cover" />
+            <img src={product.image} alt="" width={56} height={56} className="size-14 shrink-0 rounded-xl object-cover" />
             <div className="min-w-0 flex-1">
               <p className="text-xs font-semibold text-ploy-text-inverse-secondary">Added to cart</p>
               <p className="truncate text-sm font-bold">{product.name}</p>
@@ -43,8 +43,8 @@ function CartToast() {
             <ButtonLink href="/cart" variant="white" size="sm">
               View cart
             </ButtonLink>
-            <button type="button" aria-label="Dismiss" onClick={dismiss} className="grid size-8 place-items-center rounded-full hover:bg-ploy-neutral-inverse-s3">
-              <X className="size-4" />
+            <button type="button" aria-label="Dismiss added-to-cart message" onClick={dismiss} className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-ploy-neutral-inverse-s3">
+              <X className="size-4" aria-hidden="true" />
             </button>
           </motion.div>
         ) : null}
@@ -70,6 +70,7 @@ function MobileTabBar({ active }: { active?: TabKey }) {
         <a
           key={key}
           href={href}
+          aria-label={key === "cart" && cartCount > 0 ? `Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}` : undefined}
           aria-current={active === key ? "page" : undefined}
           className={cn(
             "flex flex-col items-center gap-0.5 rounded-xl py-1 text-xs font-semibold",
@@ -77,9 +78,9 @@ function MobileTabBar({ active }: { active?: TabKey }) {
           )}
         >
           <span className="relative">
-            <Icon className="size-5.5" />
+            <Icon className="size-5.5" aria-hidden="true" />
             {key === "cart" && cartCount > 0 ? (
-              <span className="absolute -top-1.5 -right-2.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-ploy-accent-secondary px-1 text-xs font-bold text-ploy-text-on-accent-secondary">
+              <span aria-hidden="true" className="absolute -top-1.5 -right-2.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-ploy-accent-secondary px-1 text-xs font-bold text-ploy-text-on-accent-secondary">
                 {cartCount}
               </span>
             ) : null}
@@ -113,8 +114,16 @@ export function StoreShell({
   useShopHydrated();
   return (
     <div className="store-shell flex min-h-screen flex-col bg-ploy-background-primary">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-[60] focus:rounded-button focus:bg-ploy-background-inverse focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-ploy-text-inverse"
+      >
+        Skip to main content
+      </a>
       <SiteHeader activeDepartment={activeDepartment} initialQuery={initialQuery} />
-      <main className="flex-1">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
+        {children}
+      </main>
       <SiteFooter />
       <CartToast />
       <MobileTabBar active={activeTab} />

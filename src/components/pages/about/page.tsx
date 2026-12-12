@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { HERO_IMAGE, sellers } from "@/lib/catalog";
+import { HERO_IMAGE } from "@/lib/catalog";
 import { submitForm } from "@/lib/ploy-forms/submit-form";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -14,7 +14,7 @@ const HOW_IT_WORKS = [
 
 const PRICING_RULES = [
   { title: "Real compare-at prices", body: "A deal only shows when the price is genuinely lower than the compare-at price." },
-  { title: "No countdowns", body: "No ticking timers and no \"only 2 left\". You shop at your own pace." },
+  { title: "No pressure tactics", body: "No ticking timers, no \"only 2 left\", and no invented reviews or ratings. You shop at your own pace." },
   { title: "Honest availability", body: "Stock shows as checking until the supplier confirms it." },
 ];
 
@@ -52,24 +52,37 @@ export function AboutPage() {
         <Breadcrumbs items={[{ label: "About NED SPEND" }]} />
 
         <header className="relative isolate mt-5 flex min-h-96 flex-col justify-end overflow-hidden rounded-card bg-ploy-accent-primary p-7 text-ploy-text-on-accent-primary md:min-h-128 md:p-12">
-          <img src={HERO_IMAGE} alt="" className="absolute inset-0 -z-20 size-full object-cover object-right" />
+          <img
+            src={HERO_IMAGE}
+            alt=""
+            width={3840}
+            height={1648}
+            className="absolute inset-0 -z-20 size-full object-cover object-right"
+          />
           <span className="absolute inset-0 -z-10 bg-gradient-to-r from-ploy-accent-primary via-ploy-accent-primary/70 to-transparent" />
           <h1 className="max-w-2xl font-heading typography-heading text-5xl md:text-7xl">Shop more. Spend less.</h1>
           <p className="mt-4 max-w-xl text-lg md:text-xl">
-            NED SPEND is one marketplace for everyday finds from approved suppliers and independent sellers, shipped direct and tracked in your account.
+            NED SPEND is one marketplace for everyday home, pet and car finds, shipped direct by suppliers and tracked
+            with your order.
           </p>
         </header>
 
         <section className="mt-16">
           <h2 className="font-heading typography-heading text-3xl md:text-5xl">How NED SPEND works</h2>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
-            {HOW_IT_WORKS.map((item) => (
-              <article key={item.title} className="rounded-card bg-ploy-neutral-primary-s2 p-6 md:p-8">
+          <ol className="mt-8 grid list-none gap-4 md:grid-cols-3">
+            {HOW_IT_WORKS.map((item, index) => (
+              <li key={item.title} className="rounded-card border border-ploy-border-primary bg-ploy-neutral-primary-s2 p-6 md:p-8">
+                <span
+                  aria-hidden="true"
+                  className="mb-4 grid size-10 place-items-center rounded-full bg-ploy-accent-primary font-heading text-lg font-bold text-ploy-text-on-accent-primary"
+                >
+                  {index + 1}
+                </span>
                 <h3 className="font-heading typography-heading text-2xl">{item.title}</h3>
                 <p className="mt-3 text-base text-ploy-text-secondary">{item.body}</p>
-              </article>
+              </li>
             ))}
-          </div>
+          </ol>
         </section>
 
         <section className="mt-16 rounded-card bg-ploy-accent-secondary-50 p-6 md:p-12">
@@ -91,8 +104,8 @@ export function AboutPage() {
           <div>
             <h2 className="font-heading typography-heading text-4xl md:text-5xl">Sell on NED SPEND</h2>
             <p className="mt-4 text-lg text-ploy-text-inverse-secondary">
-              Get your own storefront next to {sellers.length - 1} other stores. Shoppers pay once, you ship direct. Tell us what you sell and we'll be in
-              touch as seller onboarding opens.
+              Get your own storefront on NED SPEND. Shoppers pay once through secure checkout, you ship direct with
+              tracking. Tell us what you sell and we'll be in touch as seller onboarding opens.
             </p>
             <ButtonLink href="/sellers" variant="outlineInverse" size="md" className="mt-6">
               See seller storefronts
@@ -109,7 +122,7 @@ export function AboutPage() {
             </label>
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
               Store name
-              <input name="store" required className={inputClass} />
+              <input name="store" required autoComplete="organization" className={inputClass} />
             </label>
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
               What do you sell?

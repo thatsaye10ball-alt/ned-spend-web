@@ -13,8 +13,8 @@ import { RecentlyViewed } from "@/components/commerce/recently-viewed";
 const SHORTCUTS: { icon: LucideIcon; title: string; body: string; href: string }[] = [
   { icon: Package, title: "Orders", body: "Track, return or buy again", href: backendLinks.orders },
   { icon: Heart, title: "Saved items", body: "Things you're keeping an eye on", href: "#saved" },
-  { icon: MapPin, title: "Addresses", body: "Where your orders ship", href: "#profile" },
-  { icon: UserRound, title: "Login and security", body: "Name, email and password", href: "#profile" },
+  { icon: MapPin, title: "Addresses", body: "Opens with customer accounts", href: "#profile" },
+  { icon: UserRound, title: "Login and security", body: "Opens with customer accounts", href: "#profile" },
   { icon: Store, title: "Sell on NED SPEND", body: "Open your own storefront", href: "/about#sell" },
   { icon: LifeBuoy, title: "Help", body: "Shipping, returns and contact", href: "/support" },
 ];
@@ -42,7 +42,7 @@ export function AccountPage() {
           <section className="rounded-card bg-ploy-neutral-inverse p-7 text-ploy-text-inverse md:p-10 lg:col-span-5">
             <h1 className="font-heading typography-heading text-4xl md:text-5xl">Your account</h1>
             <p className="mt-3 text-ploy-text-inverse-secondary">
-              Sign in to see orders, tracking and saved addresses. Accounts open when checkout goes live.
+              Orders and tracking open in the NED SPEND backend. Saved items stay in this browser for now.
             </p>
             <form
               className="mt-6 flex flex-col gap-3"
@@ -56,15 +56,18 @@ export function AccountPage() {
               </label>
               <input
                 id="account-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                aria-describedby={notice ? "account-signin-note" : undefined}
                 placeholder="you@example.com"
-                className="h-12 rounded-input bg-ploy-neutral-primary-s0 px-5 text-ploy-text-primary"
+                className="h-12 rounded-input bg-ploy-neutral-primary-s0 px-5 text-ploy-text-primary placeholder:text-ploy-text-secondary"
               />
               <Button type="submit" variant="white" size="lg">
                 Continue
               </Button>
               {notice ? (
-                <p role="status" className="text-sm text-ploy-text-inverse-secondary">
+                <p id="account-signin-note" role="status" className="text-sm text-ploy-text-inverse-secondary">
                   Sign-in isn't switched on in this prototype. Your cart and saved items are kept in this browser for now.
                 </p>
               ) : null}
@@ -93,13 +96,24 @@ export function AccountPage() {
         <section id="orders" className="mt-16 scroll-mt-36">
           <h2 className="font-heading typography-heading text-3xl">Orders</h2>
           <div className="mt-5 rounded-card border border-dashed border-ploy-border-primary p-8 text-center">
-            <p className="font-bold">No orders yet</p>
-            <p className="mt-1 text-sm text-ploy-text-secondary">Orders, package tracking and returns open in the NED SPEND backend.</p><ButtonLink href={backendLinks.orders} className="mt-5">View orders and tracking</ButtonLink>
+            <p className="font-bold">Orders live in the backend</p>
+            <p className="mx-auto mt-1 max-w-md text-sm text-ploy-text-secondary">
+              Package tracking and returns are handled with your order there. Secure checkout runs through the backend
+              too.
+            </p>
+            <ButtonLink href={backendLinks.orders} className="mt-5">
+              View orders and tracking
+            </ButtonLink>
           </div>
         </section>
 
         <section id="saved" className="mt-16 scroll-mt-36">
-          <h2 className="mb-5 font-heading typography-heading text-3xl">Saved items</h2>
+          <h2 className="mb-5 font-heading typography-heading text-3xl">
+            Saved items
+            {hydrated && savedProducts.length ? (
+              <span className="sr-only"> ({savedProducts.length} saved)</span>
+            ) : null}
+          </h2>
           {hydrated && savedProducts.length ? (
             <ProductGrid products={savedProducts} columns={5} />
           ) : (

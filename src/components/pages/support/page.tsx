@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { FileText, Mail, PackageCheck, RotateCcw, type LucideIcon } from "lucide-react";
+import { ChevronDown, FileText, Mail, PackageCheck, RotateCcw, type LucideIcon } from "lucide-react";
 import { submitForm } from "@/lib/ploy-forms/submit-form";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -23,10 +23,12 @@ const SHIPPING: Faq[] = [
   { question: "Who ships my order?", answer: "Approved suppliers pack and ship straight to your door. Items from different sellers can arrive in separate parcels." },
   { question: "Where do I find tracking?", answer: "Tracking updates show in your account under Orders as soon as a supplier hands the parcel to the carrier." },
   { question: "How long will it take?", answer: "Delivery options and timing show at checkout once the supplier confirms stock. We don't promise dates we can't keep." },
+  { question: "What does \"Availability checking\" mean?", answer: "Stock has not been confirmed yet. We check with the supplier before an order is confirmed, so you are not charged for something that cannot ship." },
+  { question: "Is checkout secure?", answer: "Checkout runs through the NED SPEND backend. Order and tracking details stay with your order in the backend." },
 ];
 
 const RETURNS: Faq[] = [
-  { question: "How do I start a return?", answer: "Open the order in your account and choose the item to return. Every request is reviewed fairly." },
+  { question: "How do I start a return?", answer: "Open the order in your account and choose the item to return, or message support below with your order details. Every request is reviewed fairly." },
   { question: "When do I get my money back?", answer: "Refunds go back to your original payment method once the return is approved." },
 ];
 
@@ -38,7 +40,10 @@ function FaqList({ items }: { items: Faq[] }) {
     <div className="mt-6 flex flex-col gap-3">
       {items.map((item) => (
         <details key={item.question} className="group rounded-card bg-ploy-neutral-primary-s2 p-5 open:bg-ploy-accent-primary-50">
-          <summary className="cursor-pointer list-none text-lg font-bold marker:hidden">{item.question}</summary>
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 rounded-lg text-lg font-bold marker:hidden [&::-webkit-details-marker]:hidden">
+            {item.question}
+            <ChevronDown className="size-5 shrink-0 text-ploy-accent-primary transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
           <p className="mt-2 text-ploy-text-secondary">{item.answer}</p>
         </details>
       ))}
@@ -77,7 +82,9 @@ export function SupportPage() {
         <Breadcrumbs items={[{ label: "Help center" }]} />
         <header className="mt-5 rounded-card bg-ploy-accent-primary p-7 text-ploy-text-on-accent-primary md:p-12">
           <h1 className="font-heading typography-heading text-4xl md:text-6xl">How can we help?</h1>
-          <p className="mt-3 max-w-xl text-lg">Answers on shipping, tracking and returns, or send us a message.</p>
+          <p className="mt-3 max-w-xl text-lg">
+            Answers on tracked delivery, availability, secure checkout and returns, or send us a message.
+          </p>
           <nav aria-label="Help topics" className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
             {TOPICS.map(({ icon: Icon, title, href }) => (
               <a
@@ -106,7 +113,9 @@ export function SupportPage() {
         <section id="contact" className="mt-16 grid scroll-mt-36 gap-8 rounded-card bg-ploy-neutral-primary-s2 p-6 md:p-12 lg:grid-cols-2">
           <div>
             <h2 className="font-heading typography-heading text-3xl md:text-4xl">Contact us</h2>
-            <p className="mt-3 text-lg text-ploy-text-secondary">Tell us what's going on and we'll reply by email.</p>
+            <p className="mt-3 text-lg text-ploy-text-secondary">
+              Tell us what's going on and we'll reply by email. For a return, include your order details.
+            </p>
           </div>
           <form onSubmit={onSubmit} className="flex flex-col gap-3">
             <label className="flex flex-col gap-1.5 text-sm font-semibold">
@@ -132,7 +141,7 @@ export function SupportPage() {
                 name="message"
                 required
                 rows={4}
-                className="w-full rounded-xl border border-ploy-input-border bg-ploy-neutral-primary-s0 px-5 py-3 text-base"
+                className="w-full rounded-xl border border-ploy-input-border bg-ploy-neutral-primary-s0 px-5 py-3 text-base text-ploy-text-primary placeholder:text-ploy-text-secondary"
               />
             </label>
             <Button type="submit" size="lg" disabled={status === "sending"} className="mt-2 self-start">

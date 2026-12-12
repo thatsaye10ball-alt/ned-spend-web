@@ -31,11 +31,13 @@ export function ProductCard({ product, density = "default", className }: Product
   return (
     <article className={cn("product-card group relative flex flex-col", className)}>
       <div className="product-card__media relative aspect-square overflow-hidden rounded-card bg-ploy-neutral-primary-s3">
-        <a href={href} aria-label={product.name} className="block size-full">
+        {/* Image link duplicates the title link below, so keep it out of the tab order. */}
+        <a href={href} tabIndex={-1} aria-hidden="true" className="block size-full">
           <img
             src={product.image}
-            alt={product.name}
+            alt=""
             loading="lazy"
+            decoding="async"
             width={900}
             height={900}
             className="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
@@ -44,7 +46,7 @@ export function ProductCard({ product, density = "default", className }: Product
         <div className="pointer-events-none absolute top-2.5 left-2.5 flex flex-col items-start gap-1.5">
           {saved ? (
             <span className="rounded-button bg-ploy-accent-secondary px-2.5 py-1 text-xs font-bold text-ploy-text-on-accent-secondary">
-              -{saved.percent}%
+              <span className="sr-only">Save </span>-{saved.percent}%
             </span>
           ) : null}
           <DemoTag />
@@ -54,9 +56,10 @@ export function ProductCard({ product, density = "default", className }: Product
           onClick={() => toggleSaved(product.slug)}
           aria-pressed={hydrated && isSaved}
           aria-label={hydrated && isSaved ? `Remove ${product.name} from saved` : `Save ${product.name}`}
-          className="absolute top-2 right-2 grid size-9 place-items-center rounded-full bg-ploy-neutral-primary-s0/90 text-ploy-text-primary transition-colors hover:text-ploy-accent-secondary"
+          className="absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full bg-ploy-neutral-primary-s0/90 text-ploy-text-primary shadow-sm transition-colors hover:text-ploy-accent-secondary"
         >
           <Heart
+            aria-hidden="true"
             className={cn("size-4.5", hydrated && isSaved && "fill-ploy-accent-secondary text-ploy-accent-secondary")}
           />
         </button>
@@ -64,9 +67,9 @@ export function ProductCard({ product, density = "default", className }: Product
           type="button"
           onClick={() => addToCart(product.slug)}
           aria-label={`Add ${product.name} to cart`}
-          className="absolute right-2 bottom-2 grid size-10 place-items-center rounded-full bg-ploy-accent-primary text-ploy-text-on-accent-primary shadow-md transition-transform duration-200 hover:scale-110 active:scale-95"
+          className="absolute right-1.5 bottom-1.5 grid size-11 place-items-center rounded-full bg-ploy-accent-primary text-ploy-text-on-accent-primary shadow-md transition-transform duration-200 hover:scale-110 active:scale-95"
         >
-          <Plus className="size-5" />
+          <Plus className="size-5" aria-hidden="true" />
         </button>
       </div>
 
@@ -93,7 +96,10 @@ export function ProductCard({ product, density = "default", className }: Product
           <p className="line-clamp-2 text-sm text-ploy-text-secondary">{product.blurb}</p>
         ) : null}
         <Price product={product} className="mt-1" showSavings={density === "default"} />
-        <p className="text-xs font-semibold text-ploy-text-secondary">Availability checking</p>
+        <p className="flex items-center gap-1.5 text-xs font-semibold text-ploy-text-secondary">
+          <span aria-hidden="true" className="size-1.5 rounded-full bg-ploy-accent-primary" />
+          Availability checking
+        </p>
       </div>
     </article>
   );

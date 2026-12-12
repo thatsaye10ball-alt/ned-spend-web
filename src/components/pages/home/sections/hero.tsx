@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import { COLLECTION_IMAGES, HERO_IMAGE } from "@/lib/catalog";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -25,7 +26,7 @@ export const DEFAULT_HERO_COLLECTIONS: HeroCollection[] = [
  */
 export function HomeHero({
   headline = "Discover more. Spend less.",
-  subhead = "Everyday finds from approved suppliers and independent sellers, with one checkout and tracking in your account.",
+  subhead = "Home, pet and car finds shipped direct by suppliers, with tracked delivery and one secure checkout.",
   collections = DEFAULT_HERO_COLLECTIONS,
 }: {
   headline?: string;
@@ -33,7 +34,7 @@ export function HomeHero({
   collections?: HeroCollection[];
 }) {
   return (
-    <section className="home-hero pt-4 md:pt-6">
+    <section aria-labelledby="home-hero-title" className="home-hero pt-4 md:pt-6">
       <Container>
         <div className="home-hero__banner relative isolate overflow-hidden rounded-card bg-ploy-accent-primary">
           <img
@@ -47,7 +48,13 @@ export function HomeHero({
           {/* Readability wash on small screens where the products sit behind the copy */}
           <div className="absolute inset-0 -z-10 bg-ploy-accent-primary/85 md:hidden" aria-hidden="true" />
           <div className="flex min-h-96 flex-col justify-center px-6 pt-10 pb-28 md:min-h-128 md:px-12 md:pb-28 lg:min-h-144 lg:px-16">
-            <h1 className="home-hero__title font-heading typography-heading max-w-xl text-5xl text-ploy-text-on-accent-primary md:text-6xl lg:text-7xl">
+            <p className="home-hero__sub mb-4 w-fit rounded-button bg-ploy-neutral-primary-s0/15 px-3.5 py-1.5 text-sm font-bold tracking-wide text-ploy-text-on-accent-primary">
+              Shop more. Spend less.
+            </p>
+            <h1
+              id="home-hero-title"
+              className="home-hero__title font-heading typography-heading max-w-xl text-5xl text-ploy-text-on-accent-primary md:text-6xl lg:text-7xl"
+            >
               {headline}
             </h1>
             <p className="home-hero__sub mt-4 max-w-md text-lg text-ploy-text-inverse-secondary md:text-xl">{subhead}</p>
@@ -67,13 +74,16 @@ export function HomeHero({
             <a
               key={collection.title}
               href={collection.href}
-              className="group flex items-center gap-4 rounded-card bg-ploy-neutral-primary-s0 p-3 shadow-lg transition-shadow hover:shadow-xl"
+              className="group flex items-center gap-4 rounded-card border border-ploy-border-primary bg-ploy-neutral-primary-s0 p-3 shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
             >
               <span className="block aspect-square w-20 shrink-0 overflow-hidden rounded-xl md:w-28">
                 <img
                   src={collection.image}
                   alt=""
+                  width={400}
+                  height={400}
                   loading="lazy"
+                  decoding="async"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </span>
@@ -83,6 +93,10 @@ export function HomeHero({
                 </span>
                 <span className="text-sm text-ploy-text-secondary">{collection.note}</span>
               </span>
+              <ArrowRight
+                className="ml-auto size-5 shrink-0 text-ploy-accent-primary transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
             </a>
           ))}
         </div>

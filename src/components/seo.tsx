@@ -61,6 +61,7 @@ export function SEO({
       {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
       <meta property="og:type" content={type} />
+      <meta property="og:locale" content="en_US" />
       <meta property="og:title" content={fullTitle} />
       {resolvedSiteName && (
         <meta property="og:site_name" content={resolvedSiteName} />
@@ -68,12 +69,13 @@ export function SEO({
       {description && <meta property="og:description" content={description} />}
       {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
       {imageUrl && <meta property="og:image" content={imageUrl} />}
-      {imageAlt && <meta property="og:image:alt" content={imageAlt} />}
+      {imageUrl && imageAlt && <meta property="og:image:alt" content={imageAlt} />}
 
       <meta name="twitter:card" content={twitterCard} />
       <meta name="twitter:title" content={fullTitle} />
       {description && <meta name="twitter:description" content={description} />}
       {imageUrl && <meta name="twitter:image" content={imageUrl} />}
+      {imageUrl && imageAlt && <meta name="twitter:image:alt" content={imageAlt} />}
 
       <SeoJson schemas={graph} />
     </>

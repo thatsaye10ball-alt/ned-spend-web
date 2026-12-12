@@ -522,6 +522,28 @@
 
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  /* Visible keyboard focus everywhere (brand blue #1769C2), without
+     outlining mouse/touch interaction. */
+  :focus-visible {
+    outline: 3px solid var(--ploy-accent-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--ploy-accent-primary);
+    color: var(--ploy-text-on-accent-primary);
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   body {

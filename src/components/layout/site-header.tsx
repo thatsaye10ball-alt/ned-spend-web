@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronDown, Heart, LayoutGrid, Menu, Search, ShoppingCart, User, X } from "lucide-react";
 import { departments, getDepartment, productsInDepartment, type DepartmentSlug } from "@/lib/catalog";
@@ -17,19 +17,23 @@ export interface SiteHeaderProps {
 }
 
 function SearchForm({ initialQuery = "", className }: { initialQuery?: string; className?: string }) {
+  // Desktop and mobile search render together, so the id must be unique.
+  const inputId = useId();
   return (
     <form action="/search" method="get" role="search" className={cn("site-search relative flex items-center", className)}>
-      <label htmlFor="site-search-input" className="sr-only">
+      <label htmlFor={inputId} className="sr-only">
         Search NED SPEND
       </label>
       <Search className="pointer-events-none absolute left-4 size-5 text-ploy-text-secondary" aria-hidden="true" />
       <input
-        id="site-search-input"
+        id={inputId}
         name="q"
         type="search"
+        autoComplete="off"
+        enterKeyHint="search"
         defaultValue={initialQuery}
         placeholder="Search products, sellers and departments"
-        className="h-12 w-full rounded-input border-2 border-ploy-accent-primary bg-ploy-input-background pr-28 pl-12 text-base text-ploy-text-primary outline-none placeholder:text-ploy-text-secondary focus:bg-ploy-neutral-primary-s0"
+        className="h-12 w-full rounded-input border-2 border-ploy-accent-primary bg-ploy-input-background pr-28 pl-12 text-base text-ploy-text-primary placeholder:text-ploy-text-secondary focus:bg-ploy-neutral-primary-s0 focus-visible:outline-offset-0"
       />
       <button
         type="submit"
@@ -44,7 +48,7 @@ function SearchForm({ initialQuery = "", className }: { initialQuery?: string; c
 function CountBadge({ count }: { count: number }) {
   if (count <= 0) return null;
   return (
-    <span className="absolute -top-1.5 -right-2 grid h-5 min-w-5 place-items-center rounded-full bg-ploy-accent-secondary px-1 text-xs font-bold text-ploy-text-on-accent-secondary">
+    <span aria-hidden="true" className="absolute -top-1.5 -right-2 grid h-5 min-w-5 place-items-center rounded-full bg-ploy-accent-secondary px-1 text-xs font-bold text-ploy-text-on-accent-secondary">
       {count > 99 ? "99+" : count}
     </span>
   );
@@ -114,8 +118,11 @@ function MegaPanel({
             <span className="aspect-square overflow-hidden rounded-card bg-ploy-neutral-primary-s3">
               <img
                 src={product.image}
-                alt={product.name}
+                alt=""
+                width={400}
+                height={400}
                 loading="lazy"
+                decoding="async"
                 className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
               />
             </span>
@@ -169,7 +176,7 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
         <Container className="flex h-9 items-center justify-between gap-4 text-xs font-semibold md:text-sm">
           <p className="truncate">
             <span className="mr-2 rounded-button bg-ploy-accent-primary px-2 py-0.5 text-xs">Prototype</span>
-            Demo catalog. Products, sellers and prices are for preview only.
+            Demo catalog for preview. Availability is checked before any order is confirmed.
           </p>
           <nav aria-label="Utility" className="hidden shrink-0 items-center gap-5 md:flex">
             <a href="/deals" className="hover:underline">
@@ -193,9 +200,9 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
               <button
                 type="button"
                 aria-label="Open menu"
-                className="grid size-10 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3 lg:hidden"
+                className="grid size-11 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3 lg:hidden"
               >
-                <Menu className="size-6" />
+                <Menu className="size-6" aria-hidden="true" />
               </button>
             </Dialog.Trigger>
             <Dialog.Portal>
@@ -209,9 +216,9 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
                   </Dialog.Title>
                   <Dialog.Close
                     aria-label="Close menu"
-                    className="grid size-10 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3"
+                    className="grid size-11 place-items-center rounded-full hover:bg-ploy-neutral-primary-s3"
                   >
-                    <X className="size-5" />
+                    <X className="size-5" aria-hidden="true" />
                   </Dialog.Close>
                 </div>
                 <Dialog.Description className="sr-only">Shop by department and account links</Dialog.Description>
@@ -255,9 +262,10 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
             type="button"
             onClick={() => (megaOpen ? setMegaOpen(false) : openMega())}
             aria-expanded={megaOpen}
+            aria-controls="departments-mega-menu"
             className="hidden h-11 shrink-0 items-center gap-2 rounded-button bg-ploy-neutral-primary-s3 px-4 text-sm font-bold hover:bg-ploy-neutral-primary-s4 lg:flex"
           >
-            <LayoutGrid className="size-4" />
+            <LayoutGrid className="size-4" aria-hidden="true" />
             All departments
           </button>
 
@@ -266,27 +274,29 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
           <nav aria-label="Account" className="flex items-center gap-1 md:gap-2">
             <a
               href="/account"
-              className="hidden flex-col items-center rounded-xl px-2.5 py-1 text-xs font-semibold hover:bg-ploy-neutral-primary-s3 md:flex"
+              className="hidden min-h-11 flex-col items-center justify-center rounded-xl px-2.5 py-1 text-xs font-semibold hover:bg-ploy-neutral-primary-s3 md:flex"
             >
-              <User className="size-5.5" />
+              <User className="size-5.5" aria-hidden="true" />
               Account
             </a>
             <a
               href="/account#saved"
-              className="hidden flex-col items-center rounded-xl px-2.5 py-1 text-xs font-semibold hover:bg-ploy-neutral-primary-s3 sm:flex"
+              aria-label={hydrated && savedCount > 0 ? `Saved items, ${savedCount} saved` : "Saved items"}
+              className="hidden min-h-11 flex-col items-center justify-center rounded-xl px-2.5 py-1 text-xs font-semibold hover:bg-ploy-neutral-primary-s3 sm:flex"
             >
               <span className="relative">
-                <Heart className="size-5.5" />
+                <Heart className="size-5.5" aria-hidden="true" />
                 <CountBadge count={hydrated ? savedCount : 0} />
               </span>
               Saved
             </a>
             <a
               href="/cart"
-              className="flex flex-col items-center rounded-xl px-2.5 py-1 text-xs font-semibold hover:bg-ploy-neutral-primary-s3"
+              aria-label={cartCount > 0 ? `Cart, ${cartCount} item${cartCount === 1 ? "" : "s"}` : "Cart"}
+              className="flex min-h-11 flex-col items-center justify-center rounded-xl px-2.5 py-1 text-xs font-semibold hover:bg-ploy-neutral-primary-s3"
             >
               <span className="relative">
-                <ShoppingCart className="size-5.5" />
+                <ShoppingCart className="size-5.5" aria-hidden="true" />
                 <CountBadge count={cartCount} />
               </span>
               Cart
@@ -317,6 +327,7 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
                   key={department.slug}
                   href={`/c/${department.slug}`}
                   onMouseEnter={() => openMega(department.slug)}
+                  onFocus={() => openMega(department.slug)}
                   aria-current={activeDepartment === department.slug ? "page" : undefined}
                   className={cn(
                     "flex shrink-0 items-center gap-1 rounded-button px-3.5 py-2 text-sm font-semibold",
@@ -340,6 +351,9 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
 
           {/* Mega menu (desktop) */}
           <div
+            id="departments-mega-menu"
+            role="region"
+            aria-label="Departments menu"
             onMouseEnter={() => openMega()}
             className={cn(
               "absolute inset-x-0 top-full hidden border-b border-ploy-border-primary bg-ploy-neutral-primary-s0 shadow-xl lg:block",

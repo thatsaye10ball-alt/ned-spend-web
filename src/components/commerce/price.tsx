@@ -31,10 +31,12 @@ export function Price({
             saved ? "text-ploy-accent-secondary" : "text-ploy-text-primary",
           )}
         >
+          <span className="sr-only">{saved ? "Now " : "Price "}</span>
           {formatPrice(product.price)}
         </span>
         {saved && product.compareAt ? (
           <s className={cn("text-ploy-text-secondary", size === "lg" ? "text-lg" : "text-sm")}>
+            <span className="sr-only">Was </span>
             {formatPrice(product.compareAt)}
           </s>
         ) : null}

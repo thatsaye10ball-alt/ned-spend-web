@@ -19,8 +19,9 @@ export function DemoTag({
 }) {
   return (
     <span
+      title="Demo product for preview only"
       className={cn(
-        "inline-flex items-center rounded-button px-2 py-0.5 text-xs font-semibold",
+        "inline-flex items-center rounded-button border border-ploy-border-primary px-2 py-0.5 text-xs font-bold tracking-wide uppercase",
         tone === "light"
           ? "bg-ploy-neutral-primary-s0/90 text-ploy-text-secondary"
           : "bg-ploy-neutral-primary-s4 text-ploy-text-secondary",
@@ -28,6 +29,7 @@ export function DemoTag({
       )}
     >
       {label}
+      <span className="sr-only"> product, preview only</span>
     </span>
   );
 }

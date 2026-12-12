@@ -15,7 +15,7 @@ import { ProductCard } from "@/components/commerce/product-card";
  */
 export function HomeDeals({
   title = "Today's deals",
-  note = "Real savings against the compare-at price. No countdowns, no fake scarcity.",
+  note = "Savings are shown against the compare-at price. Demo catalog: no countdowns, no fake scarcity, no invented reviews.",
 }: {
   title?: string;
   note?: string;
@@ -26,12 +26,14 @@ export function HomeDeals({
   const seller = getSeller(featured.sellerSlug);
 
   return (
-    <section className="home-deals mt-16">
+    <section aria-labelledby="home-deals-title" className="home-deals mt-16">
       <Container>
         <div className="rounded-card bg-ploy-accent-secondary-50 p-4 md:p-8">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="font-heading typography-heading text-3xl text-ploy-accent-secondary md:text-4xl">{title}</h2>
+              <h2 id="home-deals-title" className="font-heading typography-heading text-3xl text-ploy-accent-secondary md:text-4xl">
+                {title}
+              </h2>
               <p className="mt-1.5 max-w-xl text-sm text-ploy-text-secondary md:text-base">{note}</p>
             </div>
             <ButtonLink href="/deals" variant="deal" size="md">
@@ -41,18 +43,26 @@ export function HomeDeals({
 
           <div className="grid gap-6 lg:grid-cols-12">
             <article className="group relative overflow-hidden rounded-card bg-ploy-neutral-primary-s0 lg:col-span-4">
-              <a href={`/p/${featured.slug}`} className="block aspect-[4/3] overflow-hidden bg-ploy-neutral-primary-s3">
+              <a
+                href={`/p/${featured.slug}`}
+                tabIndex={-1}
+                aria-hidden="true"
+                className="block aspect-[4/3] overflow-hidden bg-ploy-neutral-primary-s3"
+              >
                 <img
                   src={featured.image}
-                  alt={featured.name}
+                  alt=""
+                  width={900}
+                  height={675}
                   loading="lazy"
+                  decoding="async"
                   className="size-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </a>
               <div className="absolute top-4 left-4 flex items-center gap-2">
                 {featuredSaving ? (
                   <span className="rounded-button bg-ploy-accent-secondary px-3 py-1.5 text-sm font-bold text-ploy-text-on-accent-secondary">
-                    Save {featuredSaving.percent}%
+                    <span className="sr-only">Featured deal: </span>Save {featuredSaving.percent}%
                   </span>
                 ) : null}
                 <DemoTag />
@@ -66,16 +76,21 @@ export function HomeDeals({
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-baseline gap-2">
                     <span className="font-heading text-3xl font-bold text-ploy-accent-secondary">
+                      <span className="sr-only">Now </span>
                       {formatPrice(featured.price)}
                     </span>
                     {featured.compareAt ? (
-                      <s className="text-lg text-ploy-text-secondary">{formatPrice(featured.compareAt)}</s>
+                      <s className="text-lg text-ploy-text-secondary">
+                        <span className="sr-only">Was </span>
+                        {formatPrice(featured.compareAt)}
+                      </s>
                     ) : null}
                   </div>
-                  <Button onClick={() => addToCart(featured.slug)} size="lg">
+                  <Button onClick={() => addToCart(featured.slug)} size="lg" aria-label={`Add ${featured.name} to cart`}>
                     Add to cart
                   </Button>
                 </div>
+                <p className="text-xs font-semibold text-ploy-text-secondary">Availability checking</p>
               </div>
             </article>
 
