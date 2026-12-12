@@ -93,6 +93,7 @@ export function CatalogBrowser({
     () => syncWithUrl && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("sale") === "1",
   );
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [shown, setShown] = useState(24);
 
   // Write shareable filters back to the URL without a reload.
   useEffect(() => {
@@ -128,6 +129,9 @@ export function CatalogBrowser({
     return sortProducts(filtered, sort);
   }, [products, sub, department, seller, onSale, band, sort]);
 
+  const filterKey = [sub, department, band, seller, onSale, sort, products.length].join("|");
+  const [lastFilterKey, setLastFilterKey] = useState(filterKey);
+  if (filterKey !== lastFilterKey) { setLastFilterKey(filterKey); setShown(24); }
   const activeCount = [sub, department, band, seller, onSale ? "sale" : null].filter(Boolean).length;
   const clearAll = () => {
     setSub(null);
@@ -277,7 +281,14 @@ export function CatalogBrowser({
             </label>
           </div>
         </div>
-        <ProductGrid products={visible} columns={columns} emptyMessage={emptyMessage} />
+        <ProductGrid products={visible.slice(0, shown)} columns={columns} emptyMessage={emptyMessage} />
+        {shown < visible.length ? (
+          <div className="mt-8 text-center">
+            <Button variant="secondary" size="lg" onClick={() => setShown((n) => n + 24)}>
+              Show more ({visible.length - shown} remaining)
+            </Button>
+          </div>
+        ) : null}
       </div>
 
       {filtersOpen ? (

@@ -4,6 +4,7 @@
  * this file alone (keep the same return shapes).
  */
 import { DEPARTMENTS, PRODUCTS, SELLERS } from "./data";
+import { DRAFT_500_PRODUCTS } from "./draft-500";
 import type { Department, DepartmentSlug, Product, Seller } from "./types";
 
 export * from "./types";
@@ -11,7 +12,7 @@ export { COLLECTION_IMAGES, HERO_IMAGE } from "./data";
 
 export const departments: Department[] = DEPARTMENTS;
 export const sellers: Seller[] = SELLERS;
-export const products: Product[] = PRODUCTS;
+export const products: Product[] = [...PRODUCTS, ...DRAFT_500_PRODUCTS];
 
 export function getDepartment(slug: string): Department | undefined {
   return DEPARTMENTS.find((department) => department.slug === slug);
@@ -22,15 +23,15 @@ export function getSeller(slug: string): Seller | undefined {
 }
 
 export function getProduct(slug: string): Product | undefined {
-  return PRODUCTS.find((product) => product.slug === slug);
+  return products.find((product) => product.slug === slug);
 }
 
 export function productsInDepartment(slug: DepartmentSlug): Product[] {
-  return PRODUCTS.filter((product) => product.department === slug);
+  return products.filter((product) => product.department === slug);
 }
 
 export function productsBySeller(slug: string): Product[] {
-  return PRODUCTS.filter((product) => product.sellerSlug === slug);
+  return products.filter((product) => product.sellerSlug === slug);
 }
 
 /** Savings in dollars and whole percent. Only genuine compare-at prices count. */
@@ -44,24 +45,24 @@ export function savings(product: Product): { amount: number; percent: number } |
 }
 
 export function deals(): Product[] {
-  return PRODUCTS.filter((product) => savings(product) !== null).sort(
+  return products.filter((product) => savings(product) !== null).sort(
     (a, b) => (savings(b)?.percent ?? 0) - (savings(a)?.percent ?? 0),
   );
 }
 
 export function tagged(tag: Product["tags"][number]): Product[] {
-  return PRODUCTS.filter((product) => product.tags.includes(tag));
+  return products.filter((product) => product.tags.includes(tag));
 }
 
 export function newArrivals(limit = 10): Product[] {
-  return [...PRODUCTS].sort((a, b) => b.listedAt.localeCompare(a.listedAt)).slice(0, limit);
+  return [...products].sort((a, b) => b.listedAt.localeCompare(a.listedAt)).slice(0, limit);
 }
 
 export function relatedProducts(product: Product, limit = 8): Product[] {
-  const sameDepartment = PRODUCTS.filter(
+  const sameDepartment = products.filter(
     (item) => item.department === product.department && item.slug !== product.slug,
   );
-  const others = PRODUCTS.filter(
+  const others = products.filter(
     (item) => item.department !== product.department && item.tags.includes("trending"),
   );
   return [...sameDepartment, ...others].slice(0, limit);
@@ -71,7 +72,7 @@ export function relatedProducts(product: Product, limit = 8): Product[] {
 export function searchProducts(query: string): Product[] {
   const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
   if (terms.length === 0) return [];
-  return PRODUCTS.filter((product) => {
+  return products.filter((product) => {
     const department = getDepartment(product.department)?.name ?? "";
     const seller = getSeller(product.sellerSlug)?.name ?? "";
     const haystack = [product.name, product.blurb, department, product.subcategory, seller]
