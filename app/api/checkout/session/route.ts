@@ -9,6 +9,7 @@ import { fetchActiveProductsWithStock } from "../../../../lib/supabase";
 import { mergeLiveCatalog } from "../../../../lib/live-catalog";
 import { stripeConfigStatus, validateCheckoutItems, buildStripeLineItems, checkoutMetadata, checkoutOrigin, validCheckoutIdempotencyKey } from "../../../../lib/stripe-checkout";
 import { getStripe } from "../../../../lib/stripe-server";
+import { getSessionUser } from "../../../../lib/supabase-server";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,6 +43,7 @@ export async function POST(req: Request) {
   if (errors.length) return NextResponse.json({ error: errors.join(" ") }, { status: 400 });
 
   const origin = checkoutOrigin(process.env, req.url);
+  const user = await getSessionUser().catch(() => null);
   try {
     const idempotencyKey = validCheckoutIdempotencyKey(req.headers.get("idempotency-key"));
     const session = await stripe.checkout.sessions.create({
@@ -50,8 +52,10 @@ export async function POST(req: Request) {
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/checkout/cancel`,
       shipping_address_collection: { allowed_countries: ["US"] },
-      metadata: checkoutMetadata(lines),
-      payment_intent_data: { metadata: checkoutMetadata(lines) },
+      client_reference_id: user?.id,
+      customer_email: user?.email,
+      metadata: checkoutMetadata(lines, user?.id),
+      payment_intent_data: { metadata: checkoutMetadata(lines, user?.id) },
     }, idempotencyKey ? { idempotencyKey: `ned-checkout-${idempotencyKey}` } : undefined);
     if (!session.url) return NextResponse.json({ error: "Stripe did not return a checkout URL." }, { status: 502 });
     return NextResponse.json({ url: session.url, sessionId: session.id, mode: "test" });

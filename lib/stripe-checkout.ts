@@ -104,7 +104,7 @@ export function buildStripeLineItems(lines: ValidatedLine[]) {
   return items;
 }
 
-export function checkoutMetadata(lines: ValidatedLine[]): Record<string, string> {
+export function checkoutMetadata(lines: ValidatedLine[], customerUserId?: string | null): Record<string, string> {
   const { subtotalCents, shippingCents, totalCents } = checkoutTotals(lines);
   return {
     source: "ned-spend-web",
@@ -116,6 +116,7 @@ export function checkoutMetadata(lines: ValidatedLine[]): Record<string, string>
     tax_cents: "0",
     tax_status: "not_configured_test_only",
     total_cents: String(totalCents),
+    ...(customerUserId ? { customer_user_id: customerUserId } : {}),
   };
 }
 

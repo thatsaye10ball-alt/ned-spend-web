@@ -39,8 +39,8 @@ OK under the no-live-while-fixing rule.
    `payment_intent.succeeded`, `payment_intent.payment_failed`,
    `charge.refunded`. Copy the signing secret (`whsec_…`) into Vercel
    as `STRIPE_WEBHOOK_SECRET`.
-5. Migration 0009 (durable webhook idempotency) was applied and
-   verified 2026-12-11 — no action needed.
+5. Migration 0009 applied/verified 2026-12-11. Apply migration
+   0011 (Stripe order creation) in Supabase SQL Editor next.
 6. Redeploy Vercel (env vars need a new deployment).
 7. Test: use a product with **fresh confirmed stock** (unconfirmed/
    seed stock is blocked by design) → checkout → Pay with Stripe test
@@ -60,10 +60,11 @@ OK under the no-live-while-fixing rule.
   outage blocks instead of seed charging; Idempotency-Key supported;
   flat $5.99 shipping estimate line; tax $0 until Stripe Tax enabled.
 - `POST /api/stripe/webhook`: raw-body signature verification,
-  live-mode events refused, event id claimed once (idempotency),
-  minimal logging. No order creation / supplier purchasing / refunds
-  yet — unlock only after test order + refund + reconciliation pass
-  and owner approves live mode.
+  live-mode events refused, event id claimed once (idempotency).
+  Paid sessions create the order exactly once (migration 0011 +
+  service role required, else 503 so Stripe retries); reconciliation
+  mismatch = payment_review; refund/failed/expired reconcile.
+  No supplier purchasing / auto-buy / automatic refunds.
 - `/checkout/success`, `/checkout/cancel` pages.
 - Disabled (503 + honest UI) unless test flag + `sk_test_`/`rk_test_` +
   `whsec_` all present.

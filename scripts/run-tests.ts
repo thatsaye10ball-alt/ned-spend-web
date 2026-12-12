@@ -2,6 +2,8 @@ import { AUTOMATIONS, autoBuyAllowed, planAutomation, allowedFrontOriginTest, to
 import { serializeCartTransfer, parseCartTransfer, applyCartTransfer } from "../lib/cart-transfer";
 import { SUPPLIER_APIS, supplierApiStatus, normalizeSupplierProduct, draftImportPlan, supplierOrderDraft, normalizeTracking } from "../lib/supplier-apis";
 import * as massImport from "../lib/mass-import";
+import { normalizeCjProduct, normalizeCjInventory, normalizeCjFreight, normalizeCjTracking, buildCjOrderDraft, cjSuggestedRetailCents, cjConfigured } from "../lib/cj-api";
+import { parseCheckoutItemsMetadata, reconcileCheckoutSession, orderNumberForSession } from "../lib/order-reconciliation";
 // NED SPEND — QA tests (run with `npm test`, no network, no DB).
 //
 // Covers the three things that must never silently break:
@@ -1660,5 +1662,32 @@ test("mass import 8M: pagination/checkpoint/dedupe/gates, nothing publishes unve
     assert.strictEqual(d.publishAllowed, false); assert.strictEqual(d.status, "needs_review");
   }
   assert.strictEqual(m.capacityEstimate().pages, 16_000);
+});
+test("CJ adapter: product/stock/freight/tracking normalize, order draft never buys", () => {
+  const p = normalizeCjProduct({ pid: "123456", productNameEn: "Pet Brush", productSku: "CJ-1", bigImage: "https://img.example/a.jpg", productImageSet: ["http://bad/x.jpg"], sellPrice: "11.60", listedNum: 298, variants: [{ vid: "v1", variantSku: "CJ-1-A", variantSellPrice: 11.6, variantImage: "https://img.example/b.jpg" }] });
+  assert.strictEqual(p.status, "draft"); assert.strictEqual(p.costCents, 1160);
+  assert.deepStrictEqual(p.imageUrls, ["https://img.example/a.jpg", "https://img.example/b.jpg"]);
+  assert.strictEqual(p.photoPermissionConfirmed, true);
+  const inv = normalizeCjInventory({ variantInventories: [{ vid: "v1", inventory: [{ countryCode: "US", totalInventory: 475 }, { countryCode: "CN", totalInventory: 900 }] }] });
+  assert.strictEqual(inv.usStock, 475); assert.strictEqual(inv.stockState, "confirmed");
+  assert.strictEqual(normalizeCjInventory({ variantInventories: [] }).stockState, "checking");
+  const freight = normalizeCjFreight([{ logisticName: "Yanwen", logisticPrice: 4.5, logisticAging: "5-8" }]);
+  assert.strictEqual(freight[0].shippingCents, 450); assert.strictEqual(freight[0].deliveryDaysMax, 8);
+  assert.ok((cjSuggestedRetailCents(1160, 450) ?? 0) > 1610);
+  assert.strictEqual(cjSuggestedRetailCents(1160, null), null);
+  assert.strictEqual(normalizeCjTracking({ trackNumber: "T1", status: "in_transit" }).guessed, false);
+  const held = buildCjOrderDraft({ orderId: "o1", paymentVerified: false, adminApproved: false, logisticName: null, items: [] });
+  assert.strictEqual(held.action, "held"); assert.strictEqual(held.supplierOrderPlaced, false);
+  const ready = buildCjOrderDraft({ orderId: "o1", paymentVerified: true, adminApproved: true, logisticName: "Yanwen", items: [{ vid: "v1", quantity: 1 }] });
+  assert.strictEqual(ready.action, "awaiting_admin_approval"); assert.strictEqual(ready.supplierOrderPlaced, false);
+  assert.strictEqual(cjConfigured({}), false); assert.strictEqual(cjConfigured({ CJ_API_KEY: "x" }), true);
+});
+test("Stripe reconciliation: metadata totals/items, mismatch flagged", () => {
+  assert.deepStrictEqual(parseCheckoutItemsMetadata("a-kitx2,b-kitx1,bad"), [{ slug: "a-kit", quantity: 2 }, { slug: "b-kit", quantity: 1 }]);
+  const md = { mode: "test", items: "a-kitx1", subtotal_cents: "4499", shipping_cents: "599", tax_cents: "0", total_cents: "5098" };
+  assert.strictEqual(reconcileCheckoutSession({ amount_total: 5098, currency: "usd", metadata: md }).ok, true);
+  assert.strictEqual(reconcileCheckoutSession({ amount_total: 9999, currency: "usd", metadata: md }).ok, false);
+  assert.strictEqual(reconcileCheckoutSession({ amount_total: 5098, currency: "usd", metadata: { ...md, mode: "live" } }).ok, false);
+  assert.ok(orderNumberForSession("cs_test_abc123").startsWith("NED-"));
 });
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);
