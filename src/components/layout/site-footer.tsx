@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { submitForm } from "@/lib/ploy-forms/submit-form";
+import { backendLinks } from "@/lib/backend";
 import { departments } from "@/lib/catalog";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -19,7 +20,7 @@ const FOOTER_COLUMNS: Array<{ title: string; links: Array<[string, string]> }> =
     title: "Your account",
     links: [
       ["/account", "Account"],
-      ["/account#orders", "Orders"],
+      [backendLinks.orders, "Orders"],
       ["/account#saved", "Saved items"],
       ["/cart", "Cart"],
     ],
@@ -28,8 +29,8 @@ const FOOTER_COLUMNS: Array<{ title: string; links: Array<[string, string]> }> =
     title: "Help",
     links: [
       ["/support", "Help center"],
-      ["/support#shipping", "Shipping & tracking"],
-      ["/support#returns", "Returns & refunds"],
+      [backendLinks.orders, "Shipping & tracking"],
+      [backendLinks.returns, "Returns & refunds"],
       ["/support#contact", "Contact us"],
     ],
   },

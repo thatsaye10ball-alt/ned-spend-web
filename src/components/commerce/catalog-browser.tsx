@@ -76,24 +76,23 @@ export function CatalogBrowser({
   emptyMessage = "Nothing matches these filters yet. Try clearing one.",
   columns = 4,
 }: CatalogBrowserProps) {
-  const [sort, setSort] = useState<SortKey>(initialSort);
-  const [sub, setSub] = useState<string | null>(null);
+  const [sort, setSort] = useState<SortKey>(() => {
+    if (!syncWithUrl || typeof window === "undefined") return initialSort;
+    const urlSort = new URLSearchParams(window.location.search).get("sort");
+    return isSortKey(urlSort) ? urlSort : initialSort;
+  });
+  const [sub, setSub] = useState<string | null>(() => {
+    if (!syncWithUrl || typeof window === "undefined") return null;
+    const urlSub = new URLSearchParams(window.location.search).get("sub");
+    return urlSub && subcategories?.includes(urlSub) ? urlSub : null;
+  });
   const [department, setDepartment] = useState<DepartmentSlug | null>(null);
   const [band, setBand] = useState<PriceBand | null>(null);
   const [seller, setSeller] = useState<string | null>(null);
-  const [onSale, setOnSale] = useState(false);
+  const [onSale, setOnSale] = useState(
+    () => syncWithUrl && typeof window !== "undefined" && new URLSearchParams(window.location.search).get("sale") === "1",
+  );
   const [filtersOpen, setFiltersOpen] = useState(false);
-
-  // Read filters from the URL once on the client (pages are prerendered).
-  useEffect(() => {
-    if (!syncWithUrl) return;
-    const params = new URLSearchParams(window.location.search);
-    const urlSort = params.get("sort");
-    if (isSortKey(urlSort)) setSort(urlSort);
-    const urlSub = params.get("sub");
-    if (urlSub && subcategories?.includes(urlSub)) setSub(urlSub);
-    if (params.get("sale") === "1") setOnSale(true);
-  }, [syncWithUrl, subcategories]);
 
   // Write shareable filters back to the URL without a reload.
   useEffect(() => {

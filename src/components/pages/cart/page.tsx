@@ -6,6 +6,7 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { ProductGrid } from "@/components/commerce/product-grid";
+import { backendLinks } from "@/lib/backend";
 import { ProductRail } from "@/components/commerce/product-rail";
 
 interface Line {
@@ -162,12 +163,12 @@ export function CartPage() {
                     <dd>{formatPrice(subtotal)}</dd>
                   </div>
                 </dl>
-                <Button block size="lg" className="mt-6" disabled>
+                <ButtonLink href={backendLinks.checkout} block size="lg" className="mt-6">
                   <Lock />
-                  Checkout coming soon
-                </Button>
+                  Secure checkout
+                </ButtonLink>
                 <p className="mt-3 text-sm text-ploy-text-secondary">
-                  This is a private prototype. Live checkout stays off until Stripe test orders pass, so nothing is charged.
+                  Checkout runs on the NED SPEND backend with Stripe test mode. Nothing is charged live until test orders pass and stock is confirmed.
                 </p>
               </div>
             </aside>

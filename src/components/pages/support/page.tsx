@@ -4,11 +4,12 @@ import { submitForm } from "@/lib/ploy-forms/submit-form";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
+import { backendLinks } from "@/lib/backend";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 
 const TOPICS: { icon: LucideIcon; title: string; href: string }[] = [
-  { icon: PackageCheck, title: "Shipping and tracking", href: "#shipping" },
-  { icon: RotateCcw, title: "Returns and refunds", href: "#returns" },
+  { icon: PackageCheck, title: "Shipping and tracking", href: backendLinks.orders },
+  { icon: RotateCcw, title: "Returns and refunds", href: backendLinks.returns },
   { icon: Mail, title: "Contact us", href: "#contact" },
   { icon: FileText, title: "Policies", href: "#policies" },
 ];

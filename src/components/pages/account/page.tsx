@@ -7,10 +7,11 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { ProductGrid } from "@/components/commerce/product-grid";
+import { backendLinks } from "@/lib/backend";
 import { RecentlyViewed } from "@/components/commerce/recently-viewed";
 
 const SHORTCUTS: { icon: LucideIcon; title: string; body: string; href: string }[] = [
-  { icon: Package, title: "Orders", body: "Track, return or buy again", href: "#orders" },
+  { icon: Package, title: "Orders", body: "Track, return or buy again", href: backendLinks.orders },
   { icon: Heart, title: "Saved items", body: "Things you're keeping an eye on", href: "#saved" },
   { icon: MapPin, title: "Addresses", body: "Where your orders ship", href: "#profile" },
   { icon: UserRound, title: "Login and security", body: "Name, email and password", href: "#profile" },
@@ -93,7 +94,7 @@ export function AccountPage() {
           <h2 className="font-heading typography-heading text-3xl">Orders</h2>
           <div className="mt-5 rounded-card border border-dashed border-ploy-border-primary p-8 text-center">
             <p className="font-bold">No orders yet</p>
-            <p className="mt-1 text-sm text-ploy-text-secondary">Orders and tracking show here once live checkout opens.</p>
+            <p className="mt-1 text-sm text-ploy-text-secondary">Orders, package tracking and returns open in the NED SPEND backend.</p><ButtonLink href={backendLinks.orders} className="mt-5">View orders and tracking</ButtonLink>
           </div>
         </section>
 
