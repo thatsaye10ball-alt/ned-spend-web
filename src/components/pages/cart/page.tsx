@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { ProductGrid } from "@/components/commerce/product-grid";
-import { backendLinks } from "@/lib/backend";
+import { checkoutWithCart } from "@/lib/backend";
 import { ProductRail } from "@/components/commerce/product-rail";
 
 interface Line {
@@ -163,12 +163,12 @@ export function CartPage() {
                     <dd>{formatPrice(subtotal)}</dd>
                   </div>
                 </dl>
-                <ButtonLink href={backendLinks.checkout} block size="lg" className="mt-6">
+                <ButtonLink href={checkoutWithCart(lines.map(({ product, quantity }) => ({ slug: product.slug, quantity })))} block size="lg" className="mt-6">
                   <Lock />
                   Secure checkout
                 </ButtonLink>
                 <p className="mt-3 text-sm text-ploy-text-secondary">
-                  Checkout runs on the NED SPEND backend with Stripe test mode. Nothing is charged live until test orders pass and stock is confirmed.
+                  Your cart carries over to secure checkout on the NED SPEND backend (Stripe test mode). Nothing is charged live until test orders pass and stock is confirmed.
                 </p>
               </div>
             </aside>

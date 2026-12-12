@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, Heart, Minus, PackageSearch, Plus, RotateCcw, ShieldCheck } from "lucide-react";
 import { formatPrice, getDepartment, getSeller, getProduct, products, relatedProducts, savings } from "@/lib/catalog";
 import { addToCart, useShopHydrated, useShopStore } from "@/lib/store/shop-store";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
+import { checkoutWithCart } from "@/lib/backend";
 import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
@@ -133,6 +134,9 @@ export function ProductPage({ slug }: { slug: string }) {
                 <Button size="lg" className="flex-1" onClick={() => addToCart(product.slug, quantity)}>
                   Add to cart
                 </Button>
+                <ButtonLink size="lg" variant="secondary" className="flex-1" href={checkoutWithCart([{ slug: product.slug, quantity }])}>
+                  Buy now
+                </ButtonLink>
                 <Button
                   variant="secondary"
                   size="icon"
@@ -155,7 +159,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 <li className="flex gap-3">
                   <ShieldCheck className="mt-0.5 size-5 shrink-0 text-ploy-accent-primary" aria-hidden="true" />
                   <span>
-                    <span className="font-bold">Checkout is off in this prototype.</span> Nothing is charged and no order is placed.
+                    <span className="font-bold">Secure checkout on the NED SPEND backend.</span> Stripe test mode for now — nothing is charged live until test orders pass and stock is confirmed.
                   </span>
                 </li>
                 <li className="flex gap-3">

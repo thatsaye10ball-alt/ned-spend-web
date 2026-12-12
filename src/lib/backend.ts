@@ -13,3 +13,26 @@ export const backendLinks = {
   ordersApi: `${BACKEND_URL}/api/orders`,
   healthApi: `${BACKEND_URL}/api/health`,
 };
+
+/**
+ * Checkout link carrying the Ploy cart to the backend checkout.
+ * Slugs + quantities only — no prices or personal data in the URL;
+ * the backend re-prices from its own catalog and re-validates stock.
+ * Format must stay in sync with backend lib/cart-transfer.ts:
+ *   /checkout?source=ploy&cart=slug:qty,slug:qty
+ */
+export function checkoutWithCart(
+  lines: { slug: string; quantity: number }[],
+): string {
+  const merged = new Map<string, number>();
+  for (const line of lines) {
+    if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(line.slug)) continue;
+    const qty = Math.max(0, Math.min(99, Math.floor(line.quantity)));
+    if (!Number.isFinite(qty) || qty <= 0) continue;
+    merged.set(line.slug, Math.min(99, (merged.get(line.slug) ?? 0) + qty));
+    if (merged.size >= 50) break;
+  }
+  if (merged.size === 0) return backendLinks.checkout;
+  const cart = [...merged.entries()].map(([slug, qty]) => `${slug}:${qty}`).join(",");
+  return `${backendLinks.checkout}?source=ploy&cart=${encodeURIComponent(cart)}`;
+}
