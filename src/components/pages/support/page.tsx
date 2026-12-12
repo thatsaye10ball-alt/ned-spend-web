@@ -4,12 +4,12 @@ import { submitForm } from "@/lib/ploy-forms/submit-form";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
-import { backendLinks } from "@/lib/backend";
+import { siteLinks } from "@/lib/backend";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 
 const TOPICS: { icon: LucideIcon; title: string; href: string }[] = [
-  { icon: PackageCheck, title: "Shipping and tracking", href: backendLinks.orders },
-  { icon: RotateCcw, title: "Returns and refunds", href: backendLinks.returns },
+  { icon: PackageCheck, title: "Shipping and tracking", href: siteLinks.orders },
+  { icon: RotateCcw, title: "Returns and refunds", href: siteLinks.returns },
   { icon: Mail, title: "Contact us", href: "#contact" },
   { icon: FileText, title: "Policies", href: "#policies" },
 ];
@@ -24,7 +24,7 @@ const SHIPPING: Faq[] = [
   { question: "Where do I find tracking?", answer: "Tracking updates show in your account under Orders as soon as a supplier hands the parcel to the carrier." },
   { question: "How long will it take?", answer: "Delivery options and timing show at checkout once the supplier confirms stock. We don't promise dates we can't keep." },
   { question: "What does \"Availability checking\" mean?", answer: "Stock has not been confirmed yet. We check with the supplier before an order is confirmed, so you are not charged for something that cannot ship." },
-  { question: "Is checkout secure?", answer: "Checkout runs through the NED SPEND backend. Order and tracking details stay with your order in the backend." },
+  { question: "Is checkout secure?", answer: "Checkout is secure by Stripe. Order and tracking details stay in your NED SPEND account." },
 ];
 
 const RETURNS: Faq[] = [

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { submitForm } from "@/lib/ploy-forms/submit-form";
-import { backendLinks } from "@/lib/backend";
+import { siteLinks } from "@/lib/backend";
 import { departments } from "@/lib/catalog";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -20,7 +20,7 @@ const FOOTER_COLUMNS: Array<{ title: string; links: Array<[string, string]> }> =
     title: "Your account",
     links: [
       ["/account", "Account"],
-      [backendLinks.orders, "Orders"],
+      [siteLinks.orders, "Orders"],
       ["/account#saved", "Saved items"],
       ["/cart", "Cart"],
     ],
@@ -29,8 +29,8 @@ const FOOTER_COLUMNS: Array<{ title: string; links: Array<[string, string]> }> =
     title: "Help",
     links: [
       ["/support", "Help center"],
-      [backendLinks.orders, "Shipping & tracking"],
-      [backendLinks.returns, "Returns & refunds"],
+      [siteLinks.orders, "Shipping & tracking"],
+      [siteLinks.returns, "Returns & refunds"],
       ["/support#contact", "Contact us"],
     ],
   },
@@ -131,7 +131,7 @@ export function SiteFooter() {
               checkout.
             </p>
             <ul className="mt-5 flex flex-col gap-1.5 text-sm font-semibold text-ploy-text-inverse-secondary">
-              <li>Secure checkout through the NED SPEND backend</li>
+              <li>Secure checkout by Stripe</li>
               <li>Availability checked before an order is confirmed</li>
               <li>Returns handled through support</li>
             </ul>

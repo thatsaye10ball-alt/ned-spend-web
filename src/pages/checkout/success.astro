@@ -1,0 +1,8 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { CheckoutResultPage } from "@/components/pages/checkout/result";
+export const prerender = true;
+---
+<Layout title="Order received | NED SPEND" description="Your NED SPEND order was received." noindex={true}>
+  <CheckoutResultPage client:load ok={true} />
+</Layout>

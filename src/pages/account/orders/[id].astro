@@ -1,0 +1,9 @@
+---
+import Layout from "../../../layouts/Layout.astro";
+import { OrderDetailPage } from "@/components/pages/orders/detail";
+export const prerender = false;
+const { id } = Astro.params;
+---
+<Layout title="Your order | NED SPEND" description="NED SPEND order, package tracking and returns." noindex={true}>
+  <OrderDetailPage client:load id={id ?? ""} />
+</Layout>

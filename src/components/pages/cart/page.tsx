@@ -1,4 +1,4 @@
-import { Lock, Minus, Plus, Trash2 } from "lucide-react";
+import { Minus, Plus, Trash2 } from "lucide-react";
 import { formatPrice, getProduct, getSeller, savings, tagged, type Product } from "@/lib/catalog";
 import { useShopHydrated, useShopStore } from "@/lib/store/shop-store";
 import { Button, ButtonLink } from "@/components/ui/button";
@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { ProductGrid } from "@/components/commerce/product-grid";
-import { checkoutWithCart } from "@/lib/backend";
+import { CheckoutButton } from "@/components/commerce/checkout-button";
 import { ProductRail } from "@/components/commerce/product-rail";
 
 interface Line {
@@ -163,12 +163,9 @@ export function CartPage() {
                     <dd>{formatPrice(subtotal)}</dd>
                   </div>
                 </dl>
-                <ButtonLink href={checkoutWithCart(lines.map(({ product, quantity }) => ({ slug: product.slug, quantity })))} block size="lg" className="mt-6">
-                  <Lock />
-                  Secure checkout
-                </ButtonLink>
+                <span className="mt-6 block"><CheckoutButton lines={lines.map(({ product, quantity }) => ({ slug: product.slug, quantity }))} block>Secure checkout</CheckoutButton></span>
                 <p className="mt-3 text-sm text-ploy-text-secondary">
-                  Your cart carries over to secure checkout. Availability is confirmed before an order is accepted.
+                  Secure checkout by Stripe, right from NED SPEND. Availability is confirmed before an order is accepted.
                 </p>
               </div>
             </aside>

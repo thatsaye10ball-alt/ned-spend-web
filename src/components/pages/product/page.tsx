@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { BadgeCheck, Heart, Minus, PackageSearch, Plus, RotateCcw, ShieldCheck } from "lucide-react";
 import { formatPrice, getDepartment, getSeller, getProduct, products, relatedProducts, savings } from "@/lib/catalog";
 import { addToCart, useShopHydrated, useShopStore } from "@/lib/store/shop-store";
-import { Button, ButtonLink } from "@/components/ui/button";
-import { checkoutWithCart } from "@/lib/backend";
+import { Button } from "@/components/ui/button";
+import { CheckoutButton } from "@/components/commerce/checkout-button";
 import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
@@ -134,9 +134,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 <Button size="lg" className="flex-1" onClick={() => addToCart(product.slug, quantity)}>
                   Add to cart
                 </Button>
-                <ButtonLink size="lg" variant="secondary" className="flex-1" href={checkoutWithCart([{ slug: product.slug, quantity }])}>
-                  Buy now
-                </ButtonLink>
+                <CheckoutButton variant="secondary" className="flex-1" lines={[{ slug: product.slug, quantity }]}>Buy now</CheckoutButton>
                 <Button
                   variant="secondary"
                   size="icon"

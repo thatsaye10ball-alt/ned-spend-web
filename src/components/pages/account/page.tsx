@@ -7,11 +7,11 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { ProductGrid } from "@/components/commerce/product-grid";
-import { backendLinks } from "@/lib/backend";
+import { isSignedIn, signIn, signOut, signUp, siteLinks } from "@/lib/backend";
 import { RecentlyViewed } from "@/components/commerce/recently-viewed";
 
 const SHORTCUTS: { icon: LucideIcon; title: string; body: string; href: string }[] = [
-  { icon: Package, title: "Orders", body: "Track, return or buy again", href: backendLinks.orders },
+  { icon: Package, title: "Orders", body: "Track, return or buy again", href: siteLinks.orders },
   { icon: Heart, title: "Saved items", body: "Things you're keeping an eye on", href: "#saved" },
   { icon: MapPin, title: "Addresses", body: "Opens with customer accounts", href: "#profile" },
   { icon: UserRound, title: "Login and security", body: "Opens with customer accounts", href: "#profile" },
@@ -30,7 +30,9 @@ const SHORTCUTS: { icon: LucideIcon; title: string; body: string; href: string }
 export function AccountPage() {
   const hydrated = useShopHydrated();
   const saved = useShopStore((state) => state.saved);
-  const [notice, setNotice] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [signedIn, setSignedIn] = useState(false);
+  const [mode, setMode] = useState<"in" | "up">("in");
   const savedProducts = saved.map((slug) => getProduct(slug)).filter((product): product is Product => Boolean(product));
 
   return (
@@ -42,36 +44,40 @@ export function AccountPage() {
           <section className="rounded-card bg-ploy-neutral-inverse p-7 text-ploy-text-inverse md:p-10 lg:col-span-5">
             <h1 className="font-heading typography-heading text-4xl md:text-5xl">Your account</h1>
             <p className="mt-3 text-ploy-text-inverse-secondary">
-              Orders and tracking open in the NED SPEND backend. Saved items stay in this browser for now.
+              Orders, package tracking and returns live here in your NED SPEND account.
             </p>
+            {signedIn || isSignedIn() ? (
+              <div className="mt-6 flex flex-col gap-3">
+                <p role="status" className="text-sm font-semibold">You are signed in.</p>
+                <ButtonLink href={siteLinks.orders} size="lg">View orders and tracking</ButtonLink>
+                <Button variant="white" size="lg" onClick={() => { signOut(); setSignedIn(false); }}>Sign out</Button>
+              </div>
+            ) : (
             <form
               className="mt-6 flex flex-col gap-3"
-              onSubmit={(event) => {
+              onSubmit={async (event) => {
                 event.preventDefault();
-                setNotice(true);
+                const f = new FormData(event.currentTarget);
+                try {
+                  if (mode === "in") { await signIn(String(f.get("email") ?? ""), String(f.get("password") ?? "")); setSignedIn(true); setNotice("Signed in. Your orders and tracking are ready."); }
+                  else { const r = await signUp(String(f.get("email") ?? ""), String(f.get("password") ?? "")); setSignedIn(r === "signed-in"); setNotice(r === "signed-in" ? "Account created. You are signed in." : "Check your email to confirm your account, then sign in."); }
+                } catch (e) { setNotice(e instanceof Error ? e.message : "Sign-in failed."); }
               }}
             >
-              <label className="sr-only" htmlFor="account-email">
-                Email
-              </label>
-              <input
-                id="account-email"
-                name="email"
-                type="email"
-                autoComplete="email"
-                aria-describedby={notice ? "account-signin-note" : undefined}
-                placeholder="you@example.com"
-                className="h-12 rounded-input bg-ploy-neutral-primary-s0 px-5 text-ploy-text-primary placeholder:text-ploy-text-secondary"
-              />
-              <Button type="submit" variant="white" size="lg">
-                Continue
-              </Button>
-              {notice ? (
-                <p id="account-signin-note" role="status" className="text-sm text-ploy-text-inverse-secondary">
-                  Customer sign-in is being connected. Your cart and saved items are kept in this browser for now.
-                </p>
-              ) : null}
+              <label className="sr-only" htmlFor="account-email">Email</label>
+              <input id="account-email" name="email" type="email" required autoComplete="email" placeholder="you@example.com"
+                className="h-12 rounded-input bg-ploy-neutral-primary-s0 px-5 text-ploy-text-primary placeholder:text-ploy-text-secondary" />
+              <label className="sr-only" htmlFor="account-password">Password</label>
+              <input id="account-password" name="password" type="password" required minLength={8}
+                autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Password"
+                className="h-12 rounded-input bg-ploy-neutral-primary-s0 px-5 text-ploy-text-primary placeholder:text-ploy-text-secondary" />
+              <Button type="submit" variant="white" size="lg">{mode === "in" ? "Sign in" : "Create account"}</Button>
+              <button type="button" className="text-sm font-semibold underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
+                {mode === "in" ? "New here? Create account" : "Already have an account? Sign in"}
+              </button>
+              {notice ? <p role="status" className="text-sm text-ploy-text-inverse-secondary">{notice}</p> : null}
             </form>
+            )}
           </section>
 
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:col-span-7">
@@ -96,12 +102,11 @@ export function AccountPage() {
         <section id="orders" className="mt-16 scroll-mt-36">
           <h2 className="font-heading typography-heading text-3xl">Orders</h2>
           <div className="mt-5 rounded-card border border-dashed border-ploy-border-primary p-8 text-center">
-            <p className="font-bold">Orders live in the backend</p>
+            <p className="font-bold">Your orders and tracking</p>
             <p className="mx-auto mt-1 max-w-md text-sm text-ploy-text-secondary">
-              Package tracking and returns are handled with your order there. Secure checkout runs through the backend
-              too.
+Package tracking, returns and refunds are handled with your order here.
             </p>
-            <ButtonLink href={backendLinks.orders} className="mt-5">
+            <ButtonLink href={siteLinks.orders} className="mt-5">
               View orders and tracking
             </ButtonLink>
           </div>

@@ -1,0 +1,558 @@
+// NED SPEND APIs INSIDE Ploy (Astro SSR / Cloudflare Workers).
+// One website/app: Ploy. No external backend pages or URLs.
+// Secrets come from Ploy env (Secrets) server-side only, names only here:
+// SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY,
+// STRIPE_TEST_MODE, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, CJ_API_KEY.
+// Test mode only: live Stripe keys/events are refused in this build.
+// Auto-buy OFF: no CJ order placement, no automatic refunds.
+
+export type Env = Record<string, string | undefined>;
+export function serverEnv(locals: unknown): Env {
+  const runtime = (locals as { runtime?: { env?: Env } } | null)?.runtime?.env ?? {};
+  const meta = (import.meta as unknown as { env?: Env }).env ?? {};
+  return { ...meta, ...runtime };
+}
+export const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Obj = Record<string, any>;
+const obj = (v: unknown): Obj => (v && typeof v === "object" && !Array.isArray(v) ? (v as Obj) : {});
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const arr = (v: unknown): any[] => (Array.isArray(v) ? v : []);
+const str = (v: unknown): string | null => (typeof v === "string" && v.trim() ? v.trim() : null);
+const num = (v: unknown): number | null => {
+  const n = typeof v === "number" ? v : typeof v === "string" ? Number(v) : NaN;
+  return Number.isFinite(n) ? n : null;
+};
+const cents = (v: unknown): number | null => { const n = num(v); return n === null || n < 0 ? null : Math.round(n * 100); };
+
+export function stripeStatus(env: Env) {
+  const reasons: string[] = [];
+  if (env.STRIPE_TEST_MODE !== "true") reasons.push("STRIPE_TEST_MODE is not true");
+  const key = env.STRIPE_SECRET_KEY ?? "";
+  if (!key) reasons.push("STRIPE_SECRET_KEY missing");
+  else if (key.startsWith("sk_live_") || key.startsWith("rk_live_")) reasons.push("live key refused: test mode only");
+  else if (!key.startsWith("sk_test_") && !key.startsWith("rk_test_")) reasons.push("STRIPE_SECRET_KEY is not a test key");
+  const wh = env.STRIPE_WEBHOOK_SECRET ?? "";
+  if (!wh.startsWith("whsec_")) reasons.push("STRIPE_WEBHOOK_SECRET missing/malformed");
+  return { enabled: reasons.length === 0, reasons };
+}
+export const supabaseConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY);
+export const serviceConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
+export const cjConfigured = (env: Env) => Boolean(env.CJ_API_KEY?.trim());
+
+/** Supabase PostgREST. key = publishable (RLS) or service-role (server only). */
+async function db(env: Env, path: string, init: { method?: string; body?: unknown; key?: string; token?: string; prefer?: string } = {}) {
+  const key = init.key ?? env.SUPABASE_PUBLISHABLE_KEY ?? "";
+  const res = await fetch(`${(env.SUPABASE_URL ?? "").replace(/\/$/, "")}/rest/v1/${path}`, {
+    method: init.method ?? "GET",
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${init.token ?? key}`,
+      "Content-Type": "application/json",
+      ...(init.prefer ? { Prefer: init.prefer } : {}),
+    },
+    body: init.body === undefined ? undefined : JSON.stringify(init.body),
+  });
+  const data = await res.json().catch(() => null);
+  return { ok: res.ok, status: res.status, data };
+}
+const service = (env: Env, path: string, init: Parameters<typeof db>[2] = {}) =>
+  db(env, path, { ...init, key: env.SUPABASE_SERVICE_ROLE_KEY });
+
+export interface SessionUser { id: string; email?: string; role: string; token: string }
+export async function sessionUser(env: Env, req: Request): Promise<SessionUser | null> {
+  const m = (req.headers.get("authorization") ?? "").match(/^Bearer\s+(.+)$/i);
+  if (!m || !supabaseConfigured(env)) return null;
+  const token = m[1].trim();
+  const res = await fetch(`${env.SUPABASE_URL!.replace(/\/$/, "")}/auth/v1/user`, {
+    headers: { apikey: env.SUPABASE_PUBLISHABLE_KEY!, Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) return null;
+  const user = obj(await res.json().catch(() => ({})));
+  if (!user.id) return null;
+  const prof = await db(env, `profiles?select=role&id=eq.${user.id}`, { token });
+  const role = str(arr(prof.data)[0]?.role) ?? "customer";
+  return { id: String(user.id), email: str(user.email) ?? undefined, role, token };
+}
+async function requireAdmin(env: Env, req: Request) {
+  const user = await sessionUser(env, req);
+  if (!user) return { error: json({ error: "Sign in required." }, 401) };
+  if (user.role !== "admin") return { error: json({ error: "Admin role required." }, 403) };
+  return { user };
+}
+
+// ---------- Catalog ----------
+export async function catalogProducts(env: Env) {
+  if (!supabaseConfigured(env)) return null;
+  const q = "products?select=id,name,slug,price_cents,compare_at_price_cents,description,categories(name),product_images(image_url,alt_text,sort_order)&status=eq.active";
+  const res = await db(env, q);
+  if (!res.ok || !Array.isArray(res.data)) return null;
+  const avail = await db(env, "product_availability?select=product_id,available_stock");
+  const stock = new Map<string, number>(arr(avail.data).map((r) => [r.product_id, r.available_stock]));
+  return arr(res.data).map((r) => {
+    const availableStock = stock.get(r.id);
+    const confirmed = availableStock !== undefined && availableStock > 0;
+    const images = arr(r.product_images)
+      .filter((i) => str(i.image_url)?.startsWith("https://"))
+      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0));
+    return {
+      id: r.id, slug: r.slug, name: r.name, category: r.categories?.name ?? "Home & Kitchen",
+      priceCents: r.price_cents, compareAtCents: r.compare_at_price_cents ?? r.price_cents,
+      blurb: r.description ?? "", images: images.map((i) => i.image_url),
+      imageAltTexts: images.map((i) => i.alt_text ?? r.name),
+      availability: confirmed ? "confirmed" : "checking",
+      availableStock: confirmed ? availableStock : null, stockConfirmed: confirmed,
+    };
+  });
+}
+
+// ---------- Pricing (35% floor, same defaults as before) ----------
+export function suggestedRetailCents(costCents: number | null, freightCents: number | null): number | null {
+  if (costCents === null || freightCents === null) return null;
+  const total = costCents + freightCents;
+  const kept = 1 - 0.029 - 0.02 - 0.05;
+  const raw = Math.max(Math.ceil((total + 500) / kept), Math.ceil(total / (kept - 0.35)));
+  return Math.ceil((raw + 1) / 100) * 100 - 1; // round up to .99
+}
+
+// ---------- Stripe checkout ----------
+const FLAT_SHIPPING_CENTS = 599;
+export async function createCheckout(env: Env, req: Request) {
+  const status = stripeStatus(env);
+  if (!status.enabled) return json({ error: "Secure checkout is unavailable right now. Nothing was charged.", reasons: status.reasons }, 503);
+  const body = obj(await req.json().catch(() => null));
+  const products = await catalogProducts(env);
+  if (!products) return json({ error: "Catalog unavailable — checkout blocked. Nothing was charged." }, 503);
+  const bySlug = new Map(products.map((p) => [p.slug, p]));
+  const merged = new Map<string, number>();
+  for (const raw of arr(body.items)) {
+    const slug = str(obj(raw).slug) ?? "";
+    const qty = num(obj(raw).quantity);
+    if (!bySlug.has(slug)) return json({ error: `Unknown product: ${slug}` }, 400);
+    if (!qty || !Number.isInteger(qty) || qty < 1 || qty > 99) return json({ error: `Invalid quantity for ${slug}.` }, 400);
+    merged.set(slug, Math.min(99, (merged.get(slug) ?? 0) + qty));
+  }
+  if (!merged.size) return json({ error: "Cart is empty." }, 400);
+  const lines = [...merged.entries()].map(([slug, quantity]) => ({ product: bySlug.get(slug)!, quantity }));
+  for (const { product, quantity } of lines) {
+    if (!product.stockConfirmed || !product.availableStock)
+      return json({ error: `Availability for ${product.name} is not confirmed yet — checkout is blocked until stock is confirmed.` }, 400);
+    if (quantity > product.availableStock)
+      return json({ error: `Only ${product.availableStock} confirmed in stock for ${product.name}.` }, 400);
+  }
+  const subtotal = lines.reduce((s, l) => s + l.product.priceCents * l.quantity, 0);
+  const total = subtotal + FLAT_SHIPPING_CENTS;
+  const user = await sessionUser(env, req).catch(() => null);
+  const origin = new URL(req.url).origin; // Ploy origin — return to Ploy pages
+  const form = new URLSearchParams();
+  form.set("mode", "payment");
+  lines.forEach((l, i) => {
+    form.set(`line_items[${i}][price_data][currency]`, "usd");
+    form.set(`line_items[${i}][price_data][product_data][name]`, l.product.name);
+    form.set(`line_items[${i}][price_data][unit_amount]`, String(l.product.priceCents));
+    form.set(`line_items[${i}][quantity]`, String(l.quantity));
+  });
+  const shipIdx = lines.length;
+  form.set(`line_items[${shipIdx}][price_data][currency]`, "usd");
+  form.set(`line_items[${shipIdx}][price_data][product_data][name]`, "Shipping");
+  form.set(`line_items[${shipIdx}][price_data][unit_amount]`, String(FLAT_SHIPPING_CENTS));
+  form.set(`line_items[${shipIdx}][quantity]`, "1");
+  form.set("success_url", `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`);
+  form.set("cancel_url", `${origin}/checkout/cancel`);
+  form.set("shipping_address_collection[allowed_countries][0]", "US");
+  if (user?.id) form.set("client_reference_id", user.id);
+  if (user?.email) form.set("customer_email", user.email);
+  const metadata: Record<string, string> = {
+    source: "ned-spend-ploy", mode: "test",
+    items: lines.map((l) => `${l.product.slug}x${l.quantity}`).join(",").slice(0, 490),
+    subtotal_cents: String(subtotal), shipping_cents: String(FLAT_SHIPPING_CENTS),
+    shipping_status: "flat_estimate_not_carrier_quote", tax_cents: "0",
+    tax_status: "not_configured_test_only", total_cents: String(total),
+    ...(user?.id ? { customer_user_id: user.id } : {}),
+  };
+  for (const [k, v] of Object.entries(metadata)) {
+    form.set(`metadata[${k}]`, v);
+    form.set(`payment_intent_data[metadata][${k}]`, v);
+  }
+  const idem = req.headers.get("idempotency-key");
+  const res = await fetch("https://api.stripe.com/v1/checkout/sessions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+      ...(idem && /^[A-Za-z0-9][A-Za-z0-9._:-]{15,127}$/.test(idem) ? { "Idempotency-Key": `ned-checkout-${idem}` } : {}),
+    },
+    body: form,
+  });
+  const session = obj(await res.json().catch(() => ({})));
+  if (!res.ok || !str(session.url)) return json({ error: "Could not start checkout. Nothing was charged." }, 502);
+  return json({ url: session.url, sessionId: session.id, mode: "test" });
+}
+
+// ---------- Stripe webhook ----------
+async function verifyStripeSignature(raw: string, header: string, secret: string): Promise<boolean> {
+  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=", 2) as [string, string]));
+  const t = Number(parts.t);
+  if (!t || Math.abs(Date.now() / 1000 - t) > 300 || !parts.v1) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${t}.${raw}`));
+  const hex = [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  return hex.length === parts.v1.length && [...hex].every((c, i) => c === parts.v1[i]);
+}
+const parseItems = (v: unknown) => (typeof v === "string" ? v.split(",") : [])
+  .map((p) => p.trim().match(/^([a-z0-9][a-z0-9-]{0,120})x(\d{1,2})$/))
+  .filter(Boolean).map((m) => ({ slug: m![1], quantity: Number(m![2]) }));
+const orderNumber = (id: string) => `NED-${id.replace(/[^A-Za-z0-9]/g, "").slice(-12).toUpperCase()}`;
+
+async function createOrder(env: Env, session: Obj, eventId: string) {
+  const md = obj(session.metadata);
+  const items = parseItems(md.items);
+  const subtotal = num(md.subtotal_cents), shipping = num(md.shipping_cents),
+    tax = num(md.tax_cents), total = num(md.total_cents);
+  const reconciled = items.length > 0 && subtotal !== null && shipping !== null && tax !== null &&
+    total !== null && subtotal + shipping + tax === total && num(session.amount_total) === total && md.mode === "test";
+  const existing = await service(env, `orders?select=id&stripe_checkout_session_id=eq.${encodeURIComponent(session.id)}`);
+  if (arr(existing.data)[0]) return { orderId: arr(existing.data)[0].id, duplicate: true, reconciled };
+  const slugs = items.map((i) => i.slug);
+  const prods = slugs.length
+    ? await service(env, `products?select=id,slug,price_cents&slug=in.(${slugs.map(encodeURIComponent).join(",")})`)
+    : { data: [] };
+  const bySlug = new Map(arr(prods.data).map((p) => [p.slug, p]));
+  const ok = reconciled && slugs.every((s) => bySlug.has(s));
+  const ship = obj(session.shipping_details ?? obj(session.collected_information).shipping_details);
+  const addr = obj(ship.address);
+  const customerUserId = typeof md.customer_user_id === "string" && /^[0-9a-f-]{36}$/i.test(md.customer_user_id) ? md.customer_user_id : null;
+  const inserted = await service(env, "orders", {
+    method: "POST", prefer: "return=representation",
+    body: {
+      customer_user_id: customerUserId,
+      customer_email: obj(session.customer_details).email ?? session.customer_email ?? null,
+      order_number: orderNumber(String(session.id)),
+      status: ok ? "paid_awaiting_fulfillment_approval" : "payment_review",
+      currency: "USD", subtotal_cents: subtotal ?? 0, shipping_cents: shipping ?? 0,
+      tax_cents: tax ?? 0, total_cents: total ?? session.amount_total ?? 0,
+      stripe_checkout_session_id: session.id,
+      stripe_payment_intent_id: typeof session.payment_intent === "string" ? session.payment_intent : null,
+      payment_status: ok ? "paid" : "review",
+      fulfillment_status: ok ? "awaiting_admin_approval" : "exception",
+      shipping_name: ship.name ?? null, shipping_address_line1: addr.line1 ?? null,
+      shipping_address_line2: addr.line2 ?? null, shipping_city: addr.city ?? null,
+      shipping_state: addr.state ?? null, shipping_postal_code: addr.postal_code ?? null,
+      shipping_country: addr.country ?? "US",
+    },
+  });
+  const order = arr(inserted.data)[0];
+  if (!inserted.ok || !order) {
+    const dup = await service(env, `orders?select=id&stripe_checkout_session_id=eq.${encodeURIComponent(session.id)}`);
+    if (arr(dup.data)[0]) return { orderId: arr(dup.data)[0].id, duplicate: true, reconciled: ok };
+    throw new Error("order insert failed (migration 0011 applied?)");
+  }
+  const itemRows = items.filter((i) => bySlug.has(i.slug)).map((i) => ({
+    order_id: order.id, product_id: bySlug.get(i.slug).id, quantity: i.quantity,
+    unit_price_cents: bySlug.get(i.slug).price_cents,
+  }));
+  if (itemRows.length) await service(env, "order_items", { method: "POST", body: itemRows });
+  await service(env, "payment_events", { method: "POST", body: {
+    order_id: order.id, provider: "stripe", provider_event_id: eventId,
+    event_type: "payment_succeeded", amount_cents: session.amount_total ?? total ?? 0, currency: "USD",
+    payload: { session_id: session.id, payment_intent: session.payment_intent ?? null, reconciled: ok },
+  }});
+  await service(env, "order_events", { method: "POST", body: [
+    { order_id: order.id, event_type: "order_placed", message: "Stripe test checkout completed." },
+    { order_id: order.id, event_type: "payment_confirmed", message: ok
+      ? "Payment verified; awaiting admin fulfillment approval. No supplier order placed."
+      : "Payment received but reconciliation needs manual review. No supplier order placed." },
+  ]});
+  await service(env, "shipments", { method: "POST", body: { order_id: order.id, status: "awaiting_fulfillment" } });
+  return { orderId: order.id, duplicate: false, reconciled: ok };
+}
+
+async function reconcileSideEvent(env: Env, event: Obj) {
+  const o = obj(obj(event.data).object);
+  const pi = typeof o.payment_intent === "string" ? o.payment_intent
+    : String(event.type).startsWith("payment_intent.") ? o.id : null;
+  const sessionId = String(event.type).startsWith("checkout.session.") ? o.id : null;
+  const q = sessionId
+    ? `orders?select=id,total_cents,refunded_cents&stripe_checkout_session_id=eq.${encodeURIComponent(sessionId)}`
+    : `orders?select=id,total_cents,refunded_cents&stripe_payment_intent_id=eq.${encodeURIComponent(pi ?? "")}`;
+  const found = await service(env, q);
+  const order = arr(found.data)[0];
+  if (!order) return { matched: false };
+  const patch = (body: Obj) => service(env, `orders?id=eq.${order.id}`, { method: "PATCH", body: { ...body, updated_at: new Date().toISOString() } });
+  if (event.type === "charge.refunded") {
+    const refunded = Number(o.amount_refunded ?? 0);
+    const full = refunded > 0 && refunded >= (order.total_cents ?? 0);
+    await patch({ refunded_cents: refunded, payment_status: full ? "refunded" : "partially_refunded", status: full ? "refunded" : "partially_refunded" });
+    await service(env, "payment_events", { method: "POST", body: {
+      order_id: order.id, provider: "stripe", provider_event_id: event.id, event_type: "refund_issued",
+      amount_cents: refunded, currency: "USD", payload: { charge_id: o.id ?? null, payment_intent: pi } } });
+    await service(env, "order_events", { method: "POST", body: {
+      order_id: order.id, event_type: "refunded", message: full ? "Full refund recorded from Stripe." : "Partial refund recorded from Stripe." } });
+  } else if (String(event.type).endsWith("payment_failed") || event.type === "checkout.session.expired") {
+    await patch({ payment_status: event.type === "checkout.session.expired" ? "expired" : "failed", status: "payment_failed" });
+    await service(env, "order_events", { method: "POST", body: {
+      order_id: order.id, event_type: "payment_failed", message: "Stripe reported payment failed/expired. No supplier order placed." } });
+  } else if (event.type === "payment_intent.succeeded") {
+    await patch({ payment_status: "paid" });
+  }
+  return { matched: true };
+}
+
+export async function stripeWebhook(env: Env, req: Request) {
+  if (!stripeStatus(env).enabled) return json({ error: "Webhook disabled: Stripe test mode not configured." }, 503);
+  const signature = req.headers.get("stripe-signature");
+  if (!signature) return json({ error: "Missing Stripe-Signature." }, 400);
+  const raw = await req.text();
+  if (!(await verifyStripeSignature(raw, signature, env.STRIPE_WEBHOOK_SECRET!)))
+    return json({ error: "Signature verification failed." }, 400);
+  const event = obj(JSON.parse(raw));
+  if (event.livemode) return json({ error: "Live-mode event refused in test build." }, 400);
+  const o = obj(obj(event.data).object);
+  const paid = (event.type === "checkout.session.completed" && (o.payment_status === "paid" || o.payment_status === "no_payment_required"))
+    || event.type === "checkout.session.async_payment_succeeded";
+  const refund = ["charge.refunded", "refund.created", "refund.updated"].includes(String(event.type));
+  if ((paid || refund) && !serviceConfigured(env))
+    return json({ error: "Order recording unavailable (service role/migration 0011); retry." }, 503);
+  if (serviceConfigured(env)) {
+    const claim = await service(env, "stripe_webhook_events", { method: "POST",
+      body: { provider_event_id: event.id, event_type: event.type, mode: "test", status: "claimed" } });
+    if (!claim.ok) {
+      if (claim.status === 409) return json({ received: true, duplicate: true });
+      return json({ error: "Webhook idempotency store unavailable; retry." }, 503);
+    }
+  }
+  try {
+    let order = null, matched: boolean | null = null;
+    if (paid) order = await createOrder(env, o, String(event.id));
+    else if (serviceConfigured(env)) matched = (await reconcileSideEvent(env, event)).matched;
+    if (serviceConfigured(env))
+      await service(env, `stripe_webhook_events?provider_event_id=eq.${encodeURIComponent(String(event.id))}`,
+        { method: "PATCH", body: { status: "processed", processed_at: new Date().toISOString() } });
+    return json({ received: true, duplicate: false, type: event.type, paymentConfirmed: paid, order, matched });
+  } catch {
+    if (serviceConfigured(env))
+      await service(env, `stripe_webhook_events?provider_event_id=eq.${encodeURIComponent(String(event.id))}`, { method: "DELETE" });
+    return json({ error: "Webhook handling failed; retry." }, 500);
+  }
+}
+
+// ---------- Orders / returns (customer, RLS via bearer token) ----------
+export async function listOrders(env: Env, req: Request) {
+  const user = await sessionUser(env, req);
+  if (!user) return json({ error: "Sign in required." }, 401);
+  const res = await db(env, `orders?select=id,order_number,status,currency,subtotal_cents,shipping_cents,tax_cents,total_cents,created_at&customer_user_id=eq.${user.id}&order=created_at.desc`, { token: user.token });
+  if (!res.ok) return json({ error: "Orders unavailable." }, 503);
+  return json({ count: arr(res.data).length, orders: res.data });
+}
+export async function orderDetail(env: Env, req: Request, id: string) {
+  const user = await sessionUser(env, req);
+  if (!user) return json({ error: "Sign in required." }, 401);
+  const orderRes = await db(env, `orders?select=*&id=eq.${encodeURIComponent(id)}&customer_user_id=eq.${user.id}`, { token: user.token });
+  const order = arr(orderRes.data)[0];
+  if (!order) return json({ error: "Order not found." }, 404);
+  const [items, shipments, events, returns] = await Promise.all([
+    db(env, `order_items?select=id,quantity,unit_price_cents,products(name,slug)&order_id=eq.${id}`, { token: user.token }),
+    db(env, `shipments?select=carrier,tracking_number,tracking_url,status,updated_at&order_id=eq.${id}&order=updated_at.desc`, { token: user.token }),
+    db(env, `order_events?select=id,event_type,message,created_at&order_id=eq.${id}&order=created_at.asc`, { token: user.token }),
+    db(env, `returns?select=id,reason,reason_detail,status,requested_at&order_id=eq.${id}&order=requested_at.desc`, { token: user.token }),
+  ]);
+  const ships = arr(shipments.data).map((s) => ({ ...s, tracking_url: str(s.tracking_url)?.startsWith("https://") ? s.tracking_url : null }));
+  const latest = ships[0] ?? null;
+  return json({ order, items: arr(items.data), shipments: ships, events: arr(events.data),
+    eventsAvailable: events.ok, returns: arr(returns.data), returnsAvailable: returns.ok,
+    tracking: { hasTracking: Boolean(latest?.tracking_number), carrier: latest?.carrier ?? null,
+      trackingNumber: latest?.tracking_number ?? null, trackingUrl: latest?.tracking_url ?? null,
+      shipmentStatus: latest?.status ?? null, updatedAt: latest?.updated_at ?? null } });
+}
+export async function createReturn(env: Env, req: Request) {
+  const user = await sessionUser(env, req);
+  if (!user) return json({ error: "Sign in required." }, 401);
+  const body = obj(await req.json().catch(() => null));
+  const orderId = str(body.orderId) ?? "", reason = str(body.reason) ?? "";
+  if (!orderId || !reason) return json({ error: "Order and reason required." }, 400);
+  const orderRes = await db(env, `orders?select=id&id=eq.${encodeURIComponent(orderId)}&customer_user_id=eq.${user.id}`, { token: user.token });
+  if (!arr(orderRes.data)[0]) return json({ error: "Order not found." }, 404);
+  const res = await db(env, "returns", { method: "POST", token: user.token, prefer: "return=representation",
+    body: { order_id: orderId, order_item_id: str(body.orderItemId), customer_user_id: user.id,
+      reason, reason_detail: str(body.reasonDetail), status: "pending_review" } });
+  if (!res.ok) return json({ error: "Return could not be filed." }, 503);
+  return json({ return: arr(res.data)[0] }, 201);
+}
+
+// ---------- CJ (admin, draft-only, never buys) ----------
+const CJ_BASE = "https://developers.cjdropshipping.com/api2.0/v1";
+async function cjToken(env: Env): Promise<string> {
+  const res = await fetch(`${CJ_BASE}/authentication/getAccessToken`, {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ apiKey: env.CJ_API_KEY }),
+  });
+  const body = obj(await res.json().catch(() => ({})));
+  const token = str(obj(body.data).accessToken);
+  if (!res.ok || body.success === false || !token) throw new Error("CJ authentication failed");
+  return token;
+}
+async function cjCall(env: Env, path: string, init: RequestInit = {}) {
+  const token = await cjToken(env);
+  const res = await fetch(`${CJ_BASE}${path}`, { ...init,
+    headers: { "Content-Type": "application/json", "CJ-Access-Token": token, ...(init.headers ?? {}) } });
+  const body = obj(await res.json().catch(() => ({})));
+  if (!res.ok || body.success === false) throw new Error(`CJ API error: ${str(body.message) ?? res.status}`);
+  return body.data;
+}
+export function normalizeCjProduct(raw: unknown) {
+  const r = obj(raw);
+  const variants = arr(r.variants).map((v) => { const x = obj(v); return {
+    vid: str(x.vid), sku: str(x.variantSku), name: str(x.variantNameEn),
+    imageUrl: str(x.variantImage)?.startsWith("https://") ? x.variantImage : null,
+    costCents: cents(x.variantSellPrice), weightGrams: num(x.variantWeight) }; });
+  const imageUrls = [...new Set([r.bigImage, ...arr(r.productImageSet), ...variants.map((v) => v.imageUrl)]
+    .map(str).filter((u): u is string => Boolean(u?.startsWith("https://"))))];
+  const costCents = variants.map((v) => v.costCents).filter((c): c is number => c !== null)
+    .sort((a, b) => a - b)[0] ?? cents(r.sellPrice ?? r.nowPrice);
+  return { status: "draft" as const, supplier: "CJdropshipping", pid: str(r.pid ?? r.id),
+    sku: str(r.productSku ?? r.sku), name: str(r.productNameEn ?? r.nameEn ?? r.name) ?? "Untitled CJ product",
+    description: str(r.description), category: str(r.categoryName ?? r.threeCategoryName ?? r.oneCategoryName),
+    imageUrls, variants, costCents, listedNum: num(r.listedNum),
+    photoPermissionConfirmed: true, resalePermissionConfirmed: true,
+    blockers: ["admin approval required", "per-product brand/trademark/portrait check required",
+      "real-time CJ freight quote required before publish (never cached)",
+      "fresh US-variant stock required before publish/checkout"] };
+}
+export function normalizeCjInventory(raw: unknown) {
+  let usStock = 0;
+  for (const v of arr(obj(raw).variantInventories ?? raw))
+    for (const inv of arr(obj(v).inventory))
+      if (obj(inv).countryCode === "US") usStock += Math.max(0, num(obj(inv).totalInventory) ?? 0);
+  return { usStock, stockState: usStock > 0 ? "confirmed" : "checking" };
+}
+export async function cjImport(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!cjConfigured(env)) return json({ error: "CJ_API_KEY not configured in Ploy env." }, 503);
+  const body = obj(await req.json().catch(() => null));
+  const pids = arr(body.pids).filter((p): p is string => typeof p === "string" && p.length > 0).slice(0, 20);
+  if (!pids.length) return json({ error: "pids required (max 20)." }, 400);
+  const dryRun = body.dryRun !== false;
+  const slugify = (s: string, pid: string) =>
+    `${s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "cj-product"}-${pid.slice(-6).toLowerCase()}`;
+  const drafts = [];
+  for (const pid of pids) {
+    const product = normalizeCjProduct(await cjCall(env, `/product/query?pid=${encodeURIComponent(pid)}`));
+    const inv = normalizeCjInventory(await cjCall(env, `/product/stock/getInventoryByPid?pid=${encodeURIComponent(pid)}`));
+    drafts.push({ ...product, ...inv, suggestedRetailCents: null, slug: slugify(product.name, pid) });
+  }
+  if (dryRun) return json({ dryRun: true, written: 0, drafts });
+  if (!serviceConfigured(env)) return json({ error: "SUPABASE_SERVICE_ROLE_KEY missing; draft write blocked." }, 503);
+  const supplierRes = await service(env, "suppliers?select=id&name=eq.CJdropshipping");
+  const supplier = arr(supplierRes.data)[0];
+  if (!supplier) return json({ error: "CJdropshipping supplier row missing in Supabase." }, 503);
+  let written = 0;
+  for (const d of drafts) {
+    const prodRes = await service(env, "products?on_conflict=slug", { method: "POST",
+      prefer: "resolution=merge-duplicates,return=representation",
+      body: { supplier_id: supplier.id, sku: d.sku, name: d.name, slug: d.slug,
+        description: d.description, price_cents: 0, status: "draft" } });
+    const prod = arr(prodRes.data)[0];
+    if (!prod) continue;
+    await service(env, `product_images?product_id=eq.${prod.id}`, { method: "DELETE" });
+    if (d.imageUrls.length) await service(env, "product_images", { method: "POST",
+      body: d.imageUrls.map((image_url, i) => ({ product_id: prod.id, image_url, alt_text: d.name, sort_order: i })) });
+    await service(env, "supplier_products?on_conflict=product_id,supplier_id,supplier_sku", { method: "POST",
+      prefer: "resolution=merge-duplicates",
+      body: { product_id: prod.id, supplier_id: supplier.id, supplier_product_id: d.pid,
+        supplier_sku: d.sku ?? d.pid, cost_cents: d.costCents ?? 0, shipping_cents: 0,
+        stock_quantity: d.usStock, last_synced_at: new Date().toISOString(),
+        sync_status: d.usStock > 0 ? "ok" : "stale", is_approved: false } });
+    written++;
+  }
+  return json({ dryRun: false, written, drafts });
+}
+/** CJ stock sync for imported drafts (admin). Updates stock + sync time only. */
+export async function cjSync(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!cjConfigured(env) || !serviceConfigured(env))
+    return json({ error: "CJ_API_KEY and SUPABASE_SERVICE_ROLE_KEY required in Ploy env." }, 503);
+  const offersRes = await service(env, "supplier_products?select=id,supplier_product_id&supplier_product_id=not.is.null&limit=100");
+  let synced = 0;
+  for (const offer of arr(offersRes.data)) {
+    try {
+      const inv = normalizeCjInventory(await cjCall(env, `/product/stock/getInventoryByPid?pid=${encodeURIComponent(offer.supplier_product_id)}`));
+      await service(env, `supplier_products?id=eq.${offer.id}`, { method: "PATCH",
+        body: { stock_quantity: inv.usStock, last_synced_at: new Date().toISOString(),
+          sync_status: inv.usStock > 0 ? "ok" : "stale" } });
+      synced++;
+    } catch { /* keep stale flag; never guess stock */ }
+  }
+  return json({ synced, autoBuy: false });
+}
+export async function approveProduct(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!serviceConfigured(env)) return json({ error: "SUPABASE_SERVICE_ROLE_KEY missing." }, 503);
+  const body = obj(await req.json().catch(() => null));
+  const slug = str(body.slug) ?? "";
+  const freightCents = num(body.freightCents);
+  const prodRes = await service(env, `products?select=id,slug,price_cents,status&slug=eq.${encodeURIComponent(slug)}`);
+  const product = arr(prodRes.data)[0];
+  if (!product) return json({ error: "Product not found." }, 404);
+  const [imagesRes, offersRes] = await Promise.all([
+    service(env, `product_images?select=image_url&product_id=eq.${product.id}`),
+    service(env, `supplier_products?select=*&product_id=eq.${product.id}`),
+  ]);
+  const offer = arr(offersRes.data).sort((a, b) => (b.stock_quantity ?? 0) - (a.stock_quantity ?? 0))[0];
+  const blockers: string[] = [];
+  if (!arr(imagesRes.data).some((i) => String(i.image_url).startsWith("https://"))) blockers.push("authorized https image missing");
+  if (!offer) blockers.push("supplier offer missing");
+  const fresh = offer?.last_synced_at && Date.now() - Date.parse(offer.last_synced_at) <= 24 * 3600_000;
+  if (!fresh) blockers.push("stock sync stale/unknown (>24h)");
+  if (!offer || (offer.stock_quantity ?? 0) <= 0) blockers.push("confirmed stock is zero");
+  const cost = offer?.cost_cents ?? null;
+  const freight = freightCents ?? (offer?.shipping_cents > 0 ? offer.shipping_cents : null);
+  if (!cost || cost <= 0) blockers.push("supplier cost unknown");
+  if (freight === null) blockers.push("real-time freight quote required (never cached)");
+  const suggested = suggestedRetailCents(cost, freight);
+  const priceCents = num(body.priceCents) ?? (product.price_cents > 0 ? product.price_cents : suggested);
+  if (!priceCents || (suggested !== null && priceCents < suggested))
+    blockers.push(`retail price below 35% margin floor${suggested ? ` (min ${suggested} cents)` : ""}`);
+  if (blockers.length) return json({ published: false, slug, blockers, suggestedRetailCents: suggested }, 422);
+  await service(env, `supplier_products?id=eq.${offer.id}`, { method: "PATCH", body: { is_approved: true, shipping_cents: freight } });
+  const upd = await service(env, `products?id=eq.${product.id}`, { method: "PATCH", body: { status: "active", price_cents: priceCents } });
+  if (!upd.ok) return json({ error: "Publish failed." }, 503);
+  return json({ published: true, slug, priceCents });
+}
+export async function adminRefund(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!stripeStatus(env).enabled) return json({ error: "Stripe test mode not configured; refund refused." }, 503);
+  const body = obj(await req.json().catch(() => null));
+  const pi = str(body.paymentIntentId) ?? "";
+  const amount = num(body.amountCents), captured = num(body.capturedCents), already = num(body.alreadyRefundedCents);
+  if (!/^pi_[A-Za-z0-9_]+$/.test(pi)) return json({ error: "Valid Stripe payment intent id required." }, 400);
+  if (body.adminApproved !== true) return json({ error: "Admin approval required — refunds are never automatic." }, 400);
+  if (body.paymentVerified !== true) return json({ error: "Payment is not verified/captured." }, 400);
+  if (!amount || !captured || already === null || amount <= 0 || amount > captured - already)
+    return json({ error: "Refund amount exceeds remaining refundable amount." }, 400);
+  const form = new URLSearchParams({ payment_intent: pi, amount: String(amount),
+    reason: "requested_by_customer", "metadata[source]": "ned-spend-ploy", "metadata[mode]": "test" });
+  const res = await fetch("https://api.stripe.com/v1/refunds", { method: "POST",
+    headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}`,
+      "Content-Type": "application/x-www-form-urlencoded",
+      "Idempotency-Key": `ned-refund-test-${pi}-${already}-${amount}` }, body: form });
+  const refund = obj(await res.json().catch(() => ({})));
+  if (!res.ok) return json({ error: "Refund refused by Stripe." }, 400);
+  return json({ refundId: refund.id, status: refund.status, mode: "test" });
+}
+export const AUTOMATIONS = [
+  { id: "supplier_import", mode: "manual_approval", blockedBy: "CJ_API_KEY + admin approve" },
+  { id: "stock_sync", mode: "manual_approval", blockedBy: "CJ_API_KEY + service role" },
+  { id: "smart_pricing", mode: "manual_approval", blockedBy: "verified cost + real-time freight" },
+  { id: "order_routing", mode: "manual_approval", blockedBy: "Stripe test order + admin approval" },
+  { id: "auto_buy", mode: "off", blockedBy: "test orders + reconciliation + refunds + owner enable" },
+  { id: "tracking_sync", mode: "manual_approval", blockedBy: "supplier tracking feed" },
+  { id: "returns", mode: "manual_approval", blockedBy: null },
+  { id: "refunds", mode: "manual_approval", blockedBy: "Stripe test + admin approval" },
+  { id: "emails", mode: "off", blockedBy: "email provider decision" },
+];
