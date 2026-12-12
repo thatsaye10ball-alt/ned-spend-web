@@ -70,4 +70,6 @@ export interface Product {
   tags: Array<"trending" | "featured" | "new" | "staff-pick">;
   /** Date the product was listed, ISO. Used for "New arrivals" ordering. */
   listedAt: string;
+  /** Real supplier candidate held in draft until photo/resale permission + admin approval. */
+  draftCandidate?: boolean;
 }

@@ -7,7 +7,7 @@ import { DEPARTMENTS, PRODUCTS, SELLERS } from "./data";
 import type { Department, DepartmentSlug, Product, Seller } from "./types";
 
 export * from "./types";
-export { COLLECTION_IMAGES, HERO_IMAGE, LOGO_URL } from "./data";
+export { COLLECTION_IMAGES, HERO_IMAGE } from "./data";
 
 export const departments: Department[] = DEPARTMENTS;
 export const sellers: Seller[] = SELLERS;

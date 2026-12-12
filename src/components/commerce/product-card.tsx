@@ -49,7 +49,7 @@ export function ProductCard({ product, density = "default", className }: Product
               <span className="sr-only">Save </span>-{saved.percent}%
             </span>
           ) : null}
-          <DemoTag />
+          <DemoTag label={product.draftCandidate ? "Draft · Photo pending" : "Demo"} />
         </div>
         <button
           type="button"

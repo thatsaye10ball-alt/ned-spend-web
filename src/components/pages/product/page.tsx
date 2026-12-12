@@ -75,7 +75,7 @@ export function ProductPage({ slug }: { slug: string }) {
                     -{saving.percent}%
                   </span>
                 ) : null}
-                <DemoTag label="Illustration" />
+                <DemoTag label={product.draftCandidate ? "Draft · Photo pending" : "Illustration"} />
               </div>
             </div>
           </div>
