@@ -97,7 +97,7 @@ import {
 } from "../lib/supplier-candidates";
 import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } from "../lib/candidate-data";
 import { REAL_CANDIDATES_120, real120Summary } from "../lib/real-candidates-120";
-import { DRAFT_500, draft500Summary } from "../lib/draft-500";
+import { DRAFT_500, PILOT_100, draft500Summary } from "../lib/draft-500";
 import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
 import { OUTREACH_120, OUTREACH_120_COUNTS, validateOutreach120 } from "../lib/outreach-120";
@@ -1273,6 +1273,14 @@ test("draft-500: 100 per supplier, draft-only, verified margins clear 35%", () =
   assert.strictEqual(new Set(DRAFT_500.map(p => p.slug)).size, 500);
   assert.ok(DRAFT_500.every(p => !p.publishReady && p.blockers.length > 0));
   assert.ok(DRAFT_500.every(p => p.marginPercent == null || p.marginPercent >= 35));
+  // Scaling rank: 1..500 in score order, pilot 100 unique base products.
+  assert.deepStrictEqual(DRAFT_500.map(p => p.scalingRank), Array.from({ length: 500 }, (_, i) => i + 1));
+  assert.ok(DRAFT_500.every((p, i) => i === 0 || DRAFT_500[i - 1].scalingScore >= p.scalingScore));
+  assert.strictEqual(PILOT_100.length, 100);
+  assert.strictEqual(new Set(PILOT_100.map(p => p.slug.replace(/-[23]pack$/, ""))).size, 100);
+  assert.ok(PILOT_100.every(p => !p.publishReady));
+  assert.strictEqual(DRAFT_500[0].name, "Pet Carrier Backpack"); // only recorded Lists demand signal
+  assert.strictEqual(DRAFT_500.filter(p => p.demandLists != null).length, 2); // base + 2-pack of same product
 });
 test("website-first: outreach queue prepared, sending OFF, template professional", () => {
   assert.strictEqual(OUTREACH_SENDING_ENABLED, false);

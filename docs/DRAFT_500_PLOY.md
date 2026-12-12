@@ -22,3 +22,9 @@ supplier. Nothing invented, scraped, published or live.
   photo-pending placeholder, Availability checking, draft tag.
 - Ploy catalog browser paginates 24/page (Show more) for performance;
   categories/search/sort/filters cover all 500.
+
+Scaling rank (2026-12-11): all 500 scored/ranked in `lib/draft-500.ts`
+(demand Lists where recorded, verified margin, US shipping, stock,
+small/light heuristic); Ploy export is in rank order with pilot-100
+unique base products tagged "featured". Full table + method:
+`docs/SCALING_RANK_500.md` (regenerate: `npx tsx scripts/rank-draft-500.ts docs/SCALING_RANK_500.md`).
