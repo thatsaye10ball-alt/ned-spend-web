@@ -3,11 +3,10 @@
 // A return request is a row in the returns table (migration 0007) with
 // status 'pending_review'. No refund is executed anywhere — an admin
 // reviews the request and only then issues a real Stripe refund
-// (milestone 9). Until migration 0007 is applied, the returns table
-// does not exist in the live database, so a request cannot be filed:
-// the order page then saves it as a clearly-marked LOCAL DRAFT in the
-// browser (localStorage "ned-spend-return-drafts") and says so on the
-// page — a draft is not a filed return.
+// (milestone 9). Migration 0007 is applied (2026-12-11); POST /api/returns files the
+// request. The order page local draft (localStorage
+// "ned-spend-return-drafts") remains a fallback only — a draft is
+// not a filed return.
 //
 // These helpers validate the request and shape the draft. The actual
 // insert lives in the order page's client component.

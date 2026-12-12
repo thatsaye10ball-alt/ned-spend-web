@@ -5,8 +5,8 @@
 // real enforcement — every query also filters on customer_user_id so a
 // wrong id returns nothing instead of someone else's order.
 //
-// Honest-failure rule: order_events and returns live in migration 0007,
-// which is NOT applied yet. Until it is, those two queries fail and the
+// Honest-failure rule: order_events and returns live in migration 0007
+// (applied 2026-12-11). If those queries fail, the
 // callers get `eventsAvailable: false` / `returnsAvailable: false` so
 // the pages say the timeline / returns are unavailable instead of
 // pretending the order has no events or no returns.
@@ -113,8 +113,8 @@ export async function fetchOrderDetail(
     .eq("order_id", orderId)
     .order("updated_at", { ascending: false });
 
-  // order_events / returns need migration 0007 — until it is applied
-  // these queries error; report that instead of an empty timeline.
+  // If order_events / returns queries error, report that instead of
+  // an empty timeline.
   const { data: events, error: eventsError } = await supabase
     .from("order_events")
     .select("id, event_type, message, created_at")

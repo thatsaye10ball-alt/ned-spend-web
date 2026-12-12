@@ -1,3 +1,4 @@
+import { AUTOMATIONS, autoBuyAllowed, planAutomation, allowedFrontOriginTest, toPublicProductTest, trackingSummaryTest } from "./test-helpers-ploy";
 // NED SPEND — QA tests (run with `npm test`, no network, no DB).
 //
 // Covers the three things that must never silently break:
@@ -1541,4 +1542,23 @@ test("e2e dry-run: cart -> checkout totals -> routing -> fulfillment -> tracking
   assert.strictEqual(checkoutMetadata(lines).tax_status, "not_configured_test_only");
 });
 
+test("ploy backend: CORS only ploy origins, public product hides cost/stock", () => {
+  assert.strictEqual(allowedFrontOriginTest("https://ploy.ai"), "https://ploy.ai");
+  assert.strictEqual(allowedFrontOriginTest("https://nedspend.ploy.ai"), "https://nedspend.ploy.ai");
+  assert.strictEqual(allowedFrontOriginTest("https://evil.example"), null);
+  const pub = toPublicProductTest();
+  assert.strictEqual(pub.availability, "checking");
+  assert.strictEqual(pub.availableStock, null);
+  assert.ok(!("supplierCostCents" in pub));
+  assert.strictEqual(trackingSummaryTest().hasTracking, true);
+});
+test("automations: registry complete, auto-buy off until all gates pass", () => {
+  const ids = AUTOMATIONS.map((a) => a.id);
+  for (const id of ["supplier_import","stock_sync","smart_pricing","order_routing","auto_buy","tracking_sync","returns","refunds","emails","analytics"]) assert.ok(ids.includes(id), id);
+  assert.strictEqual(autoBuyAllowed(), false);
+  assert.strictEqual(autoBuyAllowed({ testOrdersPassed: true, reconciliationPassed: true, refundsPassed: true, ownerEnabled: false }), false);
+  assert.strictEqual(autoBuyAllowed({ testOrdersPassed: true, reconciliationPassed: true, refundsPassed: true, ownerEnabled: true }), true);
+  const plan = planAutomation("payment_verified");
+  assert.strictEqual(plan.find((p) => p.id === "auto_buy")?.action, "held_off");
+});
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);
