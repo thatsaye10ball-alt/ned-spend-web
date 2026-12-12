@@ -61,6 +61,11 @@ export interface Product {
   /** Genuine compare-at price. Only set when it is higher than `price`. */
   compareAt?: number;
   image: string;
+  /** Authorized supplier photo, or an honest placeholder until permission lands. */
+  imageStatus?: "authorized" | "placeholder-permission-pending";
+  imageAlt?: string;
+  /** Named blocker while imageStatus is placeholder-permission-pending. */
+  imageBlocker?: string;
   blurb: string;
   /** Short product facts shown on the detail page. */
   details: string[];

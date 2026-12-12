@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900" role="img" aria-label="Home & Kitchen supplier photo pending">
+  <rect width="900" height="900" fill="#F3F7FC"/>
+  <rect x="70" y="70" width="760" height="760" rx="36" fill="#FFFFFF" stroke="#D7E6F5" stroke-width="3"/>
+  <circle cx="450" cy="470" r="190" fill="#EAF2FB"/>
+  <path d="M330 470 L450 360 L570 470 V590 H500 V510 H400 V590 H330 Z" fill="#1769C2"/>
+  <text x="450" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#14243A">Supplier photo pending</text>
+  <text x="450" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#52677D">Home & Kitchen · Authorized image coming soon</text>
+  <text x="450" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="#1769C2">NEDSPEND</text>
+</svg>

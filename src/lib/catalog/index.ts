@@ -12,7 +12,32 @@ export { COLLECTION_IMAGES, HERO_IMAGE } from "./data";
 
 export const departments: Department[] = DEPARTMENTS;
 export const sellers: Seller[] = SELLERS;
-export const products: Product[] = [...PRODUCTS, ...DRAFT_500_PRODUCTS];
+
+/**
+ * Draft supplier candidates (500, covering the requested 400) get an
+ * original per-department placeholder image — never a scraped or fake
+ * product photo — until the supplier grants written photo permission.
+ * Swap `image` for the authorized supplier URL and set
+ * imageStatus "authorized" per product when permission lands.
+ */
+const PLACEHOLDER_BY_DEPARTMENT: Partial<Record<DepartmentSlug, string>> = {
+  "home-kitchen": "/placeholders/home-kitchen.svg",
+  "pet-supplies": "/placeholders/pet-supplies.svg",
+  "car-accessories": "/placeholders/car-accessories.svg",
+  clothing: "/placeholders/clothing.svg",
+  accessories: "/placeholders/accessories.svg",
+};
+
+export const draftProducts: Product[] = DRAFT_500_PRODUCTS.map((product) => ({
+  ...product,
+  image: PLACEHOLDER_BY_DEPARTMENT[product.department] ?? "/product-photo-pending.svg",
+  imageStatus: "placeholder-permission-pending",
+  imageAlt: `${product.name} — supplier photo pending, authorized image coming soon`,
+  imageBlocker:
+    "Written supplier photo/resale permission pending; placeholder only, do not publish with this image",
+}));
+
+export const products: Product[] = [...PRODUCTS, ...draftProducts];
 
 export function getDepartment(slug: string): Department | undefined {
   return DEPARTMENTS.find((department) => department.slug === slug);

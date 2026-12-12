@@ -65,7 +65,7 @@ export function ProductPage({ slug }: { slug: string }) {
             >
               <img
                 src={product.image}
-                alt={product.name}
+                alt={product.imageAlt ?? product.name}
                 className="size-full object-cover transition-transform duration-300 ease-out"
                 style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}
               />
