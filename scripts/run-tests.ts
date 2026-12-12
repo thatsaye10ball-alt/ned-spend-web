@@ -1,6 +1,7 @@
 import { AUTOMATIONS, autoBuyAllowed, planAutomation, allowedFrontOriginTest, toPublicProductTest, trackingSummaryTest } from "./test-helpers-ploy";
 import { serializeCartTransfer, parseCartTransfer, applyCartTransfer } from "../lib/cart-transfer";
 import { SUPPLIER_APIS, supplierApiStatus, normalizeSupplierProduct, draftImportPlan, supplierOrderDraft, normalizeTracking } from "../lib/supplier-apis";
+import * as massImport from "../lib/mass-import";
 // NED SPEND — QA tests (run with `npm test`, no network, no DB).
 //
 // Covers the three things that must never silently break:
@@ -1603,5 +1604,36 @@ test("ploy cart carry-over: serialize/parse round-trip, tamper-proof, replaces o
   const untouched = applyCartTransfer({ "stale-item": 4 }, []);
   assert.strictEqual(untouched.applied, false);
   assert.deepStrictEqual(untouched.cart, { "stale-item": 4 });
+});
+test("mass import 8M: pagination/checkpoint/dedupe/gates, nothing publishes unverified", () => {
+  const m = massImport;
+  const plan = m.planPagination(8_000_000);
+  assert.strictEqual(plan.pages, 16_000); assert.strictEqual(plan.pageSize, 500);
+  assert.strictEqual(m.planPagination(10, 9999).pageSize, 500);
+  let cp: massImport.ImportCheckpoint = { runId: "r1", supplierId: "sam", cursor: null, pagesDone: 0, rowsSeen: 0, rowsStaged: 0, rowsRejected: 0, done: false };
+  cp = m.advanceCheckpoint(cp, { nextCursor: "c2", rowsSeen: 500, rowsStaged: 480, rowsRejected: 20 });
+  assert.strictEqual(cp.done, false); assert.strictEqual(cp.rowsStaged, 480);
+  cp = m.advanceCheckpoint(cp, { nextCursor: null, rowsSeen: 10, rowsStaged: 10, rowsRejected: 0 });
+  assert.strictEqual(cp.done, true);
+  assert.ok(m.retryDelayMs(3) > m.retryDelayMs(1));
+  assert.strictEqual(m.chunk([1,2,3], 2).length, 2);
+  const good = { supplierId: "sam", supplierSku: "SKU-1", gtin: "012345678905", title: "Storage Box", brand: "Acme", category: "Home & Kitchen", wholesaleCents: 1500, shippingCents: 500, stockQuantity: 50, stockSyncedAt: new Date().toISOString(), deliveryDaysMax: 5, imageUrls: ["https://example.com/a.jpg"], photoPermissionConfirmed: true, resalePermissionConfirmed: true };
+  const dedup = m.dedupeBatch([good, { ...good }, { ...good, supplierSku: null }]);
+  assert.strictEqual(dedup.duplicates, 1); assert.strictEqual(dedup.noSku, 1);
+  assert.strictEqual(m.dedupeKeys(good).productKey, "gtin|012345678905");
+  // Perfect row still held: Sam unverified + no admin + no live approval.
+  const held = m.evaluateStaged(good, { supplierVerified: false, adminApproved: false, ownerLiveApproved: false });
+  assert.strictEqual(held.status, "ready_held"); assert.strictEqual(held.publishAllowed, false);
+  assert.ok((held.marginPercent ?? 0) >= 35); assert.strictEqual(m.toSearchDoc(good, held), null);
+  const live = m.evaluateStaged(good, { supplierVerified: true, adminApproved: true, ownerLiveApproved: true });
+  assert.strictEqual(live.publishAllowed, true);
+  const doc = m.toSearchDoc(good, live);
+  assert.ok(doc && !("wholesaleCents" in doc) && !("supplierId" in doc));
+  // Unverified permission / unknown cost / stale stock never publish.
+  for (const bad of [{ ...good, photoPermissionConfirmed: false }, { ...good, wholesaleCents: null }, { ...good, stockSyncedAt: "2020-01-01T00:00:00Z" }, { ...good, imageUrls: ["http://x/y.jpg"] }]) {
+    const d = m.evaluateStaged(bad, { supplierVerified: true, adminApproved: true, ownerLiveApproved: true });
+    assert.strictEqual(d.publishAllowed, false); assert.strictEqual(d.status, "needs_review");
+  }
+  assert.strictEqual(m.capacityEstimate().pages, 16_000);
 });
 console.log(`\n${passed} tests passed${process.exitCode ? " (some failed)" : ""}.`);
