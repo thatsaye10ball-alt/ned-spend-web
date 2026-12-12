@@ -23,7 +23,7 @@ const SHORTCUTS: { icon: LucideIcon; title: string; body: string; href: string }
  * @ployComponent
  * @ployComponentId account-page
  * @ployComponentType page
- * @ployComponentDescription Customer account at /account: a sign-in panel (inputs disabled, real auth comes with Supabase), account shortcut tiles, an orders empty state (#orders), saved items from the browser (#saved), a profile placeholder (#profile) and recently viewed.
+ * @ployComponentDescription Customer account at /account: a sign-in panel (inputs disabled, real auth comes with Supabase), account shortcut tiles, an orders empty state (#orders), saved items from the browser (#saved), a profile section (#profile) and recently viewed.
  * @ployComponentTags page account
  * @ployComponentStatus experimental
  */
@@ -68,7 +68,7 @@ export function AccountPage() {
               </Button>
               {notice ? (
                 <p id="account-signin-note" role="status" className="text-sm text-ploy-text-inverse-secondary">
-                  Sign-in isn't switched on in this prototype. Your cart and saved items are kept in this browser for now.
+                  Customer sign-in is being connected. Your cart and saved items are kept in this browser for now.
                 </p>
               ) : null}
             </form>
@@ -130,8 +130,7 @@ export function AccountPage() {
         <section id="profile" className="mt-16 scroll-mt-36 rounded-card bg-ploy-neutral-primary-s2 p-6 md:p-8">
           <h2 className="font-heading typography-heading text-3xl">Profile and addresses</h2>
           <p className="mt-2 max-w-2xl text-ploy-text-secondary">
-            Names, shipping addresses and login details will live here once accounts are connected. Nothing is stored about you in this prototype
-            beyond your cart and saved items in this browser.
+            Names, shipping addresses and login details will live here once accounts are connected. Until then, only your cart and saved items are kept in this browser.
           </p>
         </section>
 

@@ -11,7 +11,7 @@ type Filter = "all" | DepartmentSlug;
  * @ployComponent
  * @ployComponentId home-recommended
  * @ployComponentType section
- * @ployComponentDescription "Recommended for you" dense 5-column grid of featured and staff-pick products, with department filter chips that swap the grid in place. Recommendations are editorial demo picks, not personalised.
+ * @ployComponentDescription "Recommended for you" dense 5-column grid of featured and staff-pick products, with department filter chips that swap the grid in place. Recommendations are curated picks.
  * @ployComponentTags homepage shelf filter
  * @ployComponentStatus stable
  */

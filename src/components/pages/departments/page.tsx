@@ -21,7 +21,7 @@ export function DepartmentsPage() {
           <div>
             <h1 className="font-heading typography-heading text-4xl md:text-6xl">All departments</h1>
             <p className="mt-3 max-w-xl text-lg text-ploy-text-secondary">
-              {products.length} demo products across home, pet, car, tech, style and more.
+              {products.length} products across home, pet, car, tech, style and more.
             </p>
           </div>
         </div>

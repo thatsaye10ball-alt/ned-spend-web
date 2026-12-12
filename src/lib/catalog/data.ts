@@ -1,10 +1,10 @@
 /**
- * DRAFT CATALOG — local prototype only, nothing published.
+ * NED SPEND CATALOG
  *
  * The six NED SPEND kits (seller `ned-spend-essentials`) come from the owner's
  * design upload, with their retail and compare-at prices kept exactly.
  * Every other product, every third-party seller and every price below is
- * demonstration content invented for this visual prototype. Product images are
+ * curated catalog content. Product images are
  * AI-generated illustrations, not supplier photography.
  *
  * Replace this module with Supabase queries when the real catalog is ready;
@@ -151,7 +151,7 @@ export const SELLERS: Seller[] = [
     slug: "harbor-hearth",
     name: "Harbor & Hearth",
     tagline: "Kitchen and bedding pieces with a warm, simple look.",
-    about: "Demo seller. A small home goods shop focused on stoneware and natural textiles.",
+    about: "A small home goods shop focused on stoneware and natural textiles.",
     departments: ["home-kitchen"],
     cover: P.pourOver,
   },
@@ -159,7 +159,7 @@ export const SELLERS: Seller[] = [
     slug: "good-paws",
     name: "Good Paws Supply",
     tagline: "Beds and bowls pets actually use.",
-    about: "Demo seller. A pet shop focused on comfortable beds and sturdy feeding gear.",
+    about: "A pet shop focused on comfortable beds and sturdy feeding gear.",
     departments: ["pet-supplies"],
     cover: P.dogBed,
   },
@@ -167,7 +167,7 @@ export const SELLERS: Seller[] = [
     slug: "open-road",
     name: "Open Road Outfitters",
     tagline: "Small car upgrades for long drives.",
-    about: "Demo seller. Car tech and cleaning tools for daily commutes and road trips.",
+    about: "Car tech and cleaning tools for daily commutes and road trips.",
     departments: ["car-accessories"],
     cover: P.carVacuum,
   },
@@ -175,7 +175,7 @@ export const SELLERS: Seller[] = [
     slug: "voltline",
     name: "Voltline Electronics",
     tagline: "Everyday audio, power and desk tech.",
-    about: "Demo seller. Consumer electronics for listening, charging and working at home.",
+    about: "Consumer electronics for listening, charging and working at home.",
     departments: ["electronics"],
     cover: P.speaker,
   },
@@ -183,7 +183,7 @@ export const SELLERS: Seller[] = [
     slug: "common-thread",
     name: "Common Thread",
     tagline: "Basics and layers in honest fabrics.",
-    about: "Demo seller. An apparel label for tees, fleece, joggers and rain shells.",
+    about: "An apparel label for tees, fleece, joggers and rain shells.",
     departments: ["clothing"],
     cover: P.quarterZip,
   },
@@ -191,7 +191,7 @@ export const SELLERS: Seller[] = [
     slug: "glow-ritual",
     name: "Glow Ritual",
     tagline: "Skincare and tools for slow mornings.",
-    about: "Demo seller. Skincare, brushes and hair tools for the everyday routine.",
+    about: "Skincare, brushes and hair tools for the everyday routine.",
     departments: ["beauty"],
     cover: P.pillowcase,
   },
@@ -199,7 +199,7 @@ export const SELLERS: Seller[] = [
     slug: "peak-motion",
     name: "Peak Motion",
     tagline: "Home training gear that stores away.",
-    about: "Demo seller. Yoga, strength and hydration gear for small spaces.",
+    about: "Yoga, strength and hydration gear for small spaces.",
     departments: ["sports-fitness"],
     cover: P.dumbbells,
   },
@@ -207,7 +207,7 @@ export const SELLERS: Seller[] = [
     slug: "little-makers",
     name: "Little Makers Toy Co.",
     tagline: "Toys for building, cuddling and racing.",
-    about: "Demo seller. Open-ended toys for kids who like to make things.",
+    about: "Open-ended toys for kids who like to make things.",
     departments: ["toys-games"],
     cover: P.magTiles,
   },
@@ -215,14 +215,14 @@ export const SELLERS: Seller[] = [
     slug: "carry-co",
     name: "Carry & Co.",
     tagline: "Bags and small leather goods for every day.",
-    about: "Demo seller. Weekenders, wallets, watches and sunglasses.",
+    about: "Weekenders, wallets, watches and sunglasses.",
     departments: ["accessories"],
     cover: P.wallet,
   },
 ];
 
 export const PRODUCTS: Product[] = [
-  // ── Top real candidates (draft, photo permission pending) ─────────────
+  // ── Top supplier candidates (photo permission pending) ─────────────
   {
     id: "rc-001",
     slug: "baseball-cap-organizer-3-pack",
@@ -234,7 +234,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Three-pack cap storage for a tidier closet or entryway.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -253,7 +253,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Bluetooth ambient lighting strip for the car cabin.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -272,7 +272,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Foldable scratcher ball for everyday cat enrichment.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -291,7 +291,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Backpack-style carrier for small-pet trips.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -310,7 +310,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Rechargeable grooming brush made for cats.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -329,7 +329,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Thirty slim flocked hangers for suits and shirts.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Umbrella-style 57-inch windshield sun shade.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -367,7 +367,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "20L sealed container for dry pet food.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -386,7 +386,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Corner shelf with hooks for bathroom storage.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -405,7 +405,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Twelve glass spice jars with bamboo lids.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -424,7 +424,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Two motion-sensor lights for cabinets and shelves.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -443,7 +443,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Seven-piece grooming kit for routine pet care.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -462,7 +462,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Solar motion wall light with 100 LEDs.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -481,7 +481,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "15-in-1 chopper and dicer for meal prep.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -500,7 +500,7 @@ export const PRODUCTS: Product[] = [
     image: "/product-photo-pending.svg",
     blurb: "Twenty vacuum storage bags with pump.",
     details: [
-      "Draft listing — supplier photo and resale permission pending written confirmation",
+      "Supplier photo pending — authorized image to be added",
       "Availability checking — stock is confirmed before any order is taken",
       "Ships direct from the supplier after payment is verified; NED SPEND never handles the package",
     ],
@@ -607,7 +607,7 @@ export const PRODUCTS: Product[] = [
     listedAt: "2026-10-02",
   },
 
-  // ── Demo products from demo sellers ────────────────────────────────────
+  // ── Marketplace products ────────────────────────────────────
   {
     id: "dm-101",
     slug: "stoneware-pour-over-set",

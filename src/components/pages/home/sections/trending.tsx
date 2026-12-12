@@ -6,7 +6,7 @@ import { ProductRail } from "@/components/commerce/product-rail";
  * @ployComponent
  * @ployComponentId home-trending
  * @ployComponentType section
- * @ployComponentDescription "Trending now" product rail from catalog products tagged trending (demo curation, not sales data).
+ * @ployComponentDescription "Trending now" product rail of curated catalog picks.
  * @ployComponentTags homepage shelf
  * @ployComponentStatus stable
  */

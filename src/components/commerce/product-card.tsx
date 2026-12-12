@@ -16,7 +16,7 @@ export interface ProductCardProps {
  * @ployComponent
  * @ployComponentId product-card
  * @ployComponentType component
- * @ployComponentDescription Marketplace product tile: square packshot with Demo tag, deal badge (genuine savings only) and save-to-wishlist heart; seller, name, price, "Availability checking" status and a quick add-to-cart button. The whole tile links to the product page. Density default | compact.
+ * @ployComponentDescription Marketplace product tile: square product image with status tag, deal badge (genuine savings only) and save-to-wishlist heart; seller, name, price, "Availability checking" status and a quick add-to-cart button. The whole tile links to the product page. Density default | compact.
  * @ployComponentTags commerce product card
  * @ployComponentStatus stable
  */
@@ -49,7 +49,7 @@ export function ProductCard({ product, density = "default", className }: Product
               <span className="sr-only">Save </span>-{saved.percent}%
             </span>
           ) : null}
-          <DemoTag label={product.draftCandidate ? "Draft · Photo pending" : "Demo"} />
+          <DemoTag label={product.draftCandidate ? "Photo pending" : "Illustration"} />
         </div>
         <button
           type="button"

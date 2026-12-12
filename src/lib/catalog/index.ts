@@ -1,6 +1,6 @@
 /**
  * Catalog query helpers. Pages and components read the catalog only through
- * these functions, so swapping the demo data for Supabase later means changing
+ * these functions, so swapping the catalog data for Supabase later means changing
  * this file alone (keep the same return shapes).
  */
 import { DEPARTMENTS, PRODUCTS, SELLERS } from "./data";
@@ -14,7 +14,7 @@ export const departments: Department[] = DEPARTMENTS;
 export const sellers: Seller[] = SELLERS;
 
 /**
- * Draft supplier candidates (500, covering the requested 400) get an
+ * Supplier candidates (500, covering the requested 400) get an
  * original per-department placeholder image — never a scraped or fake
  * product photo — until the supplier grants written photo permission.
  * Swap `image` for the authorized supplier URL and set
@@ -32,7 +32,7 @@ export const draftProducts: Product[] = DRAFT_500_PRODUCTS.map((product) => ({
   ...product,
   image: PLACEHOLDER_BY_DEPARTMENT[product.department] ?? "/product-photo-pending.svg",
   imageStatus: "placeholder-permission-pending",
-  imageAlt: `${product.name} — supplier photo pending, authorized image coming soon`,
+  imageAlt: `${product.name} — supplier photo pending, authorized supplier image pending`,
   imageBlocker:
     "Written supplier photo/resale permission pending; placeholder only, do not publish with this image",
 }));

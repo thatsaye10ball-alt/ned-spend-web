@@ -24,7 +24,7 @@ export function DealsPage() {
         <header className="mt-5 rounded-card bg-ploy-accent-secondary p-7 text-ploy-text-on-accent-secondary md:p-12">
           <h1 className="font-heading typography-heading text-4xl md:text-7xl">Today's deals</h1>
           <p className="mt-3 max-w-2xl text-lg md:text-xl">
-            {list.length} demo deals across {departmentCount} of {departments.length} departments. Every saving is measured against a real
+            {list.length} deals across {departmentCount} of {departments.length} departments. Every saving is measured against a real
             compare-at price. No countdowns, no fake scarcity.
           </p>
         </header>

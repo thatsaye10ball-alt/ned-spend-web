@@ -4,6 +4,6 @@
   <circle cx="450" cy="470" r="190" fill="#EAF2FB"/>
   <path d="M380 350l70 35 70-35 80 70-55 45v140H355V465l-55-45z" fill="#1769C2"/>
   <text x="450" y="730" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#14243A">Supplier photo pending</text>
-  <text x="450" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#52677D">Clothing · Authorized image coming soon</text>
+  <text x="450" y="782" text-anchor="middle" font-family="Arial, sans-serif" font-size="27" fill="#52677D">Clothing · Authorized supplier image pending</text>
   <text x="450" y="150" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="3" fill="#1769C2">NEDSPEND</text>
 </svg>

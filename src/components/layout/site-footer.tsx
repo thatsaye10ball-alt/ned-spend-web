@@ -112,7 +112,7 @@ function Newsletter() {
  * @ployComponent
  * @ployComponentId site-footer
  * @ployComponentType component
- * @ployComponentDescription NED SPEND footer: blue newsletter band (stores sign-ups through Ploy forms as "newsletter"), then a navy footer with logo, four link columns, prototype disclaimer and copyright. Leaves room for the mobile tab bar.
+ * @ployComponentDescription NED SPEND footer: blue newsletter band (stores sign-ups through Ploy forms as "newsletter"), then a navy footer with logo, four link columns, availability note and copyright. Leaves room for the mobile tab bar.
  * @ployComponentTags layout footer newsletter
  * @ployComponentStatus stable
  */
@@ -151,8 +151,7 @@ export function SiteFooter() {
           <Container className="flex flex-col gap-2 py-6 text-xs text-ploy-text-inverse-secondary md:flex-row md:items-center md:justify-between">
             <p>© {new Date().getFullYear()} NED SPEND. All rights reserved.</p>
             <p>
-              Private prototype. Product images are illustrations; sellers other than NED SPEND Essentials, and their
-              products and prices, are demo content.
+              Availability is confirmed before any order is accepted. Product images are illustrations until authorized supplier photography is added.
             </p>
           </Container>
         </div>

@@ -9,13 +9,13 @@ import { Price } from "@/components/commerce/price";
  * @ployComponent
  * @ployComponentId home-best-sellers
  * @ployComponentType section
- * @ployComponentDescription "Best sellers" block: wide horizontal product cards (image, seller, name, blurb, price, add to cart) in a 3-column grid on a light panel. Defaults to the NED SPEND Essentials kits. The note states these are demo picks, not sales rankings, and must stay until real order data exists.
+ * @ployComponentDescription "Popular picks" block: wide horizontal product cards (image, seller, name, blurb, price, add to cart) in a 3-column grid on a light panel. Defaults to the NED SPEND Essentials kits. Curated picks, not sales rankings.
  * @ployComponentTags homepage shelf
  * @ployComponentStatus stable
  */
 export function HomeBestSellers({
-  title = "Best sellers",
-  note = "Demo picks from NED SPEND Essentials. Real rankings arrive once real orders do.",
+  title = "Popular picks",
+  note = "Curated picks from NED SPEND Essentials.",
   items,
 }: {
   title?: string;

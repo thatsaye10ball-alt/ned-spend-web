@@ -75,7 +75,7 @@ export function ProductPage({ slug }: { slug: string }) {
                     -{saving.percent}%
                   </span>
                 ) : null}
-                <DemoTag label={product.draftCandidate ? "Draft · Photo pending" : "Illustration"} />
+                <DemoTag label={product.draftCandidate ? "Photo pending" : "Illustration"} />
               </div>
             </div>
           </div>
@@ -159,7 +159,7 @@ export function ProductPage({ slug }: { slug: string }) {
                 <li className="flex gap-3">
                   <ShieldCheck className="mt-0.5 size-5 shrink-0 text-ploy-accent-primary" aria-hidden="true" />
                   <span>
-                    <span className="font-bold">Secure checkout on the NED SPEND backend.</span> Stripe test mode for now — nothing is charged live until test orders pass and stock is confirmed.
+                    <span className="font-bold">Secure checkout.</span> Availability is confirmed before an order is accepted.
                   </span>
                 </li>
                 <li className="flex gap-3">

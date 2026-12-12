@@ -4,12 +4,12 @@ import { cn } from "@/lib/utils";
  * @ployComponent
  * @ployComponentId demo-tag
  * @ployComponentType component
- * @ployComponentDescription Small "Demo" label that marks prototype products, sellers and images as demonstration content. Tone `light` sits on photos, `dark` on light surfaces.
+ * @ployComponentDescription Small status label for product-image and availability notes. Tone `light` sits on photos, `dark` on light surfaces.
  * @ployComponentTags commerce honesty
  * @ployComponentStatus stable
  */
 export function DemoTag({
-  label = "Demo",
+  label = "Photo pending",
   tone = "light",
   className,
 }: {
@@ -19,7 +19,7 @@ export function DemoTag({
 }) {
   return (
     <span
-      title="Demo product for preview only"
+      title="Product image status"
       className={cn(
         "inline-flex items-center rounded-button border border-ploy-border-primary px-2 py-0.5 text-xs font-bold tracking-wide uppercase",
         tone === "light"
@@ -29,7 +29,7 @@ export function DemoTag({
       )}
     >
       {label}
-      <span className="sr-only"> product, preview only</span>
+      <span className="sr-only"> status</span>
     </span>
   );
 }

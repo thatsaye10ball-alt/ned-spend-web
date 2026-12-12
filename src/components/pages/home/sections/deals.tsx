@@ -15,7 +15,7 @@ import { ProductCard } from "@/components/commerce/product-card";
  */
 export function HomeDeals({
   title = "Today's deals",
-  note = "Savings are shown against the compare-at price. Demo catalog: no countdowns, no fake scarcity, no invented reviews.",
+  note = "Savings are shown against the compare-at price — no countdowns, no fake scarcity, no invented reviews.",
 }: {
   title?: string;
   note?: string;
@@ -65,7 +65,7 @@ export function HomeDeals({
                     <span className="sr-only">Featured deal: </span>Save {featuredSaving.percent}%
                   </span>
                 ) : null}
-                <DemoTag />
+                <DemoTag label="Illustration" />
               </div>
               <div className="flex flex-col gap-3 p-5 md:p-6">
                 {seller ? <p className="text-sm font-semibold text-ploy-accent-primary">{seller.name}</p> : null}

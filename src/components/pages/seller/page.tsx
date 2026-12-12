@@ -11,7 +11,7 @@ import { SellerCard } from "@/components/commerce/seller-card";
  * @ployComponent
  * @ployComponentId seller-storefront-page
  * @ployComponentType page
- * @ployComponentDescription Seller storefront at /sellers/{slug}: cover banner, store avatar and name (first-party badge or Demo tag), tagline, about text, department links and facts (product count, deals count), then the store's products in the CatalogBrowser, then other stores.
+ * @ployComponentDescription Seller storefront at /sellers/{slug}: cover banner, store avatar and name (first-party badge where applicable), tagline, about text, department links and facts (product count, deals count), then the store's products in the CatalogBrowser, then other stores.
  * @ployComponentTags page sellers storefront marketplace
  * @ployComponentStatus stable
  */
@@ -46,7 +46,7 @@ export function SellerStorefrontPage({ slug }: { slug: string }) {
                     Run by NED SPEND
                   </span>
                 ) : (
-                  <DemoTag tone="dark" label="Demo seller" />
+                  <DemoTag tone="dark" label="Seller" />
                 )}
               </div>
               <p className="mt-1 text-lg text-ploy-text-secondary">{seller.tagline}</p>

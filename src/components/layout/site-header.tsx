@@ -139,7 +139,7 @@ function MegaPanel({
  * @ployComponent
  * @ployComponentId site-header
  * @ployComponentType component
- * @ployComponentDescription NED SPEND store header: announcement bar (with prototype notice), sticky main bar with logo, pill search, account, saved and cart counts, then a department nav row whose items open a full-width mega menu (department list, sub-categories, three product picks). On mobile: menu drawer with every department, full-width search and a swipeable department chip rail. Props: initialQuery, activeDepartment.
+ * @ployComponentDescription NED SPEND store header: announcement bar, sticky main bar with logo, pill search, account, saved and cart counts, then a department nav row whose items open a full-width mega menu (department list, sub-categories, three product picks). On mobile: menu drawer with every department, full-width search and a swipeable department chip rail. Props: initialQuery, activeDepartment.
  * @ployComponentTags layout navigation header mega-menu
  * @ployComponentStatus stable
  */
@@ -175,8 +175,8 @@ export function SiteHeader({ initialQuery, activeDepartment }: SiteHeaderProps) 
       <div className="site-header__announce bg-ploy-background-inverse text-ploy-text-inverse">
         <Container className="flex h-9 items-center justify-between gap-4 text-xs font-semibold md:text-sm">
           <p className="truncate">
-            <span className="mr-2 rounded-button bg-ploy-accent-primary px-2 py-0.5 text-xs">Prototype</span>
-            Demo catalog for preview. Availability is checked before any order is confirmed.
+            <span className="mr-2 rounded-button bg-ploy-accent-primary px-2 py-0.5 text-xs">NED SPEND</span>
+            Shop more. Spend less. Availability is confirmed before any order is accepted.
           </p>
           <nav aria-label="Utility" className="hidden shrink-0 items-center gap-5 md:flex">
             <a href="/deals" className="hover:underline">

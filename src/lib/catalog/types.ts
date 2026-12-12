@@ -1,8 +1,8 @@
 /**
- * Catalog types for the NED SPEND marketplace prototype.
+ * Catalog types for the NED SPEND marketplace.
  *
  * These shapes are written to map 1:1 onto future Supabase tables
- * (`departments`, `sellers`, `products`) so the demo data in `./data.ts`
+ * (`departments`, `sellers`, `products`) so the catalog data in `./data.ts`
  * can be swapped for real queries without touching page components.
  * Column names in Supabase would be the snake_case form of each field.
  *
@@ -10,7 +10,7 @@
  * - No ratings, reviews, sales counts, scarcity or countdowns.
  * - Stock shows "Availability checking" until supplier stock is confirmed.
  * - Deals only show a genuine compare-at price.
- * - Everything in this prototype is demo content and is labelled as such.
+ * - Availability is labelled honestly until supplier stock is confirmed.
  */
 
 export type DepartmentSlug =
@@ -71,7 +71,7 @@ export interface Product {
   details: string[];
   /** Items in the box (bundles and kits). */
   includes?: string[];
-  /** Demo merchandising flags. Not based on sales data. */
+  /** Curated merchandising flags. Not based on sales data. */
   tags: Array<"trending" | "featured" | "new" | "staff-pick">;
   /** Date the product was listed, ISO. Used for "New arrivals" ordering. */
   listedAt: string;

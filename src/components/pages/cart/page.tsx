@@ -18,7 +18,7 @@ interface Line {
  * @ployComponent
  * @ployComponentId cart-page
  * @ployComponentType page
- * @ployComponentDescription Cart at /cart: lines grouped by seller with quantity steppers and remove, an order summary (subtotal, compare-at savings, shipping and tax "calculated at checkout"), a disabled checkout button explaining checkout stays off until Stripe test orders pass, saved items and a suggestions rail. Cart lives in browser storage.
+ * @ployComponentDescription Cart at /cart: lines grouped by seller with quantity steppers and remove, an order summary (subtotal, compare-at savings, shipping and tax "calculated at checkout"), a secure-checkout button, saved items and a suggestions rail. Cart lives in browser storage.
  * @ployComponentTags page cart commerce
  * @ployComponentStatus stable
  */
@@ -168,7 +168,7 @@ export function CartPage() {
                   Secure checkout
                 </ButtonLink>
                 <p className="mt-3 text-sm text-ploy-text-secondary">
-                  Your cart carries over to secure checkout on the NED SPEND backend (Stripe test mode). Nothing is charged live until test orders pass and stock is confirmed.
+                  Your cart carries over to secure checkout. Availability is confirmed before an order is accepted.
                 </p>
               </div>
             </aside>

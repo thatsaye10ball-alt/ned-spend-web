@@ -13,7 +13,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #1 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -36,7 +36,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #2 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -58,7 +58,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #3 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -81,7 +81,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #4 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -104,7 +104,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #5 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -127,7 +127,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #6 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -150,7 +150,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #7 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -173,7 +173,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #8 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -196,7 +196,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #9 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -219,7 +219,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #10 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -242,7 +242,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #11 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -265,7 +265,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #12 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -288,7 +288,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #13 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -310,7 +310,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #14 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -333,7 +333,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #15 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -356,7 +356,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #16 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -378,7 +378,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #17 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -400,7 +400,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #18 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -423,7 +423,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #19 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -446,7 +446,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #20 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -469,7 +469,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #21 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -491,7 +491,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #22 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -514,7 +514,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #23 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -537,7 +537,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #24 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -560,7 +560,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #25 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -583,7 +583,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #26 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -606,7 +606,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #27 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -629,7 +629,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #28 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -652,7 +652,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #29 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -675,7 +675,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #30 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -698,7 +698,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #31 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -721,7 +721,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #32 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -743,7 +743,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #33 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -766,7 +766,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #34 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -789,7 +789,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #35 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -812,7 +812,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #36 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -835,7 +835,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #37 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -858,7 +858,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #38 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -881,7 +881,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #39 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -904,7 +904,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #40 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -927,7 +927,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #41 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -949,7 +949,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #42 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -972,7 +972,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #43 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -995,7 +995,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #44 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1018,7 +1018,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #45 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1041,7 +1041,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #46 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1064,7 +1064,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #47 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1087,7 +1087,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #48 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1110,7 +1110,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #49 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1133,7 +1133,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #50 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1155,7 +1155,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #51 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1178,7 +1178,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #52 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1200,7 +1200,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #53 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1223,7 +1223,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #54 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1245,7 +1245,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #55 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1267,7 +1267,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #56 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1289,7 +1289,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #57 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1312,7 +1312,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #58 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1335,7 +1335,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #59 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1358,7 +1358,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #60 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1381,7 +1381,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #61 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1404,7 +1404,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #62 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1426,7 +1426,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #63 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1449,7 +1449,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #64 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1471,7 +1471,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #65 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1493,7 +1493,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #66 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1516,7 +1516,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #67 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1538,7 +1538,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #68 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1560,7 +1560,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #69 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1582,7 +1582,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #70 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1604,7 +1604,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #71 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1626,7 +1626,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #72 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1648,7 +1648,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #73 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1670,7 +1670,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #74 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1692,7 +1692,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #75 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1714,7 +1714,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #76 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1736,7 +1736,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #77 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1758,7 +1758,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #78 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1780,7 +1780,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #79 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1803,7 +1803,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #80 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1825,7 +1825,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #81 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1847,7 +1847,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #82 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1869,7 +1869,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #83 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1892,7 +1892,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #84 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1914,7 +1914,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #85 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1937,7 +1937,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #86 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1960,7 +1960,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #87 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -1983,7 +1983,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #88 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2006,7 +2006,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #89 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2028,7 +2028,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #90 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2050,7 +2050,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #91 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2073,7 +2073,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #92 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2095,7 +2095,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #93 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2117,7 +2117,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #94 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2139,7 +2139,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #95 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2161,7 +2161,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #96 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2183,7 +2183,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #97 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2205,7 +2205,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #98 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2227,7 +2227,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #99 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2249,7 +2249,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #100 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2271,7 +2271,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #101 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2293,7 +2293,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #102 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2315,7 +2315,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #103 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2337,7 +2337,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #104 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2359,7 +2359,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #105 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2381,7 +2381,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #106 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2403,7 +2403,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #107 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2425,7 +2425,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #108 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2448,7 +2448,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #109 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2470,7 +2470,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #110 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2492,7 +2492,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #111 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2515,7 +2515,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #112 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2538,7 +2538,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #113 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2561,7 +2561,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #114 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2584,7 +2584,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #115 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2607,7 +2607,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #116 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2630,7 +2630,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #117 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2652,7 +2652,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #118 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2675,7 +2675,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #119 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2697,7 +2697,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #120 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2719,7 +2719,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #121 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2742,7 +2742,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #122 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2765,7 +2765,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #123 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2788,7 +2788,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #124 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2811,7 +2811,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #125 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2833,7 +2833,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #126 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2855,7 +2855,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #127 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2878,7 +2878,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #128 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2900,7 +2900,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #129 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2922,7 +2922,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #130 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2944,7 +2944,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #131 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2966,7 +2966,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #132 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -2989,7 +2989,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #133 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3011,7 +3011,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #134 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3034,7 +3034,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #135 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3057,7 +3057,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #136 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3080,7 +3080,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #137 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3103,7 +3103,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #138 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3126,7 +3126,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #139 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3148,7 +3148,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #140 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3171,7 +3171,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #141 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3194,7 +3194,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #142 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3217,7 +3217,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #143 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3240,7 +3240,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #144 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3263,7 +3263,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #145 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3286,7 +3286,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #146 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3309,7 +3309,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #147 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3332,7 +3332,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #148 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3355,7 +3355,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #149 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3378,7 +3378,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #150 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3401,7 +3401,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #151 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3424,7 +3424,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #152 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3447,7 +3447,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #153 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3470,7 +3470,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #154 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3493,7 +3493,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #155 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3516,7 +3516,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #156 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3538,7 +3538,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #157 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3561,7 +3561,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #158 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3584,7 +3584,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #159 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3607,7 +3607,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #160 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3630,7 +3630,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #161 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3653,7 +3653,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #162 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3676,7 +3676,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Launch pilot draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Launch pilot priority #163 of 500 — selected first for launch review; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3699,7 +3699,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #164 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3721,7 +3721,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #165 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3743,7 +3743,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #166 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3765,7 +3765,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #167 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3787,7 +3787,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #168 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3809,7 +3809,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #169 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3831,7 +3831,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #170 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3853,7 +3853,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #171 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3875,7 +3875,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #172 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3897,7 +3897,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #173 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3919,7 +3919,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #174 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3941,7 +3941,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #175 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3963,7 +3963,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #176 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -3985,7 +3985,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #177 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4007,7 +4007,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #178 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4029,7 +4029,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #179 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4051,7 +4051,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #180 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4073,7 +4073,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #181 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4095,7 +4095,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #182 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4117,7 +4117,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #183 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4139,7 +4139,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #184 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4161,7 +4161,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #185 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4183,7 +4183,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #186 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4205,7 +4205,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #187 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4227,7 +4227,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #188 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4249,7 +4249,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #189 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4271,7 +4271,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #190 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4293,7 +4293,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #191 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4315,7 +4315,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #192 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4337,7 +4337,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #193 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4359,7 +4359,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #194 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4381,7 +4381,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #195 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4403,7 +4403,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #196 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4425,7 +4425,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #197 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4447,7 +4447,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #198 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4469,7 +4469,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #199 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4491,7 +4491,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #200 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4513,7 +4513,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #201 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4535,7 +4535,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #202 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4557,7 +4557,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #203 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4579,7 +4579,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #204 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4601,7 +4601,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #205 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4623,7 +4623,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #206 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4645,7 +4645,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #207 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4667,7 +4667,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #208 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4689,7 +4689,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #209 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4711,7 +4711,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #210 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4733,7 +4733,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #211 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4755,7 +4755,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #212 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4777,7 +4777,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #213 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4799,7 +4799,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #214 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4821,7 +4821,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #215 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4843,7 +4843,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #216 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4865,7 +4865,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #217 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4887,7 +4887,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #218 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4909,7 +4909,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #219 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4931,7 +4931,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #220 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4953,7 +4953,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #221 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4975,7 +4975,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #222 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -4997,7 +4997,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #223 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5019,7 +5019,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #224 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5041,7 +5041,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #225 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5063,7 +5063,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #226 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5085,7 +5085,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #227 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5107,7 +5107,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #228 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5129,7 +5129,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #229 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5151,7 +5151,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #230 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5173,7 +5173,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #231 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5195,7 +5195,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #232 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5217,7 +5217,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #233 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5239,7 +5239,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #234 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5261,7 +5261,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #235 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5283,7 +5283,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #236 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5305,7 +5305,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #237 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5327,7 +5327,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #238 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5349,7 +5349,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #239 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5371,7 +5371,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #240 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5393,7 +5393,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #241 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5415,7 +5415,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #242 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5437,7 +5437,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #243 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5459,7 +5459,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #244 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5481,7 +5481,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #245 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5503,7 +5503,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #246 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5525,7 +5525,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #247 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5547,7 +5547,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #248 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5569,7 +5569,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #249 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5591,7 +5591,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #250 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5613,7 +5613,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #251 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5635,7 +5635,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #252 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5657,7 +5657,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #253 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5679,7 +5679,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #254 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5701,7 +5701,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #255 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5723,7 +5723,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #256 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5745,7 +5745,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #257 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5767,7 +5767,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #258 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5789,7 +5789,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #259 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5811,7 +5811,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #260 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5833,7 +5833,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #261 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5855,7 +5855,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #262 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5877,7 +5877,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #263 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5899,7 +5899,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #264 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5921,7 +5921,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #265 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5943,7 +5943,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #266 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5965,7 +5965,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #267 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -5987,7 +5987,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #268 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6009,7 +6009,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #269 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6031,7 +6031,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #270 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6053,7 +6053,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #271 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6075,7 +6075,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #272 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6097,7 +6097,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #273 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6119,7 +6119,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #274 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6141,7 +6141,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #275 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6163,7 +6163,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #276 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6185,7 +6185,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #277 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6207,7 +6207,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #278 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6229,7 +6229,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #279 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6251,7 +6251,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #280 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6273,7 +6273,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #281 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6295,7 +6295,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #282 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6317,7 +6317,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #283 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6339,7 +6339,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #284 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6361,7 +6361,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #285 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6383,7 +6383,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #286 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6405,7 +6405,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #287 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6427,7 +6427,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #288 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6449,7 +6449,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #289 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6471,7 +6471,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #290 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6493,7 +6493,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #291 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6515,7 +6515,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #292 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6537,7 +6537,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #293 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6559,7 +6559,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #294 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6581,7 +6581,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #295 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6603,7 +6603,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #296 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6625,7 +6625,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #297 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6647,7 +6647,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #298 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6669,7 +6669,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #299 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6691,7 +6691,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #300 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6713,7 +6713,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #301 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6735,7 +6735,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #302 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6757,7 +6757,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #303 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6779,7 +6779,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #304 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6801,7 +6801,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #305 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6823,7 +6823,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #306 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6845,7 +6845,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #307 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6867,7 +6867,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #308 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6889,7 +6889,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #309 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6911,7 +6911,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #310 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6933,7 +6933,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #311 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6955,7 +6955,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #312 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6977,7 +6977,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #313 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -6999,7 +6999,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #314 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7021,7 +7021,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #315 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7043,7 +7043,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #316 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7065,7 +7065,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #317 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7087,7 +7087,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #318 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7109,7 +7109,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #319 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7131,7 +7131,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #320 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7153,7 +7153,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #321 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7175,7 +7175,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #322 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7197,7 +7197,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #323 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7219,7 +7219,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #324 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7241,7 +7241,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #325 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7263,7 +7263,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #326 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7285,7 +7285,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #327 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7307,7 +7307,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #328 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7329,7 +7329,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #329 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7351,7 +7351,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #330 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7373,7 +7373,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #331 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7395,7 +7395,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #332 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7417,7 +7417,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #333 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7439,7 +7439,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #334 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7461,7 +7461,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #335 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7483,7 +7483,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #336 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7505,7 +7505,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #337 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7527,7 +7527,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #338 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7549,7 +7549,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #339 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7571,7 +7571,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #340 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7593,7 +7593,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #341 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7615,7 +7615,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #342 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7637,7 +7637,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #343 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7659,7 +7659,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #344 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7681,7 +7681,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #345 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7703,7 +7703,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #346 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7725,7 +7725,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #347 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7747,7 +7747,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #348 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7769,7 +7769,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #349 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7791,7 +7791,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #350 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7813,7 +7813,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #351 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7835,7 +7835,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #352 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7857,7 +7857,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #353 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7879,7 +7879,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #354 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7901,7 +7901,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #355 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7923,7 +7923,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #356 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7945,7 +7945,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #357 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7967,7 +7967,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #358 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -7989,7 +7989,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #359 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8011,7 +8011,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #360 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8033,7 +8033,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #361 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8055,7 +8055,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #362 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8077,7 +8077,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #363 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8099,7 +8099,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #364 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8121,7 +8121,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #365 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8143,7 +8143,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #366 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8165,7 +8165,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #367 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8187,7 +8187,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #368 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8209,7 +8209,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #369 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8231,7 +8231,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #370 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8253,7 +8253,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #371 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8275,7 +8275,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #372 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8297,7 +8297,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #373 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8319,7 +8319,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #374 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8341,7 +8341,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #375 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8363,7 +8363,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #376 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8385,7 +8385,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #377 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8407,7 +8407,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #378 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8429,7 +8429,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #379 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8451,7 +8451,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #380 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8473,7 +8473,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #381 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8495,7 +8495,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #382 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8517,7 +8517,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #383 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8539,7 +8539,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #384 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8561,7 +8561,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #385 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8583,7 +8583,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #386 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8605,7 +8605,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #387 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8627,7 +8627,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #388 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8649,7 +8649,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #389 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8671,7 +8671,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #390 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8693,7 +8693,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #391 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8715,7 +8715,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #392 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8737,7 +8737,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #393 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8759,7 +8759,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #394 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8781,7 +8781,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #395 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8803,7 +8803,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #396 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8825,7 +8825,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #397 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8847,7 +8847,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #398 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8869,7 +8869,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #399 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8891,7 +8891,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #400 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8913,7 +8913,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #401 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8935,7 +8935,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #402 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8957,7 +8957,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #403 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -8979,7 +8979,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #404 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9001,7 +9001,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #405 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9023,7 +9023,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #406 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9045,7 +9045,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #407 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9067,7 +9067,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #408 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9089,7 +9089,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #409 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9111,7 +9111,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #410 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9133,7 +9133,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #411 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9155,7 +9155,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #412 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9177,7 +9177,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #413 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9199,7 +9199,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #414 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9221,7 +9221,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #415 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9243,7 +9243,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #416 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9265,7 +9265,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #417 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9287,7 +9287,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #418 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9309,7 +9309,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #419 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9331,7 +9331,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #420 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9353,7 +9353,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #421 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9375,7 +9375,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #422 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9397,7 +9397,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #423 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9419,7 +9419,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #424 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9441,7 +9441,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #425 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9463,7 +9463,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #426 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9485,7 +9485,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #427 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9507,7 +9507,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #428 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9529,7 +9529,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #429 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9551,7 +9551,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #430 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9573,7 +9573,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #431 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9595,7 +9595,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #432 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9617,7 +9617,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #433 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9639,7 +9639,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #434 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9661,7 +9661,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #435 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9683,7 +9683,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #436 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9705,7 +9705,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #437 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9727,7 +9727,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #438 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9749,7 +9749,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #439 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9771,7 +9771,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #440 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9793,7 +9793,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #441 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9815,7 +9815,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #442 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9837,7 +9837,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #443 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9859,7 +9859,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #444 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9881,7 +9881,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #445 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9903,7 +9903,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #446 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9925,7 +9925,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #447 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9947,7 +9947,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #448 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9969,7 +9969,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #449 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -9991,7 +9991,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #450 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10013,7 +10013,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #451 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10035,7 +10035,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #452 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10057,7 +10057,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #453 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10079,7 +10079,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #454 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10101,7 +10101,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #455 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10123,7 +10123,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #456 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10145,7 +10145,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #457 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10167,7 +10167,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #458 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10189,7 +10189,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #459 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10211,7 +10211,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #460 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10233,7 +10233,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #461 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10255,7 +10255,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #462 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10277,7 +10277,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #463 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10299,7 +10299,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #464 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10321,7 +10321,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #465 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10343,7 +10343,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #466 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10365,7 +10365,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #467 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10387,7 +10387,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #468 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10409,7 +10409,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #469 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10431,7 +10431,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #470 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10453,7 +10453,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #471 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10475,7 +10475,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #472 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10497,7 +10497,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #473 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10519,7 +10519,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #474 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10541,7 +10541,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #475 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10563,7 +10563,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #476 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10585,7 +10585,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #477 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10607,7 +10607,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #478 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10629,7 +10629,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #479 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10651,7 +10651,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #480 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10673,7 +10673,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #481 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10695,7 +10695,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #482 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10717,7 +10717,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #483 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10739,7 +10739,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #484 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10761,7 +10761,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #485 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10783,7 +10783,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #486 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10805,7 +10805,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #487 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10827,7 +10827,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #488 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10849,7 +10849,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #489 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10871,7 +10871,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #490 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10893,7 +10893,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #491 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10915,7 +10915,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Clothing listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #492 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10937,7 +10937,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #493 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10959,7 +10959,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #494 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -10981,7 +10981,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #495 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -11003,7 +11003,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #496 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -11025,7 +11025,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Car Accessories listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #497 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -11047,7 +11047,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #498 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -11069,7 +11069,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Home & Kitchen listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #499 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"
@@ -11091,7 +11091,7 @@ export const DRAFT_500_PRODUCTS: Product[] = [
   "image": "/product-photo-pending.svg",
   "blurb": "Draft Pet Supplies listing — supplier photo pending, availability checking.",
   "details": [
-   "Draft priority #500 of 500 — held behind pilot products pending verification; not yet for sale",
+   "Availability checking — stock is confirmed before any order is accepted",
    "Draft listing — supplier photo and resale permission pending written confirmation",
    "Availability checking — stock is confirmed before any order is taken",
    "Ships direct from the supplier after payment is verified; NED SPEND never handles the package"

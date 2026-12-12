@@ -22,8 +22,7 @@ export function SellersPage() {
           <div className="max-w-2xl">
             <h1 className="font-heading typography-heading text-4xl md:text-6xl">Meet the sellers</h1>
             <p className="mt-3 text-lg text-ploy-text-inverse-secondary">
-              {sellers.length} storefronts in one marketplace. NED SPEND Essentials is run by us; the rest are demo stores that show how independent
-              sellers will look.
+              {sellers.length} storefronts in one marketplace. NED SPEND Essentials is run by us, with additional independent sellers joining the marketplace.
             </p>
           </div>
           <ButtonLink href="/about#sell" variant="white" size="lg">

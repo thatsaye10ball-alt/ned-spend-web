@@ -1,5 +1,5 @@
 /**
- * Client-side shopping state for the prototype: cart, saved items (wishlist)
+ * Client-side shopping state : cart, saved items (wishlist)
  * and recently viewed products. Persisted to localStorage so it survives page
  * loads, since every route is its own React island.
  *
