@@ -1,4 +1,7 @@
-const DEFAULT_BACKEND = "https://ned-spend-web-git-preview-frontpage-2026-12-11-jamir-mitchell.vercel.app";
+// Public backend only: the preview deployment is Vercel-SSO protected,
+// so customers following checkout/orders links there hit a login wall.
+// Set PUBLIC_BACKEND_URL to the preview URL for owner-only testing.
+const DEFAULT_BACKEND = "https://ned-spend-web.vercel.app";
 
 export const BACKEND_URL = (import.meta.env.PUBLIC_BACKEND_URL || DEFAULT_BACKEND).replace(/\/$/, "");
 export const backendLinks = {
