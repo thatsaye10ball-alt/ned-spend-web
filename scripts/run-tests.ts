@@ -1,4 +1,4 @@
-import { AUTOMATIONS, autoBuyAllowed, planAutomation, allowedFrontOriginTest, toPublicProductTest, trackingSummaryTest } from "./test-helpers-ploy";
+import { AUTOMATIONS, autoBuyAllowed, planAutomation, allowedFrontOriginTest, ployReturnOriginTest, toPublicProductTest, trackingSummaryTest } from "./test-helpers-ploy";
 import { serializeCartTransfer, parseCartTransfer, applyCartTransfer } from "../lib/cart-transfer";
 import { SUPPLIER_APIS, supplierApiStatus, normalizeSupplierProduct, draftImportPlan, supplierOrderDraft, normalizeTracking } from "../lib/supplier-apis";
 import * as massImport from "../lib/mass-import";
@@ -1578,6 +1578,9 @@ test("ploy backend: CORS only ploy origins, public product hides cost/stock", ()
   assert.strictEqual(allowedFrontOriginTest("https://evil.example"), null);
   assert.strictEqual(allowedFrontOriginTest("https://my-site-1e23c710.ploy.build"), "https://my-site-1e23c710.ploy.build");
   assert.strictEqual(allowedFrontOriginTest("https://someone-else.ploy.build"), null);
+  assert.strictEqual(allowedFrontOriginTest("https://nedspend689.ploy.build"), "https://nedspend689.ploy.build");
+  assert.strictEqual(ployReturnOriginTest("https://nedspend689.ploy.build"), "https://nedspend689.ploy.build");
+  assert.strictEqual(ployReturnOriginTest("https://evil.example"), null);
   const pub = toPublicProductTest();
   assert.strictEqual(pub.availability, "checking");
   assert.strictEqual(pub.availableStock, null);

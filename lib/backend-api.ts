@@ -20,7 +20,7 @@ export function allowedFrontOrigin(
   if (url.hostname === "ploy.ai" || url.hostname.endsWith(".ploy.ai")) return origin;
   // The NED SPEND Ploy site's own published origin (exact host only —
   // never all of *.ploy.build, which would credential any Ploy tenant).
-  if (url.hostname === "my-site-1e23c710.ploy.build") return origin;
+  if (url.hostname === "my-site-1e23c710.ploy.build" || url.hostname === "nedspend689.ploy.build") return origin;
   const extra = (envOrigins ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   return extra.includes(origin) ? origin : null;
 }
@@ -85,4 +85,15 @@ export function trackingSummary(shipments: {
     updatedAt: latest?.updated_at ?? null,
     shipments,
   };
+}
+
+/** Stripe success/cancel must return to the one customer website (Ploy),
+ * never to a customer-facing backend page. Prefer the validated Ploy
+ * Origin that started checkout; otherwise PLOY_FRONT_URL env. */
+export function ployReturnOrigin(req: Request, env: Record<string,string|undefined> = process.env): string | null {
+  const fromOrigin = allowedFrontOrigin(req.headers.get("origin"), env.PLOY_FRONT_ORIGINS);
+  if (fromOrigin) return fromOrigin;
+  const configured = env.PLOY_FRONT_URL?.replace(/\/$/, "");
+  if (configured && allowedFrontOrigin(configured, env.PLOY_FRONT_ORIGINS)) return configured;
+  return null;
 }

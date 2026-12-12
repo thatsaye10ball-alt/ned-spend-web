@@ -12,6 +12,7 @@
 // pretending the order has no events or no returns.
 
 import { createSupabaseServerClient } from "./supabase-server";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export interface OrderRow {
   id: string;
@@ -72,8 +73,9 @@ export interface OrderDetail {
 
 export async function fetchCustomerOrders(
   userId: string,
+  client?: SupabaseClient | null,
 ): Promise<OrderRow[] | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = client ?? createSupabaseServerClient();
   if (!supabase) return null;
   const { data, error } = await supabase
     .from("orders")
@@ -89,8 +91,9 @@ export async function fetchCustomerOrders(
 export async function fetchOrderDetail(
   userId: string,
   orderId: string,
+  client?: SupabaseClient | null,
 ): Promise<OrderDetail | null> {
-  const supabase = createSupabaseServerClient();
+  const supabase = client ?? createSupabaseServerClient();
   if (!supabase) return null;
 
   const { data: order, error: orderError } = await supabase

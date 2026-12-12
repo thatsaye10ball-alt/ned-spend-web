@@ -18,6 +18,7 @@
 //     session cookie on every request (added 2026-12-07).
 
 import { createServerClient } from "@supabase/ssr";
+import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { supabasePublicConfigFromEnv } from "./supabase-config";
 
@@ -68,4 +69,36 @@ export async function getSessionUser(): Promise<{
     .maybeSingle();
   const role = (profile?.role as ProfileRole | undefined) ?? "customer";
   return { id: user.id, email: user.email, role };
+}
+
+/** Bearer-token client for the Ploy front end. Ploy signs the customer
+ * in with Supabase Auth (publishable key only) and sends the short-lived
+ * access token; RLS still enforces row ownership. No secret in Ploy. */
+export function bearerToken(req: Request): string | null {
+  const h = req.headers.get("authorization") ?? "";
+  const m = h.match(/^Bearer\s+(.+)$/i);
+  return m ? m[1].trim() : null;
+}
+export function createSupabaseBearerClient(token: string) {
+  const config = supabasePublicConfigFromEnv(process.env);
+  if (!config) return null;
+  return createClient(config.url, config.publishableKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+    global: { headers: { Authorization: `Bearer ${token}` } },
+  });
+}
+export async function getSessionUserFromRequest(req: Request) {
+  const token = bearerToken(req);
+  if (!token) return getSessionUser();
+  const supabase = createSupabaseBearerClient(token);
+  if (!supabase) return null;
+  const { data: { user } } = await supabase.auth.getUser(token);
+  if (!user) return null;
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
+  const role = (profile?.role as ProfileRole | undefined) ?? "customer";
+  return { id: user.id, email: user.email, role };
+}
+export function supabaseClientForRequest(req: Request) {
+  const token = bearerToken(req);
+  return token ? createSupabaseBearerClient(token) : createSupabaseServerClient();
 }
