@@ -18,6 +18,29 @@ Code: `lib/supplier-outreach-log.ts` (admin-only). Admin view:
 Duplicate-send guard: `validateOutreachLog` + `canSendToSupplier`,
 covered by tests in `scripts/run-tests.ts`.
 
+## Message standard (template: `lib/outreach.ts`)
+
+Every outreach message uses `buildOutreachMessage` — personalized per
+supplier, business details only, no personal information:
+
+- **Subject:** `NED SPEND partnership inquiry — dropship catalog,
+  photo permission & API/CSV (<supplier>)`
+- **Ask, confirmed in writing:** direct-to-customer fulfillment for a
+  custom website, full catalog access, wholesale pricing / MOQ / fees,
+  photo + resale permission, US shipping rates and estimates,
+  per-order tracking, returns/refund terms, and inventory API or
+  CSV/XML feed.
+- **Pilot terms stated up front:** wholesale $10–$35, retail
+  $30–$100, ~40 pilot products, 35% margin floor, supplier-direct
+  shipping (NED SPEND never touches a package).
+- **Signature:** Founder, NED SPEND — Shop More. Spend Less. +
+  website + business email. Where the channel supports HTML, the
+  NED SPEND logo is embedded in the signature
+  (`buildOutreachHtmlSignature`); the message text never announces an
+  attachment.
+- Sending stays one by one with the owner's go-ahead — never bulk,
+  never the same supplier twice in a batch.
+
 ## Batch 1 — initial outreach (2026-12-11)
 
 | # | Supplier | Channel | Account ID | Confirmation | Reply | Permission / Photo / Feed |

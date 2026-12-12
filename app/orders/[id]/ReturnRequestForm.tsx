@@ -138,9 +138,10 @@ export default function ReturnRequestForm({
     <section>
       <h3 className="my-4 font-display text-base font-extrabold text-[#142a4c]">Request a return</h3>
       <PageNote>
-        Returns are reviewed by hand — nothing is refunded automatically.
-        A request stays <b>pending review</b> until an admin approves it
-        and a real refund is issued (after Stripe is connected).
+        Tell us what arrived and what was wrong. Every request is
+        reviewed by a person — nothing is refunded automatically. Your
+        request stays <b>pending review</b> until it is approved and a
+        refund is issued to your original payment method.
       </PageNote>
       {result?.kind === "filed" && (
         <InfoNote>
@@ -154,16 +155,15 @@ export default function ReturnRequestForm({
       {result?.kind === "draft" && (
         <SeedBanner>
           <span role="status">
-            <b>Saved as a local draft — NOT filed.</b> {result.why} The
-            draft lives only in this browser (localStorage
-            “ned-spend-return-drafts”) and must be re-filed once the returns
-            table is live.
+            <b>Saved as a draft on this device — not filed yet.</b>{" "}
+            {result.why} The draft is kept only in this browser, so
+            please submit it again once return requests are live.
           </span>
         </SeedBanner>
       )}
       <form onSubmit={submit}>
         <FormGrid>
-          <Field label="Reason">
+          <Field label="Reason for return">
             <Select
               value={reason}
               onChange={(e) => setReason(e.target.value)}
@@ -177,17 +177,17 @@ export default function ReturnRequestForm({
               ))}
             </Select>
           </Field>
-          <Field label="Details">
+          <Field label="Details (optional)">
             <Input
               value={detail}
               onChange={(e) => setDetail(e.target.value)}
-              placeholder="What arrived, what was wrong…"
+              placeholder="What arrived, and what was wrong with it…"
               maxLength={1000}
             />
           </Field>
           <div className="sm:col-span-2">
             <Button type="submit" disabled={busy}>
-              {busy ? "Submitting…" : "Submit return request"}
+              {busy ? "Submitting…" : "Request return"}
             </Button>
           </div>
         </FormGrid>

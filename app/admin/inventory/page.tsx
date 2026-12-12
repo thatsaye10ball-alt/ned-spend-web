@@ -64,7 +64,7 @@ import { siteMetadata } from "../../../lib/site";
 
 export function generateMetadata() {
   return siteMetadata({
-    title: "Inventory control",
+    title: "Control center",
     description: "NED SPEND admin inventory dashboard — products monitored, stock, sync status and the best eligible supplier per product.",
     path: "/admin/inventory",
     noindex: true,
@@ -79,6 +79,12 @@ function fmtDate(value: string | Date | null): string {
     hour: "numeric",
     minute: "2-digit",
   });
+}
+
+/** "pending_review" -> "Pending review" — raw enum values never show. */
+function statusLabel(value: string): string {
+  const words = value.replaceAll("_", " ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
 function DarkStat({ value, label, sub, icon }: { value: string; label: string; sub: string; icon: React.ReactNode }) {
@@ -226,9 +232,16 @@ export default async function InventoryAdminPage() {
               <ul className="m-0 list-none p-0">
                 {g.items.map((item) => (
                   <li key={item.label}>
-                    <a href={item.href ?? "#overview"} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] no-underline ${item.active ? "bg-[#1769C2] font-bold text-white" : "text-white/60 hover:bg-white/5 hover:text-white"}`} aria-current={item.active ? "page" : undefined}>
-                      <item.icon size={16} /> {item.label}
-                    </a>
+                    {item.href ? (
+                      <a href={item.href} className={`flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] no-underline ${item.active ? "bg-[#1769C2] font-bold text-white" : "text-white/60 hover:bg-white/5 hover:text-white"}`} aria-current={item.active ? "page" : undefined}>
+                        <item.icon size={16} /> {item.label}
+                      </a>
+                    ) : (
+                      <span className="flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] text-white/35" aria-disabled="true" title="Not built yet">
+                        <item.icon size={16} /> {item.label}
+                        <span className="ml-auto rounded-full border border-white/15 px-1.5 py-px text-[9px] font-extrabold uppercase tracking-wide">Soon</span>
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -239,14 +252,20 @@ export default async function InventoryAdminPage() {
           </div>
         </aside>
         <div className="min-w-0">
-      <p className="m-0 rounded-[10px] border border-[#ffd34d]/30 bg-[#ffd34d]/10 px-3 py-2 text-[12px] leading-relaxed text-[#ffe9a8]">
-        Seed data — no live supplier feeds or payments connected. Stock and
-        costs below are illustrative placeholders, not live inventory.
-        Signed in as admin ({user.email ?? "admin"}); this page is gated to
-        the admin role.
-      </p>
+      <div className="rounded-[10px] border border-[#ffd34d]/30 bg-[#ffd34d]/10 px-3 py-2.5 text-[12px] leading-relaxed text-[#ffe9a8]">
+        <strong>Pre-launch preview.</strong> No live supplier feeds or
+        payments are connected yet — stock and costs below are seed /
+        research figures, not live inventory or contracts. Signed in as
+        admin ({user.email ?? "admin"}); this page is restricted to the
+        admin role.
+        <span className="mt-2 flex flex-wrap gap-1.5">
+          {["Catalog: draft only", "Automatic purchasing: OFF", "Outreach auto-send: OFF", "Margin floor: 35%", "Publish gate: written permission + approval"].map((chip) => (
+            <span key={chip} className="rounded-full border border-[#ffd34d]/35 px-2 py-0.5 text-[10.5px] font-bold">{chip}</span>
+          ))}
+        </span>
+      </div>
 
-      <h2 id="overview" className="mb-3 mt-5 scroll-mt-4 font-display text-[16px] font-extrabold">Revenue statistics</h2>
+      <h2 id="overview" className="mb-3 mt-5 scroll-mt-4 font-display text-[16px] font-extrabold">Performance overview</h2>
       <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <DarkStat value={money(sales.totals.revenueCents)} label="Total revenue" sub="No orders yet — checkout not connected" icon={<DollarSign size={18} />} />
         <DarkStat value={String(sales.totals.orders)} label="Total orders" sub="Paid orders only; cancelled/pending excluded" icon={<ShoppingCart size={18} />} />
@@ -336,7 +355,7 @@ export default async function InventoryAdminPage() {
                 {c.status === "live"
                   ? <CircleCheck size={14} className="shrink-0 text-[#4ade80]" />
                   : <TriangleAlert size={14} className="shrink-0 text-[#ffd34d]" />}
-                {c.name}: {c.status.replaceAll("_", " ")}
+                {c.name}: {statusLabel(c.status)}
               </li>
             ))}
             <li><a href="#connections" className="text-[#7db8f0]">Full connection checklist ↓</a></li>
@@ -434,9 +453,9 @@ export default async function InventoryAdminPage() {
       </div>
 
       <section id="suppliers" className="mt-3 scroll-mt-4 rounded-[12px] border border-white/10 bg-[#12263f] p-4">
-        <h3 className="m-0 font-display text-[15px] font-extrabold">Imported into Vercel — supplier records &amp; store data</h3>
+        <h3 className="m-0 font-display text-[15px] font-extrabold">Supplier records &amp; catalog data</h3>
         <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">
-          {RESEARCHED_CANDIDATES.length} draft candidates · {rows.length} seed bundle products · {DEPARTMENTS.length} departments ({CATEGORIES.length} storefront category groups) · {POLICIES.length} policy drafts · {OUTREACH_QUEUE.length} outreach targets · {CONNECTIONS.length} connection checks. Vercel is the main store; Base44/Framer are design references only (docs/DESIGN_REFERENCES.md).
+          {RESEARCHED_CANDIDATES.length} draft candidates · {rows.length} seed bundle products · {DEPARTMENTS.length} departments ({CATEGORIES.length} storefront category groups) · {POLICIES.length} policy drafts · {OUTREACH_QUEUE.length} outreach targets · {CONNECTIONS.length} connection checks. Every candidate stays a draft — nothing is published or purchasable until written photo/resale permission and owner approval are on record.
         </p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-[12px]">
@@ -445,7 +464,7 @@ export default async function InventoryAdminPage() {
               {SUPPLIER_RECORDS.map((r) => (
                 <tr key={r.supplier} className="border-b border-white/5 align-top">
                   <td className="py-2 pr-3 text-white/85">{r.supplier}<span className="block text-[10.5px] text-white/40">{r.plan}{r.accountRef ? ` · ${r.accountRef}` : ""}</span></td>
-                  <td className="py-2 pr-3 text-white/65">{r.status.replaceAll("_", " ")}</td>
+                  <td className="py-2 pr-3 text-white/65">{statusLabel(r.status)}</td>
                   <td className="py-2 pr-3 tabular-nums text-white/65">{r.candidatesImported}</td>
                   <td className="py-2 pr-3 text-white/65">{r.imagePermission} / {r.resalePermission}</td>
                   <td className="py-2 text-white/55">{r.feed}<span className="block text-[10.5px]">Returns: {r.returns}</span><span className="block text-[10.5px] text-white/40">{r.notes}</span></td>
@@ -468,7 +487,7 @@ export default async function InventoryAdminPage() {
                   <td className="py-2 pr-3 tabular-nums text-white/85">#{e.seq}<span className="block text-[10.5px] text-white/40">batch {e.batch}</span></td>
                   <td className="py-2 pr-3 text-white/85">{e.supplier}<span className="block text-[10.5px] text-white/40">{e.channel}{e.accountId ? ` · ${e.accountId}` : ""}</span></td>
                   <td className="py-2 pr-3 text-white/65">{e.sentDate ?? "pending report"}<span className="block text-[10.5px] text-white/40">logo: {e.logoSignature}{e.confirmation ? ` · ${e.confirmation}` : ""}</span></td>
-                  <td className="py-2 pr-3 text-white/65">{e.replyStatus.replaceAll("_", " ")}<span className="block text-[10.5px] text-white/40">{e.outcome.replaceAll("_", " ")}</span></td>
+                  <td className="py-2 pr-3 text-white/65">{statusLabel(e.replyStatus)}<span className="block text-[10.5px] text-white/40">{statusLabel(e.outcome)}</span></td>
                   <td className="py-2 pr-3 text-white/65">{e.answers.permission} / {e.answers.photo} / {e.answers.feed}</td>
                   <td className="py-2 text-white/55">{e.nextFollowUp}<span className="block text-[10.5px] text-white/40">{e.notes}</span></td>
                 </tr>
@@ -494,7 +513,7 @@ export default async function InventoryAdminPage() {
           </table>
         </div>
         <p className="mb-0 mt-3 rounded-[10px] border border-[#4ade80]/25 bg-[#4ade80]/10 px-3 py-2 text-[12px] leading-relaxed text-[#c9f5d8]"><strong>Recommended decision:</strong> {supplierRecommendation.decision}</p>
-        <h4 className="mb-0 mt-4 font-display text-[13px] font-extrabold">Professional mass-send queue</h4>
+        <h4 className="mb-0 mt-4 font-display text-[13px] font-extrabold">Supplier outreach queue — owner-approved, one by one</h4>
         <p className="mb-0 mt-1 text-[12px] leading-relaxed text-white/55">Website first, then outreach. Sending from this page is <strong className="text-[#ffd34d]">{OUTREACH_SENDING_ENABLED ? "ON" : "OFF"}</strong> — this queue sends nothing. When the owner approves, messages go one by one, personalized per supplier, never bulk-spam.</p>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full border-collapse text-left text-[12px]">
@@ -503,7 +522,7 @@ export default async function InventoryAdminPage() {
               {OUTREACH_QUEUE.map((t) => (
                 <tr key={t.supplier} className="border-b border-white/5 align-top">
                   <td className="py-2 pr-3 text-white/85">{t.supplier}<span className="block text-[10.5px] text-white/40">{t.channel}{t.accountRef ? ` · ${t.accountRef}` : ""}</span></td>
-                  <td className="py-2 pr-3 text-white/65">{t.status.replaceAll("_", " ")}</td>
+                  <td className="py-2 pr-3 text-white/65">{statusLabel(t.status)}</td>
                   <td className="py-2 text-white/55">{t.nextStep}</td>
                 </tr>
               ))}
@@ -521,7 +540,7 @@ export default async function InventoryAdminPage() {
                   <td className="py-2 pr-3 text-white/85">#{e.seq} {e.name}</td>
                   <td className="py-2 pr-3 text-white/65">{e.category}<span className="block text-[10.5px] text-white/40">{e.platform}{e.accountId ? ` · ${e.accountId}` : ""}</span></td>
                   <td className="py-2 pr-3 text-white/55">{e.contact}</td>
-                  <td className="py-2 tabular-nums text-white/65">{e.score} · {e.status.replaceAll("_", " ")}{e.statusNote ? <span className="block text-[10.5px] text-white/40">{e.statusNote}</span> : null}</td>
+                  <td className="py-2 tabular-nums text-white/65">{e.score} · {statusLabel(e.status)}{e.statusNote ? <span className="block text-[10.5px] text-white/40">{e.statusNote}</span> : null}</td>
                 </tr>
               ))}
             </tbody>
@@ -544,7 +563,7 @@ export default async function InventoryAdminPage() {
               {CONNECTIONS.map((c) => (
                 <tr key={c.name} className="border-b border-white/5 align-top">
                   <td className="py-2 pr-3 text-white/85">{c.name}</td>
-                  <td className={`py-2 pr-3 font-bold ${c.status === "live" ? "text-[#4ade80]" : "text-[#ffd34d]"}`}>{c.status.replaceAll("_", " ")}</td>
+                  <td className={`py-2 pr-3 font-bold ${c.status === "live" ? "text-[#4ade80]" : "text-[#ffd34d]"}`}>{statusLabel(c.status)}</td>
                   <td className="py-2 text-white/55">{c.detail}<span className="block text-[10.5px] text-white/40">Unblocked by: {c.unblockedBy}</span></td>
                 </tr>
               ))}
@@ -564,7 +583,7 @@ export default async function InventoryAdminPage() {
             {supplierData ? (supplierData.supplierCostCents / 100).toFixed(2) : "?"} · research margin{" "}
             {supplierData ? supplierData.researchMarginPercent : "?"}% before shipping/duty/ads ·{" "}
             {totalAvailable} units available across {offers.length}{" "}
-            suppliers · status: <strong>{status.replaceAll("_", " ")}</strong>
+            suppliers · status: <strong>{statusLabel(status)}</strong>
             {syncProblems > 0 ? ` · ${syncProblems} sync problem(s)` : ""}
           </PageNote>
           {product.flags?.map((flag) => (
