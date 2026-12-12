@@ -7,7 +7,7 @@
 //
 // The tile is a real image slot. Until an authorized supplier photo
 // exists it shows the original department illustration
-// (components/product-art.tsx) with a "Supplier photo coming soon"
+// (components/product-art.tsx) with a "Supplier photo pending"
 // label — never a fake photo, never an emoji. No ratings, review
 // counts or sales numbers until real customers produce them. No
 // supplier costs anywhere.
@@ -84,7 +84,7 @@ export function ProductCard({
           <>
             <ProductArt
               category={p.category}
-              label={`${p.name} illustration — supplier photo coming soon`}
+              label={`${p.name} illustration — supplier photo pending`}
               className="h-full w-full transition-transform duration-500 group-hover:scale-[1.05]"
             />
             <span className="absolute bottom-1.5 left-1.5 rounded bg-navy/75 px-1.5 py-0.5 text-[8.5px] font-bold uppercase tracking-wide text-white">

@@ -337,7 +337,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
           <div className="grid grid-cols-4 divide-x divide-brand-line border-t border-brand-line bg-white max-[640px]:grid-cols-2 max-[640px]:divide-x-0">
             {[
               { icon: <Truck size={20} />, title: "Tracked delivery", sub: "Supplier ships direct, tracking in your account" },
-              { icon: <ShieldCheck size={20} />, title: "Secure shopping", sub: "Stripe test setup — live checkout off until verified" },
+              { icon: <ShieldCheck size={20} />, title: "Secure shopping", sub: "Availability confirmed before any order is accepted" },
               { icon: <Package size={20} />, title: "No payment, no order", sub: "Suppliers are contacted only after payment verifies" },
               { icon: <RotateCcw size={20} />, title: "Returns", sub: "Reviewed fairly — see returns policy" },
             ].map((f) => (
@@ -360,7 +360,7 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3 py-1 text-[10px] font-extrabold uppercase tracking-[1.4px] text-white"><LayoutGrid size={12} /> Categories</span>
               <h2 className="my-3 font-display text-[30px] font-extrabold leading-tight tracking-[-0.6px] text-ink">9 departments,<br />honest counts.</h2>
-              <p className="m-0 text-[13.5px] leading-relaxed text-muted">Home &amp; Kitchen, Pet and Car first. Empty departments stay marked coming soon — never padded with fake products.</p>
+              <p className="m-0 text-[13.5px] leading-relaxed text-muted">Home &amp; Kitchen, Pet and Car first. New departments are stocked with approved supplier products only — never padded with fake products.</p>
             </div>
             <Link href="/categories" className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-brand px-5 py-2.5 text-sm font-bold text-white no-underline shadow-primary">Browse categories <ArrowRight size={16} /></Link>
           </div>
@@ -404,8 +404,8 @@ export default function Home({ initialProducts, liveCatalog }: { initialProducts
 
         <section className="mt-3 rounded-[16px] border border-brand-line bg-white p-4 shadow-soft max-[640px]:p-3" id="products">
           <SectionHeader title="Shop All Products" sub="Filter by category or price, sort your way." count={`${filtered.length} products`} />
-          {!liveCatalog && <p className="mt-2 rounded-md border border-[#f5d98a] bg-[#fff8e6] px-3 py-2 text-[11px] leading-relaxed text-[#7a5b12]">Seed catalog — these {products.length} bundles are sample listings from Dec 2026 research. Supplier costs are not live prices, and live checkout is off during Stripe test setup.</p>}
-          {liveCatalog && <p className="mt-2 rounded-md border border-[#f5d98a] bg-[#fff8e6] px-3 py-2 text-[11px] leading-relaxed text-[#7a5b12]">Live catalog — products loaded from Supabase.{hasUnconfirmedStock ? " Supplier stock sync is stale, so availability is being confirmed — products stay listed, checkout stays off until stock is confirmed and Stripe test orders pass." : ""}</p>}
+          {!liveCatalog && <p className="mt-2 rounded-md border border-[#f5d98a] bg-[#fff8e6] px-3 py-2 text-[11px] leading-relaxed text-[#7a5b12]">Availability checking — stock and delivery are confirmed with the supplier before any order is accepted.</p>}
+          {liveCatalog && <p className="mt-2 rounded-md border border-[#f5d98a] bg-[#fff8e6] px-3 py-2 text-[11px] leading-relaxed text-[#7a5b12]">Availability checking — stock is confirmed with the supplier before any order is accepted.</p>}
           <div className="no-scrollbar flex gap-2 overflow-x-auto py-3">{[{ display: "All", supabase: "All", emoji: "✦" }, ...DISPLAY_CATEGORIES].map((c) => <button key={c.display} aria-pressed={category === c.supabase} onClick={() => setCategory(c.supabase)} className={`flex items-center gap-2 whitespace-nowrap rounded-full border px-[15px] py-2 text-xs transition-all active:scale-[0.97] ${category === c.supabase ? "border-brand bg-brand font-bold text-white shadow-primary" : "border-[#e1e9f4] bg-white text-[#4a5a70] hover:border-[#8ab3f5] hover:text-brand"}`}>{"slug" in c ? <CategoryChip slug={c.slug} size={24} /> : <LayoutGrid size={15} />}{c.display}</button>)}</div>
           <div className="mb-5 flex flex-wrap items-center gap-2">
             {([

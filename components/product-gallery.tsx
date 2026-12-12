@@ -6,7 +6,7 @@
 //
 // Slots come from lib/product-gallery.ts: real supplier photos when a
 // product has them; until then the seed art first, then clearly
-// marked "Photo coming soon" placeholder slots (one per bundle item).
+// marked supplier-photo-pending slots (one per bundle item).
 // No fake or generated product photos — placeholders say so plainly.
 
 "use client";
@@ -40,7 +40,7 @@ function SlotFace({ slot, zoomed, category }: { slot: GallerySlot; zoomed: boole
       <span className={`absolute inset-0 transition-transform duration-500 ${zoomed ? "scale-150" : ""}`}>
         <ProductArt category={category ?? ""} className="h-full w-full" />
         <span className="absolute bottom-3 left-3 rounded bg-navy/75 px-2 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
-          Illustration — authorized supplier photo coming soon
+          Illustration — authorized supplier photo pending
         </span>
       </span>
     );
@@ -51,7 +51,7 @@ function SlotFace({ slot, zoomed, category }: { slot: GallerySlot; zoomed: boole
         <ImageIcon size={26} />
       </span>
       <span className="rounded-full bg-white/90 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#31527f] shadow-sm ring-1 ring-black/5">
-        Photo coming soon
+        Supplier photo pending
       </span>
       <span className="text-[12px] leading-relaxed text-muted">
         {slot.label} — real supplier photos will appear here.

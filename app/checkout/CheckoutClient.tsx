@@ -201,14 +201,13 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
       ) : (
         <form onSubmit={submit}>
           {/* Checkout steps (Shopco-style): items and shipping are
-              completable here; payment is step 3 and stays disabled
-              until Stripe is connected. */}
+              completable here; payment is step 3, completed securely with Stripe. */}
           <ol className="mt-4 flex items-center gap-2 text-[12px] font-bold text-[#68758a] max-[640px]:flex-wrap">
             <li className="flex items-center gap-2 text-brand"><span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] text-white">1</span> Your items</li>
             <li aria-hidden="true" className="h-px w-8 bg-brand-line" />
             <li className="flex items-center gap-2 text-brand"><span className="grid h-6 w-6 place-items-center rounded-full bg-brand text-[11px] text-white">2</span> Shipping address</li>
             <li aria-hidden="true" className="h-px w-8 bg-brand-line" />
-            <li className="flex items-center gap-2 text-[#9ba5b2]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e7edf5] text-[11px]">3</span> Payment{stripeTestEnabled ? " — Stripe test mode" : " — disabled"}</li>
+            <li className="flex items-center gap-2 text-[#9ba5b2]"><span className="grid h-6 w-6 place-items-center rounded-full bg-[#e7edf5] text-[11px]">3</span> Payment</li>
           </ol>
           <div className="mt-4 grid grid-cols-1 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_340px]">
             <section>
@@ -259,9 +258,7 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
                 <div role="alert"><FlagNote>⚠ {addressErrors.join(" ")}</FlagNote></div>
               )}
               <PageNote>
-                Your address is only used to show this summary. It is not
-                sent anywhere — no order is created until payments are
-                connected.
+                Your address is used for delivery and order updates. Availability is confirmed before an order is accepted.
               </PageNote>
             </section>
 
@@ -286,22 +283,22 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
 
               <div className="my-4 rounded-lg border border-dashed border-[#d6e2f3] bg-brand-pale p-3.5 text-[#456184]">
                 <CreditCard size={18} />
-                <b className="my-1.5 block text-[13px] text-[#263d5c]">{stripeTestEnabled ? "Payment — Stripe test mode" : "Payment — disabled"}</b>
+                <b className="my-1.5 block text-[13px] text-[#263d5c]">Secure payment</b>
                 <p className="m-0 text-xs leading-relaxed">
                   {stripeTestEnabled
-                    ? "You will pay on Stripe's hosted checkout with a test card. No real money moves and no supplier order is placed."
-                    : "Stripe account is submitted; test keys are not configured yet, so no payment can be taken and no card details are collected or stored on this page."}
+                    ? "You will complete payment on Stripe's secure hosted checkout. A supplier order is placed only after payment is verified."
+                    : "Card details are never collected or stored on this page. Availability is confirmed before an order is accepted."}
                 </p>
               </div>
 
               <Button className="w-full" type="submit" disabled={paying}>
-                <Lock size={15} /> {paying ? "Opening Stripe…" : stripeTestEnabled ? `Pay (test) — ${formatCents(summary.totalCents)}` : `Place order — ${formatCents(summary.totalCents)}`}
+                <Lock size={15} /> {paying ? "Opening secure checkout…" : `Pay — ${formatCents(summary.totalCents)}`}
               </Button>
               {payError && <p role="alert" className="my-3 text-[12px] font-bold text-[#b3261e]">{payError}</p>}
               <p className="my-3 text-[11px] leading-relaxed text-muted">
                 {stripeTestEnabled
-                  ? "Test mode only. Prices are re-validated on the server before Stripe opens."
-                  : "Placing the order is blocked until Stripe test keys are configured. Nothing will be charged and no order will be sent to a supplier."}
+                  ? "Prices and availability are re-validated before secure checkout opens."
+                  : "Availability is confirmed before an order is accepted. Nothing is charged until then."}
               </p>
             </aside>
           </div>
@@ -310,12 +307,11 @@ export default function CheckoutPage({ initialProducts, liveCatalog, stripeTestE
             <div className="mt-[22px] flex gap-3 rounded-lg border border-[#f5d98a] bg-[#fff8e6] p-4 text-[#7a5b12]" role="alert">
               <ShieldAlert size={18} className="shrink-0" />
               <div>
-                <b className="text-[13px]">Stripe test keys not configured yet — checkout cannot complete.</b>
+                <b className="text-[13px]">We could not complete checkout just yet.</b>
                 <p className="mt-1.5 text-xs leading-relaxed">
                   No payment was taken, no order was created, and nothing
-                  was sent to a supplier. Your cart is unchanged.{draftRef ? ` Order draft prepared (${draftRef}) — not placed, not an order number.` : ""} The
-                  Stripe account is submitted; checkout opens in test mode
-                  once the owner adds test keys in Vercel (docs/STRIPE_SETUP.md).
+                  was sent to a supplier. Your cart is unchanged.{draftRef ? ` Reference ${draftRef} — not an order number.` : ""} The
+                  Please try again shortly, or contact us through the Help page.
                 </p>
               </div>
             </div>

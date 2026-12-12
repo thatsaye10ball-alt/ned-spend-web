@@ -4,7 +4,7 @@
 // designed studio-style illustration of the department's product type
 // (car organizer, pet care, home storage…) instead of an emoji or a
 // gradient icon block. This is clearly illustration, never presented
-// as photography: cards/gallery keep a "Supplier photo coming soon"
+// as photography: cards/gallery keep a "Supplier photo pending"
 // label. When a real supplier photo exists it replaces this entirely.
 //
 // Original artwork drawn for NED SPEND — no Amazon/Temu/template assets.
@@ -373,7 +373,7 @@ export function ProductArt({
       viewBox="0 0 400 300"
       className={className}
       role="img"
-      aria-label={label ?? `${category} product illustration — supplier photo coming soon`}
+      aria-label={label ?? `${category} product illustration — supplier photo pending`}
       preserveAspectRatio="xMidYMid slice"
     >
       <defs>

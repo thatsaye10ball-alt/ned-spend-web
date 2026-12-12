@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const stripe = getStripe();
   if (!status.enabled || !stripe) {
     return NextResponse.json(
-      { error: "Checkout is disabled until Stripe test keys are configured.", reasons: status.reasons },
+      { error: "Secure checkout is unavailable right now. Please try again shortly.", reasons: status.reasons },
       { status: 503 },
     );
   }

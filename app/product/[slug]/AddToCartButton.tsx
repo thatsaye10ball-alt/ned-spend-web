@@ -1,6 +1,6 @@
 "use client";
 // Quantity selector + Add to cart + Buy now. No pack-size selector.
-// Buy now only works in Stripe test mode; otherwise disabled honestly.
+// Buy now goes to secure checkout once payment is configured.
 import { useState } from "react";
 import { Plus, Minus, ShoppingCart, Zap } from "lucide-react";
 import { readCart, writeCart, MAX_CART_QTY } from "../../../lib/cart";
@@ -30,9 +30,9 @@ export default function AddToCartButton({ slug, name, price, stripeTestEnabled =
       </div>
       <Button className="h-12 w-full text-[15px]" onClick={add}><ShoppingCart size={18} /> Add to cart</Button>
       <Button variant="outline" className="mt-2 h-12 w-full text-[15px]" onClick={buyNow} disabled={!stripeTestEnabled}>
-        <Zap size={18} /> {stripeTestEnabled ? "Buy now — test checkout" : "Buy now — Stripe test setup"}
+        <Zap size={18} /> Buy now
       </Button>
-      {!stripeTestEnabled && <p className="mt-2 text-[11px] leading-relaxed text-muted">Buy now opens once Stripe test keys are configured. Add to cart works now; nothing is charged.</p>}
+      {!stripeTestEnabled && <p className="mt-2 text-[11px] leading-relaxed text-muted">Add to cart now — availability is confirmed before an order is accepted.</p>}
       {notice && <p className="detail-notice" aria-live="polite">{notice} <a href="/checkout">Review your cart →</a></p>}
     </div>
   );

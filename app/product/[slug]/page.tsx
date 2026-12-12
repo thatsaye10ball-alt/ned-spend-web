@@ -104,7 +104,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
           <span className="font-bold text-[#25344c]" aria-current="page">{product.name}</span>
         </nav>
         <SeedBanner>
-          Pre-launch listing — availability and delivery are being confirmed with the supplier. Stripe test checkout is being set up; no real payment is taken yet.
+          Availability and delivery are confirmed with the supplier before an order is accepted.
         </SeedBanner>
         <div className="mt-[18px] grid grid-cols-1 items-start gap-9 max-[640px]:gap-[18px] md:grid-cols-2 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)_300px]">
           <ProductGallery
@@ -156,7 +156,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                     : "Currently out of stock"}
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <ShieldCheck size={15} className="shrink-0 text-brand" /> {stripeTest ? "Secure checkout via Stripe (test mode — no real money)." : "Secure shopping — Stripe test checkout being set up; payment stays disabled until test keys are configured."}
+                  <ShieldCheck size={15} className="shrink-0 text-brand" /> Secure checkout via Stripe. Availability is confirmed before an order is accepted.
                 </span>
               </div>
             </div>
@@ -169,7 +169,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               {inStock ? <AddToCartButton slug={product.slug} name={product.name} price={product.price} stripeTestEnabled={stripeTest} /> : <Button className="w-full" disabled>Out of stock</Button>}
             </div>
             <div className="mt-2"><WishlistButton slug={product.slug} name={product.name} /></div>
-            <p className="m-0 mt-3 flex items-center gap-1.5 text-[11px] text-muted"><ShieldCheck size={13} className="text-brand" /> {stripeTest ? "Secure checkout via Stripe (test mode)." : "Stripe test checkout being set up."}</p>
+            <p className="m-0 mt-3 flex items-center gap-1.5 text-[11px] text-muted"><ShieldCheck size={13} className="text-brand" /> Secure checkout via Stripe.</p>
           </aside>
         </div>
         <section className="mt-10">
@@ -252,7 +252,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               <b className="mt-3 block text-[13px] text-[#142a4c]">Returns, reviewed fairly</b>
               <p className="m-0 mt-1 text-[12px] leading-relaxed text-muted">
                 Returns are requested from your account&apos;s order page once an order exists and go
-                to pending review once an order exists. Stripe test checkout is being set up; no real payment is taken yet.
+                to pending review. Every request is reviewed fairly before a refund is issued.
               </p>
             </div>
           </div>

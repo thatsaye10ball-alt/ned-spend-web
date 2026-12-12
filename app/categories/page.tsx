@@ -5,7 +5,7 @@
 // live catalog counts, each linking to its own /category/[slug] page.
 // No product grid here — that duplication made Home and Categories
 // feel like the same page (user, 2026-12-11).
-// Empty departments are honestly marked coming soon; counts exclude
+// Empty departments are honestly marked as being stocked; counts exclude
 // confirmed out-of-stock, unconfirmed stock still counts as listed.
 
 import Link from "next/link";
@@ -54,7 +54,7 @@ export default async function CategoriesPage() {
         </p>
         <h1 className="m-0 mt-3 font-display text-[36px] font-extrabold leading-none tracking-[-0.8px] text-ink max-[640px]:text-[30px]">Shop by Category</h1>
         <p className="mt-2 max-w-[560px] text-[14px] leading-relaxed text-muted">
-          All 9 departments. Counts are live from the catalog; empty departments are honestly marked coming soon until approved supplier products arrive.
+          All 9 departments. Counts are live from the catalog; new departments are added as approved supplier products arrive.
         </p>
         <div className="mt-6 grid grid-cols-3 gap-3 max-[640px]:grid-cols-2 max-[640px]:gap-2">
           {departments.map((d) => (
@@ -63,7 +63,7 @@ export default async function CategoriesPage() {
               <span className="block px-3 py-2.5 text-left">
                 <b className="block truncate font-display text-[15px] font-extrabold text-ink max-[640px]:text-[13px]">{d.display}</b>
                 <small className="block truncate text-[11.5px] text-muted max-[640px]:hidden">{d.subtitle}</small>
-                <small className="text-[10.5px] font-bold text-brand-deep">{d.count === 0 ? "Coming soon" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
+                <small className="text-[10.5px] font-bold text-brand-deep">{d.count === 0 ? "Being stocked" : `${d.count} product${d.count === 1 ? "" : "s"}`}</small>
               </span>
             </Link>
           ))}

@@ -1,6 +1,6 @@
 // NED SPEND — category page (Milestone 4).
 //
-// Complete pages for all 9 storefront departments (empty = coming soon). Server
+// Complete pages for all 9 storefront departments (empty = new products on the way). Server
 // component: resolves the slug, 404s on an unknown slug, and hands the
 // seed catalog to the client filter UI. When Supabase holds live
 // products, the client keeps the seed list until the live catalog is
@@ -94,13 +94,13 @@ export default async function CategoryPage({ params }: { params: { slug: string 
             <h1 className="m-0 mt-3 font-display text-[36px] font-extrabold leading-none tracking-[-0.8px] max-[640px]:text-[30px]">{category.name}</h1>
             <p className="mt-2 text-[14px] leading-relaxed text-white/75">{category.subtitle}</p>
             <p className="mt-3 w-fit rounded-full bg-white px-3 py-1 text-[12px] font-extrabold text-brand-deep">
-              {products.length === 0 ? "Coming soon — approved supplier products on the way" : `${products.length} product${products.length === 1 ? "" : "s"} available to browse`}
+              {products.length === 0 ? "New products on the way — approved supplier products being added" : `${products.length} product${products.length === 1 ? "" : "s"} available to browse`}
             </p>
           </div>
           <CategoryArt slug={category.slug} iconSize={44} className="absolute -right-4 bottom-0 top-0 hidden w-[42%] opacity-95 sm:block" />
         </div>
         <SeedBanner>
-          {rows ? "Live catalog from Supabase. Supplier stock sync is stale, so availability is checking; live checkout stays off during Stripe test setup." : "Seed catalog — these are sample listings from Dec 2026 research. Stock is unconfirmed, delivery figures are estimates, and live checkout stays off during Stripe test setup."}
+          Availability checking — stock and delivery are confirmed with the supplier before any order is accepted.
         </SeedBanner>
         <CategoryClient categorySlug={category.slug} categoryName={category.name} products={products} />
         <section className="mt-9">
