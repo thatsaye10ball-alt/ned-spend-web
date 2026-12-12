@@ -96,6 +96,8 @@ import {
   type SupplierCandidate,
 } from "../lib/supplier-candidates";
 import { RESEARCHED_CANDIDATES, candidatesBySupplier, candidatesByCategory } from "../lib/candidate-data";
+import { REAL_CANDIDATES_120, real120Summary } from "../lib/real-candidates-120";
+import { DRAFT_500, draft500Summary } from "../lib/draft-500";
 import { SUPPLIER_RECORDS, DEPARTMENTS } from "../lib/supplier-records";
 import { OUTREACH_QUEUE, OUTREACH_SENDING_ENABLED, buildOutreachMessage } from "../lib/outreach";
 import { OUTREACH_120, OUTREACH_120_COUNTS, validateOutreach120 } from "../lib/outreach-120";
@@ -1236,7 +1238,7 @@ test("website-first: researched candidates loaded DRAFT, none publish-ready", ()
   assert.strictEqual(Object.values(byCat).reduce((a, b) => a + b, 0), 208);
   assert.ok(byCat["Home & Kitchen"] > 0 && byCat["Pet Supplies"] > 0 && byCat["Car Accessories"] > 0);
   assert.strictEqual(new Set(RESEARCHED_CANDIDATES.map((c) => `${c.supplier}|${c.name}`)).size, 208, "no duplicate candidates");
-  assert.strictEqual(SUPPLIER_RECORDS.reduce((a, r) => a + r.candidatesImported, 0), 208);
+  assert.strictEqual(SUPPLIER_RECORDS.reduce((a, r) => a + r.candidatesImported, 0), 120);
   assert.strictEqual(DEPARTMENTS.length, 9);
   assert.ok(SUPPLIER_RECORDS.every((r) => r.status !== "approved"), "no supplier approved yet");
   assert.ok(RESEARCHED_CANDIDATES.every((c) => c.status === "draft"));
@@ -1248,6 +1250,29 @@ test("website-first: researched candidates loaded DRAFT, none publish-ready", ()
   // CJ margins clear the floor but permissions block publish
   const cj = q.needsReview.filter((r) => r.candidate.supplier === "CJdropshipping");
   assert.ok(cj.length > 0 && cj.every((r) => !r.evaluation.publishReady));
+});
+test("real candidates 120: Home/Pet/Car draft scorecard, no publish-ready", () => {
+  const s = real120Summary();
+  assert.strictEqual(s.total, 120);
+  assert.deepStrictEqual(s.byCategory, { "Home & Kitchen": 45, "Pet Supplies": 50, "Car Accessories": 25 });
+  assert.strictEqual(s.costVerified, 120);
+  assert.strictEqual(s.shippingVerified, 38);
+  assert.strictEqual(s.stockVerified, 15);
+  assert.strictEqual(s.photoTermsConfirmed, 48);
+  assert.strictEqual(s.marginVerifiedClears35, 38);
+  assert.strictEqual(s.marginConditional, 82);
+  assert.strictEqual(s.publishReady, 0);
+  assert.ok(REAL_CANDIDATES_120.every(c => c.status === "draft" && !c.publishReady && c.blockers.length > 0));
+  assert.ok(REAL_CANDIDATES_120.every(c => c.marginStatus !== "below_floor"));
+  assert.strictEqual(new Set(REAL_CANDIDATES_120.map(c => `${c.supplier}|${c.name}`)).size, 120);
+});
+test("draft-500: 100 per supplier, draft-only, verified margins clear 35%", () => {
+  const s = draft500Summary();
+  assert.strictEqual(s.total, 500);
+  assert.deepStrictEqual(s.bySupplier, { CJdropshipping: 100, Printful: 100, Wholesale2B: 100, TopDawg: 100, Doba: 100 });
+  assert.strictEqual(new Set(DRAFT_500.map(p => p.slug)).size, 500);
+  assert.ok(DRAFT_500.every(p => !p.publishReady && p.blockers.length > 0));
+  assert.ok(DRAFT_500.every(p => p.marginPercent == null || p.marginPercent >= 35));
 });
 test("website-first: outreach queue prepared, sending OFF, template professional", () => {
   assert.strictEqual(OUTREACH_SENDING_ENABLED, false);
@@ -1572,8 +1597,8 @@ test("supplier APIs: six adapters draft-only, permission/stock/pricing/order/tra
   const kole = normalizeSupplierProduct("kole", { sku:"OB826", name:"Lantern", cost:2.75, stock:10116, imageUrl:"https://example.com/x.jpg" });
   assert.strictEqual(kole.status, "draft"); assert.strictEqual(kole.wholesaleCents, 275);
   assert.strictEqual(kole.photoPermissionConfirmed, false);
-  const plan = draftImportPlan(RESEARCHED_CANDIDATES);
-  assert.strictEqual(plan.length, 208); assert.ok(plan.every(p=>!p.publishReady && p.stockState==="checking"));
+  const plan = draftImportPlan(REAL_CANDIDATES_120);
+  assert.strictEqual(plan.length, 120); assert.ok(plan.every(p=>!p.publishReady && p.stockState==="checking"));
   assert.strictEqual(supplierOrderDraft({orderId:"o1", paymentVerified:true, supplier:"Kole Imports"}).action, "awaiting_admin_approval");
   assert.strictEqual(supplierOrderDraft({orderId:"o1", paymentVerified:false, supplier:"Kole Imports"}).supplierOrderPlaced, false);
   assert.strictEqual(normalizeTracking({trackingUrl:"javascript:alert(1)"}).trackingUrl, null);
