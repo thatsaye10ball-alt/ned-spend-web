@@ -41,6 +41,7 @@ export function stripeStatus(env: Env) {
 export const supabaseConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY);
 export const serviceConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 export const cjConfigured = (env: Env) => Boolean(env.CJ_API_KEY?.trim());
+export const printfulConfigured = (env: Env) => Boolean(env.PRINTFUL_API_TOKEN?.trim());
 
 /** Supabase PostgREST. key = publishable (RLS) or service-role (server only). */
 async function db(env: Env, path: string, init: { method?: string; body?: unknown; key?: string; token?: string; prefer?: string } = {}) {
@@ -553,6 +554,40 @@ export async function cjTrackingSync(env: Env, req: Request) {
     } catch { /* keep last known status; never guess tracking */ }
   }
   return json({ synced, checked: ships.length, autoBuy: false });
+}
+// ---------- Printful (admin, free, draft-only, never orders) ----------
+async function printfulCall(env: Env, path: string) {
+  const res = await fetch(`https://api.printful.com${path}`, {
+    headers: { Authorization: `Bearer ${env.PRINTFUL_API_TOKEN}` } });
+  const body = obj(await res.json().catch(() => ({})));
+  if (!res.ok) throw new Error(`Printful API error: ${res.status}`);
+  return body.result;
+}
+export function normalizePrintfulProduct(raw: unknown) {
+  const r = obj(raw); const sync = obj(r.sync_product ?? r);
+  const variants = arr(r.sync_variants).map((v) => { const x = obj(v); return {
+    id: x.id ?? null, sku: str(x.sku), name: str(x.name),
+    retailCents: cents(x.retail_price), synced: Boolean(x.synced) }; });
+  const image = str(sync.thumbnail_url);
+  return { status: "draft" as const, supplier: "Printful", externalId: str(sync.external_id),
+    id: sync.id ?? null, name: str(sync.name) ?? "Untitled Printful product",
+    imageUrls: image?.startsWith("https://") ? [image] : [], variants,
+    blockers: ["admin approval required", "mockup image rights confirm this",
+      "shipping quote required before publish", "35% margin check required"] };
+}
+/** Printful store product import preview (admin). Dry-run only, never orders. */
+export async function printfulImport(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!printfulConfigured(env)) return json({ error: "PRINTFUL_API_TOKEN not configured in Ploy env." }, 503);
+  const list = arr(await printfulCall(env, "/store/products?limit=100"));
+  const drafts = [];
+  for (const item of list.slice(0, 20)) {
+    const id = obj(item).id;
+    if (!id) continue;
+    drafts.push(normalizePrintfulProduct(await printfulCall(env, `/store/products/${id}`)));
+  }
+  return json({ dryRun: true, written: 0, count: drafts.length, drafts, autoBuy: false });
 }
 export async function approveProduct(env: Env, req: Request) {
   const auth = await requireAdmin(env, req);
