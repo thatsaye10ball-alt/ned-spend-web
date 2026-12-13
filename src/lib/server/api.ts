@@ -2,9 +2,16 @@
 // One website/app: Ploy. No external backend pages or URLs.
 // Secrets come from Ploy env (Secrets) server-side only, names only here:
 // SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SUPABASE_SERVICE_ROLE_KEY,
-// STRIPE_TEST_MODE, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, CJ_API_KEY.
-// Test mode only: live Stripe keys/events are refused in this build.
-// Auto-buy OFF: no CJ order placement, no automatic refunds.
+// STRIPE_TEST_MODE, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, CJ_API_KEY,
+// PRINTFUL_API_TOKEN. Non-secret config: AUTO_BUY_ENABLED, CJ_LOGISTIC_NAME,
+// CJ_FROM_COUNTRY_CODE (default US).
+// Test mode only: live Stripe keys/events are refused in this build, and
+// live auto-buy is refused too. Gated every-order auto-fulfillment: when
+// AUTO_BUY_ENABLED=true, a paid+reconciled Stripe test order automatically
+// places one supplier order per supplier (CJ sandbox isSandbox=1, Printful
+// draft confirm=0 — no real charge/fulfillment in test mode). Any gate
+// failure records an exception for admin retry; it never guesses. Refunds
+// are never automatic.
 
 export type Env = Record<string, string | undefined>;
 export function serverEnv(locals: unknown): Env {
@@ -231,7 +238,7 @@ async function createOrder(env: Env, session: Obj, eventId: string) {
       customer_user_id: customerUserId,
       customer_email: obj(session.customer_details).email ?? session.customer_email ?? null,
       order_number: orderNumber(String(session.id)),
-      status: ok ? "paid_awaiting_fulfillment_approval" : "payment_review",
+      status: ok ? (autoBuyEnabled(env) ? "paid_awaiting_fulfillment" : "paid_awaiting_fulfillment_approval") : "payment_review",
       currency: "USD", subtotal_cents: subtotal ?? 0, shipping_cents: shipping ?? 0,
       tax_cents: tax ?? 0, total_cents: total ?? session.amount_total ?? 0,
       stripe_checkout_session_id: session.id,
@@ -263,7 +270,9 @@ async function createOrder(env: Env, session: Obj, eventId: string) {
   await service(env, "order_events", { method: "POST", body: [
     { order_id: order.id, event_type: "order_placed", message: "Stripe test checkout completed." },
     { order_id: order.id, event_type: "payment_confirmed", message: ok
-      ? "Payment verified; awaiting admin fulfillment approval. No supplier order placed."
+      ? (autoBuyEnabled(env)
+        ? "Payment verified. Your order is being prepared."
+        : "Payment verified; awaiting admin fulfillment approval. No supplier order placed.")
       : "Payment received but reconciliation needs manual review. No supplier order placed." },
   ]});
   await service(env, "shipments", { method: "POST", body: { order_id: order.id, status: "awaiting_fulfillment" } });
@@ -320,18 +329,40 @@ export async function stripeWebhook(env: Env, req: Request) {
     const claim = await service(env, "stripe_webhook_events", { method: "POST",
       body: { provider_event_id: event.id, event_type: event.type, mode: "test", status: "claimed" } });
     if (!claim.ok) {
-      if (claim.status === 409) return json({ received: true, duplicate: true });
+      if (claim.status === 409) {
+        // Duplicate event: order creation is done, but if auto-buy is on and
+        // the paid order is still awaiting/exception, attempt fulfillment
+        // now (atomic claim + supplier_orders check prevent double orders).
+        let fulfillment = null;
+        if (paid && autoBuyEnabled(env) && o.id) {
+          const found = arr((await service(env,
+            `orders?select=id,payment_status,fulfillment_status&stripe_checkout_session_id=eq.${encodeURIComponent(String(o.id))}`)).data)[0];
+          if (found?.payment_status === "paid"
+            && ["awaiting_admin_approval", "exception"].includes(found.fulfillment_status))
+            fulfillment = await fulfillPaidOrder(env, String(found.id), "stripe_webhook")
+              .catch((e) => ({ placed: false, blockers: [safeErr(e)] }));
+        }
+        return json({ received: true, duplicate: true, fulfillment });
+      }
       return json({ error: "Webhook idempotency store unavailable; retry." }, 503);
     }
   }
   try {
-    let order = null, matched: boolean | null = null;
-    if (paid) order = await createOrder(env, o, String(event.id));
-    else if (serviceConfigured(env)) matched = (await reconcileSideEvent(env, event)).matched;
+    let order = null, matched: boolean | null = null, fulfillment = null;
+    if (paid) {
+      order = await createOrder(env, o, String(event.id));
+      // Every paid+reconciled order auto-fulfills when enabled, including a
+      // duplicate order from a second event. Supplier failure is recorded
+      // as an exception and still returns 200 — no Stripe retry loop;
+      // retry is the admin auto-fulfill endpoint.
+      if (order.reconciled && autoBuyEnabled(env))
+        fulfillment = await fulfillPaidOrder(env, String(order.orderId), "stripe_webhook")
+          .catch((e) => ({ placed: false, blockers: [safeErr(e)] }));
+    } else if (serviceConfigured(env)) matched = (await reconcileSideEvent(env, event)).matched;
     if (serviceConfigured(env))
       await service(env, `stripe_webhook_events?provider_event_id=eq.${encodeURIComponent(String(event.id))}`,
         { method: "PATCH", body: { status: "processed", processed_at: new Date().toISOString() } });
-    return json({ received: true, duplicate: false, type: event.type, paymentConfirmed: paid, order, matched });
+    return json({ received: true, duplicate: false, type: event.type, paymentConfirmed: paid, order, matched, fulfillment });
   } catch {
     if (serviceConfigured(env))
       await service(env, `stripe_webhook_events?provider_event_id=eq.${encodeURIComponent(String(event.id))}`, { method: "DELETE" });
@@ -556,11 +587,15 @@ export async function cjTrackingSync(env: Env, req: Request) {
   return json({ synced, checked: ships.length, autoBuy: false });
 }
 // ---------- Printful (admin, free, draft-only, never orders) ----------
-async function printfulCall(env: Env, path: string) {
-  const res = await fetch(`https://api.printful.com${path}`, {
-    headers: { Authorization: `Bearer ${env.PRINTFUL_API_TOKEN}` } });
+async function printfulCall(env: Env, path: string, init: RequestInit = {}) {
+  const res = await fetch(`https://api.printful.com${path}`, { ...init,
+    headers: { Authorization: `Bearer ${env.PRINTFUL_API_TOKEN}`,
+      ...(init.body ? { "Content-Type": "application/json" } : {}), ...(init.headers ?? {}) } });
   const body = obj(await res.json().catch(() => ({})));
-  if (!res.ok) throw new Error(`Printful API error: ${res.status}`);
+  if (!res.ok) {
+    const detail = str(obj(body.error).message) ?? str(body.error) ?? str(obj(body.result).message);
+    throw new Error(`Printful API error: ${detail ? detail.slice(0, 300) : res.status}`);
+  }
   return body.result;
 }
 export function normalizePrintfulProduct(raw: unknown) {
@@ -624,41 +659,399 @@ export async function approveProduct(env: Env, req: Request) {
   if (!upd.ok) return json({ error: "Publish failed." }, 503);
   return json({ published: true, slug, priceCents });
 }
-// ---------- Auto-fulfillment automation (gated) ----------
-// Flow: Stripe paid -> order payment_status=paid -> supplier order placed ->
-// tracking sync -> customer account. Gates: AUTO_BUY_ENABLED=true in Ploy env
-// AND adminApproved AND supplier balance funded AND test order passed.
-// Default OFF. Idempotent: one supplier order per NED SPEND order.
+// ---------- Auto-fulfillment automation (gated, every paid order) ----------
+// Flow: Stripe paid+reconciled -> fulfillPaidOrder (webhook, automatic when
+// AUTO_BUY_ENABLED=true; admin POST /api/admin/orders/auto-fulfill = retry)
+// -> gates -> atomic claim awaiting_admin_approval|exception -> approved
+// -> one supplier order per supplier (CJ createOrderV2 / Printful orders)
+// -> supplier_ordered -> tracking sync -> customer account.
+// Test-mode build: CJ isSandbox=1, Printful confirm=0 (draft). No real
+// charge/fulfillment. Live auto-buy is refused until live gates are built.
+// Idempotent: atomic claim + existing sent/confirmed supplier_orders check
+// + deterministic external refs, so retries never double-order a supplier
+// that already succeeded. Customer-visible order_events never name the
+// supplier or costs; admin detail lives in fulfillment_exceptions and in
+// the admin/webhook response. order_events.event_type check (migration
+// 0007) allows only supplier_routed/note here — supplier_ordered is a
+// fulfillment_status value, not an event_type.
 export const autoBuyEnabled = (env: Env) => env.AUTO_BUY_ENABLED === "true";
+
+export interface ShippingInfo {
+  name: string; address1: string; address2: string | null; city: string;
+  state: string; postalCode: string; country: string; email: string | null;
+}
+export interface ChosenLine {
+  productId: string; quantity: number; supplierId: string;
+  supplierName: "CJdropshipping" | "Printful"; supplierProductId: string;
+  supplierSku: string; costCents: number; shippingCents: number;
+}
+export type ExceptionReason = "no_eligible_supplier" | "supplier_rejected"
+  | "margin_below_floor" | "payment_failed" | "stock_changed" | "sync_stale" | "other";
+
+/** Deterministic supplier external ref, e.g. NED-ABC123-CJ (<= 50 chars). */
+export function supplierExternalRef(orderNumber: string, suffix: "CJ" | "PF"): string {
+  const tail = `-${suffix}`;
+  return `${String(orderNumber).slice(0, 50 - tail.length)}${tail}`;
+}
+
+export function buildCjOrderPayload(input: {
+  orderNumber: string; shipping: ShippingInfo; logisticName: string;
+  fromCountryCode?: string | null; isSandbox: 0 | 1;
+  items: { sku: string; quantity: number }[];
+}) {
+  const s = input.shipping;
+  return {
+    orderNumber: supplierExternalRef(input.orderNumber, "CJ"),
+    shippingZip: s.postalCode,
+    shippingCountryCode: s.country,
+    shippingCountry: s.country === "US" ? "United States" : s.country,
+    shippingProvince: s.state,
+    shippingCity: s.city,
+    shippingCustomerName: s.name,
+    shippingAddress: s.address1,
+    shippingAddress2: s.address2 ?? "",
+    email: s.email ?? "",
+    logisticName: input.logisticName,
+    fromCountryCode: str(input.fromCountryCode) ?? "US",
+    shopLogisticsType: 2,
+    payType: 2, // CJ balance payment — balance must be funded before live use
+    isSandbox: input.isSandbox,
+    products: input.items.map((i) => ({ sku: i.sku, quantity: i.quantity })),
+  };
+}
+
+export function buildPrintfulOrderPayload(input: {
+  orderNumber: string; shipping: ShippingInfo;
+  items: { syncVariantId: number; quantity: number }[];
+}) {
+  const s = input.shipping;
+  return {
+    external_id: supplierExternalRef(input.orderNumber, "PF"),
+    recipient: {
+      name: s.name, address1: s.address1, address2: s.address2 ?? "",
+      city: s.city, state_code: s.state, country_code: s.country,
+      zip: s.postalCode, email: s.email ?? "",
+    },
+    items: input.items.map((i) => ({ sync_variant_id: Number(i.syncVariantId), quantity: i.quantity })),
+  };
+}
+
+const FRESH_MS = 24 * 3600_000;
+/**
+ * Pure gate check. `offers` are supplier_products rows (with suppliers(name)
+ * joined) for the order's products. Returns blockers, the exception reason
+ * for the first blocker class, and one chosen eligible line per product.
+ * Never guesses: missing/stale/unapproved data is a blocker, not a default.
+ */
+export function autoBuyBlockers(input: {
+  autoBuyEnabled: boolean; stripeTestMode: boolean;
+  cjConfigured: boolean; printfulConfigured: boolean;
+  cjLogisticName?: string | null; now?: number;
+  order: Obj; items: { productId: string; quantity: number }[]; offers: Obj[];
+}): { blockers: string[]; reason: ExceptionReason; lines: ChosenLine[] } {
+  const blockers: string[] = [];
+  let reason: ExceptionReason = "other";
+  const flag = (r: ExceptionReason) => { if (reason === "other") reason = r; };
+  const order = input.order;
+  if (!input.autoBuyEnabled) blockers.push("AUTO_BUY_ENABLED not true in Ploy env");
+  if (!input.stripeTestMode) blockers.push("live auto-buy not enabled in this build (Stripe test mode required)");
+  if (order.payment_status !== "paid") { blockers.push("payment not verified paid"); flag("payment_failed"); }
+  const fs = str(order.fulfillment_status) ?? "awaiting_admin_approval";
+  if (fs === "approved") blockers.push("already claimed (fulfillment in progress; no double order)");
+  else if (fs !== "awaiting_admin_approval" && fs !== "exception")
+    blockers.push(`already ${fs} (no double order)`);
+  const shipFields: [string, unknown][] = [
+    ["shipping name", order.shipping_name], ["shipping address", order.shipping_address_line1],
+    ["shipping city", order.shipping_city], ["shipping state", order.shipping_state],
+    ["shipping postal code", order.shipping_postal_code], ["shipping country", order.shipping_country],
+  ];
+  for (const [label, v] of shipFields) if (!str(v)) blockers.push(`${label} missing`);
+  if (!input.items.length) { blockers.push("order has no items"); flag("no_eligible_supplier"); }
+
+  const now = input.now ?? Date.now();
+  const lines: ChosenLine[] = [];
+  for (const item of input.items) {
+    if (!Number.isInteger(item.quantity) || item.quantity < 1) {
+      blockers.push(`invalid quantity for product ${item.productId}`); continue;
+    }
+    const offers = input.offers.filter((o) => o.product_id === item.productId && o.is_approved === true);
+    if (!offers.length) {
+      blockers.push(`no approved supplier offer for product ${item.productId}`);
+      flag("no_eligible_supplier"); continue;
+    }
+    const eligible: ChosenLine[] = [];
+    const why = new Set<string>();
+    let sawStale = false, sawStock = false;
+    for (const o of offers) {
+      const supplierName = str(obj(o.suppliers).name);
+      if (supplierName !== "CJdropshipping" && supplierName !== "Printful") {
+        why.add(`unsupported supplier ${supplierName ?? "unknown"}`); continue;
+      }
+      const syncedAt = o.last_synced_at ? Date.parse(String(o.last_synced_at)) : NaN;
+      if (!Number.isFinite(syncedAt) || now - syncedAt > FRESH_MS || syncedAt - now > 5 * 60_000) {
+        why.add("supplier sync stale/unknown (>24h)"); sawStale = true; continue;
+      }
+      if ((num(o.stock_quantity) ?? 0) < item.quantity) {
+        why.add("confirmed stock below quantity"); sawStock = true; continue;
+      }
+      if (!num(o.cost_cents) || num(o.cost_cents)! <= 0) { why.add("supplier cost unknown"); continue; }
+      const sku = str(o.supplier_sku);
+      if (supplierName === "CJdropshipping") {
+        if (!input.cjConfigured) { why.add("CJ_API_KEY not configured in Ploy env"); continue; }
+        if (!str(input.cjLogisticName)) { why.add("CJ_LOGISTIC_NAME not configured in Ploy env (confirm this)"); continue; }
+        if (!sku) { why.add("CJ variant sku (supplier_sku) missing"); continue; }
+      } else {
+        if (!input.printfulConfigured) { why.add("PRINTFUL_API_TOKEN not configured in Ploy env"); continue; }
+        if (!sku || !/^\d+$/.test(sku) || Number(sku) <= 0) {
+          why.add("Printful sync_variant_id (numeric supplier_sku) missing"); continue;
+        }
+      }
+      eligible.push({
+        productId: item.productId, quantity: item.quantity,
+        supplierId: String(o.supplier_id), supplierName,
+        supplierProductId: String(o.id), supplierSku: sku!,
+        costCents: num(o.cost_cents)!, shippingCents: Math.max(0, num(o.shipping_cents) ?? 0),
+      });
+    }
+    if (!eligible.length) {
+      blockers.push(`no eligible supplier offer for product ${item.productId}: ${[...why].join("; ") || "unknown"}`);
+      flag(sawStale && !sawStock ? "sync_stale" : sawStock ? "stock_changed" : "no_eligible_supplier");
+      continue;
+    }
+    eligible.sort((a, b) =>
+      (a.costCents + a.shippingCents) - (b.costCents + b.shippingCents)
+      || a.supplierName.localeCompare(b.supplierName));
+    lines.push(eligible[0]);
+  }
+  return { blockers, reason, lines: blockers.length ? [] : lines };
+}
+
+export interface SupplierResult {
+  supplier: string; status: "placed" | "already_placed" | "failed";
+  reference: string | null; message: string;
+}
+export interface FulfillResult {
+  placed: boolean; alreadyPlaced?: boolean; alreadyClaimed?: boolean;
+  partial?: boolean; orderId: string; source: string;
+  blockers: string[]; suppliers: SupplierResult[]; fulfillmentStatus?: string;
+}
+
+const safeErr = (e: unknown) =>
+  (e instanceof Error ? e.message : "unknown error").replace(/\s+/g, " ").slice(0, 300);
+
+async function recordException(env: Env, orderId: string, reason: ExceptionReason, details: string) {
+  // Dedupe: an identical open exception (e.g. duplicate webhook) is not re-added.
+  const open = await service(env,
+    `fulfillment_exceptions?select=id,details&order_id=eq.${orderId}&status=eq.open`);
+  if (arr(open.data).some((r) => r.details === details)) return;
+  await service(env, "fulfillment_exceptions", { method: "POST",
+    body: { order_id: orderId, reason, details, status: "open" } });
+  await service(env, "order_events", { method: "POST", body: { order_id: orderId,
+    event_type: "note",
+    message: "We're reviewing your order before it ships. No action needed." } });
+}
+
+/**
+ * Set exception only from the states this caller owns; never clobber a
+ * concurrent claim (approved), shipped, or delivered order. The blocker
+ * path owns awaiting/exception; the post-claim failure path owns approved.
+ */
+async function markException(env: Env, orderId: string, fromClaim = false) {
+  await service(env,
+    `orders?id=eq.${orderId}&fulfillment_status=in.(${fromClaim ? "approved" : "awaiting_admin_approval,exception"})`,
+    { method: "PATCH", body: { fulfillment_status: "exception",
+      status: "fulfillment_exception", updated_at: new Date().toISOString() } });
+}
+
+/**
+ * Place supplier orders for one paid order. Used automatically by the
+ * Stripe webhook and manually as the admin retry. Never throws: failures
+ * are recorded as exceptions and returned, so the webhook can return 200
+ * instead of Stripe retry-looping. No customer address in any message.
+ */
+export async function fulfillPaidOrder(
+  env: Env, orderId: string, source: "stripe_webhook" | "admin_retry",
+): Promise<FulfillResult> {
+  const base: FulfillResult = { placed: false, orderId, source, blockers: [], suppliers: [] };
+  let claimed = false;
+  try {
+    if (!serviceConfigured(env))
+      return { ...base, blockers: ["Supabase service role not configured in Ploy env"] };
+    const order = arr((await service(env, `orders?select=*&id=eq.${encodeURIComponent(orderId)}`)).data)[0];
+    if (!order) return { ...base, blockers: ["order not found"] };
+    const fs = str(order.fulfillment_status) ?? "awaiting_admin_approval";
+    if (fs === "supplier_ordered" || fs === "shipped" || fs === "delivered")
+      return { ...base, placed: true, alreadyPlaced: true, fulfillmentStatus: fs };
+    if (fs === "approved")
+      return { ...base, alreadyClaimed: true, fulfillmentStatus: fs,
+        blockers: ["already claimed (fulfillment in progress; no double order)"] };
+
+    const itemsRes = await service(env,
+      `order_items?select=id,product_id,quantity&order_id=eq.${orderId}`);
+    if (!itemsRes.ok) return { ...base, blockers: ["order items could not be read"] };
+    const byProduct = new Map<string, number>();
+    for (const r of arr(itemsRes.data))
+      byProduct.set(String(r.product_id), (byProduct.get(String(r.product_id)) ?? 0) + (num(r.quantity) ?? 0));
+    const items = [...byProduct.entries()].map(([productId, quantity]) => ({ productId, quantity }));
+    let offers: Obj[] = [];
+    if (items.length) {
+      const offersRes = await service(env,
+        `supplier_products?select=*,suppliers(name)&is_approved=eq.true&product_id=in.(${items.map((i) => i.productId).join(",")})`);
+      if (!offersRes.ok) return { ...base, blockers: ["supplier offers could not be read"] };
+      offers = arr(offersRes.data);
+    }
+    const gate = autoBuyBlockers({
+      autoBuyEnabled: autoBuyEnabled(env),
+      stripeTestMode: stripeStatus(env).enabled,
+      cjConfigured: cjConfigured(env), printfulConfigured: printfulConfigured(env),
+      cjLogisticName: env.CJ_LOGISTIC_NAME, order, items, offers,
+    });
+    if (gate.blockers.length) {
+      // An attempt was made (webhook auto mode or admin retry): record it.
+      if (fs !== "cancelled") {
+        await recordException(env, orderId, gate.reason,
+          `Auto-fulfillment blocked (${source}): ${gate.blockers.join(" | ")}`.slice(0, 1000));
+        await markException(env, orderId);
+      }
+      return { ...base, blockers: gate.blockers,
+        fulfillmentStatus: fs === "cancelled" ? fs : "exception" };
+    }
+
+    // Atomic claim: exactly one caller moves awaiting/exception -> approved.
+    const claim = await service(env,
+      `orders?id=eq.${orderId}&fulfillment_status=in.(awaiting_admin_approval,exception)`,
+      { method: "PATCH", prefer: "return=representation",
+        body: { fulfillment_status: "approved", updated_at: new Date().toISOString() } });
+    if (!claim.ok || !arr(claim.data).length)
+      return { ...base, alreadyClaimed: true,
+        blockers: ["already claimed (fulfillment in progress; no double order)"] };
+    claimed = true;
+
+    const shipping: ShippingInfo = {
+      name: str(order.shipping_name)!, address1: str(order.shipping_address_line1)!,
+      address2: str(order.shipping_address_line2), city: str(order.shipping_city)!,
+      state: str(order.shipping_state)!, postalCode: str(order.shipping_postal_code)!,
+      country: str(order.shipping_country)!, email: str(order.customer_email),
+    };
+    const orderNumber = str(order.order_number) ?? orderId;
+    const groups = new Map<string, ChosenLine[]>();
+    for (const line of gate.lines)
+      groups.set(`${line.supplierId}:${line.supplierName}`,
+        [...(groups.get(`${line.supplierId}:${line.supplierName}`) ?? []), line]);
+
+    const suppliers: SupplierResult[] = [];
+    for (const lines of groups.values()) {
+      const { supplierId, supplierName } = lines[0];
+      const externalRef = supplierExternalRef(orderNumber, supplierName === "CJdropshipping" ? "CJ" : "PF");
+      const existing = arr((await service(env,
+        `supplier_orders?select=id,status,supplier_order_reference&order_id=eq.${orderId}&supplier_id=eq.${supplierId}&status=in.(sent,confirmed)&supplier_order_reference=not.is.null`)).data)[0];
+      if (existing) {
+        suppliers.push({ supplier: supplierName, status: "already_placed",
+          reference: str(existing.supplier_order_reference),
+          message: "supplier order already placed; skipped (no double order)" });
+        continue;
+      }
+      const estimate = lines.reduce((s, l) => s + (l.costCents + l.shippingCents) * l.quantity, 0);
+      const prior = arr((await service(env,
+        `supplier_orders?select=id&order_id=eq.${orderId}&supplier_id=eq.${supplierId}`)).data).length;
+      const attempt = arr((await service(env, "supplier_orders", {
+        method: "POST", prefer: "return=representation",
+        body: { order_id: orderId, supplier_id: supplierId,
+          supplier_product_id: lines[0].supplierProductId,
+          attempt_number: prior + 1, status: "pending",
+          total_cost_cents: estimate, supplier_order_reference: externalRef,
+          message: `auto-fulfillment attempt via ${source}; total_cost_cents is an estimate from approved offer cost+shipping` },
+      })).data)[0];
+      if (!attempt) {
+        suppliers.push({ supplier: supplierName, status: "failed", reference: null,
+          message: "supplier attempt could not be recorded; supplier not called" });
+        continue;
+      }
+      try {
+        let reference = externalRef;
+        if (supplierName === "CJdropshipping") {
+          const data = obj(await cjCall(env, "/shopping/order/createOrderV2", {
+            method: "POST",
+            body: JSON.stringify(buildCjOrderPayload({
+              orderNumber, shipping, logisticName: str(env.CJ_LOGISTIC_NAME)!,
+              fromCountryCode: env.CJ_FROM_COUNTRY_CODE,
+              isSandbox: env.STRIPE_TEST_MODE === "true" ? 1 : 0,
+              items: lines.map((l) => ({ sku: l.supplierSku, quantity: l.quantity })),
+            })),
+          }));
+          reference = str(data.orderId) ?? str(data.id) ?? str(data.orderNumber) ?? externalRef;
+        } else {
+          // Draft (confirm=0, no charge) in test mode. confirm=1 would be
+          // live, which the gate above refuses in this build.
+          const confirm = env.STRIPE_TEST_MODE === "true" ? 0 : 1;
+          const data = obj(await printfulCall(env, `/orders?confirm=${confirm}`, {
+            method: "POST",
+            body: JSON.stringify(buildPrintfulOrderPayload({
+              orderNumber, shipping,
+              items: lines.map((l) => ({ syncVariantId: Number(l.supplierSku), quantity: l.quantity })),
+            })),
+          }));
+          reference = (data.id != null ? String(data.id) : null) ?? str(data.external_id) ?? externalRef;
+        }
+        await service(env, `supplier_orders?id=eq.${attempt.id}`, { method: "PATCH",
+          body: { status: "sent", supplier_order_reference: reference,
+            responded_at: new Date().toISOString(),
+            message: `supplier order placed via ${source}${env.STRIPE_TEST_MODE === "true" ? " (test mode: CJ sandbox / Printful draft, no real charge)" : ""}; total_cost_cents is an estimate` } });
+        suppliers.push({ supplier: supplierName, status: "placed", reference,
+          message: "supplier order placed" });
+      } catch (e) {
+        const message = safeErr(e);
+        await service(env, `supplier_orders?id=eq.${attempt.id}`, { method: "PATCH",
+          body: { status: "failed", responded_at: new Date().toISOString(),
+            message: `supplier rejected/failed via ${source}: ${message}` } });
+        suppliers.push({ supplier: supplierName, status: "failed", reference: externalRef, message });
+      }
+    }
+
+    const failed = suppliers.filter((s) => s.status === "failed");
+    if (!failed.length) {
+      await service(env, `orders?id=eq.${orderId}&fulfillment_status=eq.approved`, { method: "PATCH",
+        body: { fulfillment_status: "supplier_ordered", status: "supplier_ordered",
+          updated_at: new Date().toISOString() } });
+      await service(env, `fulfillment_exceptions?order_id=eq.${orderId}&status=eq.open`,
+        { method: "PATCH", body: { status: "resolved", resolved_at: new Date().toISOString() } });
+      await service(env, "order_events", { method: "POST", body: { order_id: orderId,
+        event_type: "supplier_routed",
+        message: "Your order is being prepared. Tracking will appear in your account once it ships." } });
+      return { ...base, placed: true, suppliers, fulfillmentStatus: "supplier_ordered" };
+    }
+    const details = `Auto-fulfillment failed (${source}): `
+      + failed.map((f) => `${f.supplier}: ${f.message}`).join(" | ")
+      + (suppliers.some((s) => s.status !== "failed")
+        ? " | succeeded suppliers will not be re-placed on retry" : "");
+    await recordException(env, orderId, "supplier_rejected", details.slice(0, 1000));
+    await markException(env, orderId, true);
+    return { ...base, partial: suppliers.some((s) => s.status !== "failed"),
+      blockers: failed.map((f) => `${f.supplier}: ${f.message}`),
+      suppliers, fulfillmentStatus: "exception" };
+  } catch (e) {
+    const message = safeErr(e);
+    if (claimed) {
+      await recordException(env, orderId, "other",
+        `Auto-fulfillment error (${source}): ${message}`).catch(() => null);
+      await markException(env, orderId, true).catch(() => null);
+    }
+    return { ...base, blockers: [`auto-fulfillment error: ${message}`],
+      fulfillmentStatus: claimed ? "exception" : undefined };
+  }
+}
+
+/** Admin retry/manual trigger: orderId only, no per-order boolean gates. */
 export async function autoFulfill(env: Env, req: Request) {
   const auth = await requireAdmin(env, req);
   if (auth.error) return auth.error;
   const body = obj(await req.json().catch(() => null));
   const orderId = str(body.orderId) ?? "";
-  if (!orderId) return json({ error: "orderId required." }, 400);
+  if (!/^[0-9a-f-]{36}$/i.test(orderId)) return json({ error: "orderId required." }, 400);
   if (!serviceConfigured(env)) return json({ error: "Supabase service key missing." }, 503);
-  const ordRes = await service(env, `orders?select=*&id=eq.${encodeURIComponent(orderId)}`);
-  const order = arr(ordRes.data)[0];
-  if (!order) return json({ error: "Order not found." }, 404);
-  const blockers: string[] = [];
-  if (order.payment_status !== "paid") blockers.push("payment not verified paid");
-  if (order.fulfillment_status && order.fulfillment_status !== "unfulfilled")
-    blockers.push(`already ${order.fulfillment_status} (no double order)`);
-  if (!autoBuyEnabled(env)) blockers.push("AUTO_BUY_ENABLED not true in Ploy env");
-  if (body.adminApproved !== true) blockers.push("adminApproved required");
-  if (body.supplierBalanceFunded !== true) blockers.push("supplier balance funded confirmation required");
-  if (body.testOrderPassed !== true) blockers.push("test order + refund reconciliation must pass first");
-  if (blockers.length) return json({ placed: false, orderId, blockers, autoBuy: autoBuyEnabled(env) }, 422);
-  // Claim exactly once before supplier call.
-  const claim = await service(env, `orders?id=eq.${orderId}&fulfillment_status=eq.unfulfilled`,
-    { method: "PATCH", body: { fulfillment_status: "supplier_order_pending",
-      updated_at: new Date().toISOString() }, prefer: "return=representation" });
-  if (!arr(claim.data).length) return json({ placed: false, orderId, blockers: ["already claimed"] }, 409);
-  await service(env, "order_events", { method: "POST", body: { order_id: orderId,
-    event_type: "supplier_order_pending",
-    message: "Payment verified. Supplier order automation started." } });
-  return json({ placed: false, pending: true, orderId,
-    next: "Supplier API order call runs from claimed state; tracking sync follows shipment." });
+  const result = await fulfillPaidOrder(env, orderId, "admin_retry");
+  const status = result.placed ? 200 : result.alreadyClaimed ? 409 : 422;
+  return json({ ...result, autoBuy: autoBuyEnabled(env) }, status);
 }
 export async function adminRefund(env: Env, req: Request) {
   const auth = await requireAdmin(env, req);
@@ -687,7 +1080,7 @@ export const AUTOMATIONS = [
   { id: "stock_sync", mode: "manual_approval", blockedBy: "CJ_API_KEY + service role" },
   { id: "smart_pricing", mode: "manual_approval", blockedBy: "verified cost + real-time freight" },
   { id: "order_routing", mode: "manual_approval", blockedBy: "Stripe test order + admin approval" },
-  { id: "auto_buy", mode: "off", blockedBy: "test orders + reconciliation + refunds + owner enable" },
+  { id: "auto_buy", mode: "auto_when_enabled", blockedBy: "AUTO_BUY_ENABLED=true + Stripe test mode + approved fresh (<=24h) supplier offers with variant sku + CJ_LOGISTIC_NAME (CJ) + funded CJ balance / Printful payment method before live; live auto-buy blocked in this build" },
   { id: "tracking_sync", mode: "manual_approval", blockedBy: "CJ tracking number on shipment + admin run" },
   { id: "returns", mode: "manual_approval", blockedBy: null },
   { id: "refunds", mode: "manual_approval", blockedBy: "Stripe test + admin approval" },
