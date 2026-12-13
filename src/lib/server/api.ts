@@ -624,6 +624,42 @@ export async function approveProduct(env: Env, req: Request) {
   if (!upd.ok) return json({ error: "Publish failed." }, 503);
   return json({ published: true, slug, priceCents });
 }
+// ---------- Auto-fulfillment automation (gated) ----------
+// Flow: Stripe paid -> order payment_status=paid -> supplier order placed ->
+// tracking sync -> customer account. Gates: AUTO_BUY_ENABLED=true in Ploy env
+// AND adminApproved AND supplier balance funded AND test order passed.
+// Default OFF. Idempotent: one supplier order per NED SPEND order.
+export const autoBuyEnabled = (env: Env) => env.AUTO_BUY_ENABLED === "true";
+export async function autoFulfill(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  const body = obj(await req.json().catch(() => null));
+  const orderId = str(body.orderId) ?? "";
+  if (!orderId) return json({ error: "orderId required." }, 400);
+  if (!serviceConfigured(env)) return json({ error: "Supabase service key missing." }, 503);
+  const ordRes = await service(env, `orders?select=*&id=eq.${encodeURIComponent(orderId)}`);
+  const order = arr(ordRes.data)[0];
+  if (!order) return json({ error: "Order not found." }, 404);
+  const blockers: string[] = [];
+  if (order.payment_status !== "paid") blockers.push("payment not verified paid");
+  if (order.fulfillment_status && order.fulfillment_status !== "unfulfilled")
+    blockers.push(`already ${order.fulfillment_status} (no double order)`);
+  if (!autoBuyEnabled(env)) blockers.push("AUTO_BUY_ENABLED not true in Ploy env");
+  if (body.adminApproved !== true) blockers.push("adminApproved required");
+  if (body.supplierBalanceFunded !== true) blockers.push("supplier balance funded confirmation required");
+  if (body.testOrderPassed !== true) blockers.push("test order + refund reconciliation must pass first");
+  if (blockers.length) return json({ placed: false, orderId, blockers, autoBuy: autoBuyEnabled(env) }, 422);
+  // Claim exactly once before supplier call.
+  const claim = await service(env, `orders?id=eq.${orderId}&fulfillment_status=eq.unfulfilled`,
+    { method: "PATCH", body: { fulfillment_status: "supplier_order_pending",
+      updated_at: new Date().toISOString() }, prefer: "return=representation" });
+  if (!arr(claim.data).length) return json({ placed: false, orderId, blockers: ["already claimed"] }, 409);
+  await service(env, "order_events", { method: "POST", body: { order_id: orderId,
+    event_type: "supplier_order_pending",
+    message: "Payment verified. Supplier order automation started." } });
+  return json({ placed: false, pending: true, orderId,
+    next: "Supplier API order call runs from claimed state; tracking sync follows shipment." });
+}
 export async function adminRefund(env: Env, req: Request) {
   const auth = await requireAdmin(env, req);
   if (auth.error) return auth.error;

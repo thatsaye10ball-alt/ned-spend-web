@@ -6,5 +6,5 @@ export const GET: APIRoute = ({ locals }) => {
   return json({ ok: true, site: "ploy", stripeTestCheckout: stripeStatus(env).enabled,
     livePayments: false, supabaseConfigured: supabaseConfigured(env),
     orderCreationConfigured: serviceConfigured(env), cjApiConfigured: cjConfigured(env), printfulApiConfigured: printfulConfigured(env), autoBuy: false,
-    endpoints: ["/api/catalog", "/api/checkout/session", "/api/stripe/webhook", "/api/orders", "/api/orders/[id]", "/api/returns", "/api/admin/suppliers/cj/import", "/api/admin/suppliers/cj/sync", "/api/admin/suppliers/cj/tracking-sync", "/api/admin/orders/tracking", "/api/admin/suppliers/printful/import", "/api/admin/products/approve", "/api/admin/refunds", "/api/admin/automations"] });
+    endpoints: ["/api/catalog", "/api/checkout/session", "/api/stripe/webhook", "/api/orders", "/api/orders/[id]", "/api/returns", "/api/admin/suppliers/cj/import", "/api/admin/suppliers/cj/sync", "/api/admin/suppliers/cj/tracking-sync", "/api/admin/orders/tracking", "/api/admin/suppliers/printful/import", "/api/admin/orders/auto-fulfill", "/api/admin/products/approve", "/api/admin/refunds", "/api/admin/automations"] });
 };
