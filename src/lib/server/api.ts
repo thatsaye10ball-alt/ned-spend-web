@@ -49,6 +49,7 @@ export const supabaseConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.
 export const serviceConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY);
 export const cjConfigured = (env: Env) => Boolean(env.CJ_API_KEY?.trim());
 export const printfulConfigured = (env: Env) => Boolean(env.PRINTFUL_API_TOKEN?.trim());
+export const koleConfigured = (env: Env) => Boolean(env.KOLE_FEED_URL?.trim() || env.KOLE_API_KEY?.trim());
 
 /** Supabase PostgREST. key = publishable (RLS) or service-role (server only). */
 async function db(env: Env, path: string, init: { method?: string; body?: unknown; key?: string; token?: string; prefer?: string } = {}) {
@@ -623,6 +624,32 @@ export async function printfulImport(env: Env, req: Request) {
     drafts.push(normalizePrintfulProduct(await printfulCall(env, `/store/products/${id}`)));
   }
   return json({ dryRun: true, written: 0, count: drafts.length, drafts, autoBuy: false });
+}
+// ---------- Kole Imports (admin, private, draft-only) ----------
+// Secrets server-side only: KOLE_FEED_URL / KOLE_API_KEY in Ploy env.
+// Supplier costs never returned to customers; admin import preview only.
+export function normalizeKoleProduct(raw: unknown) {
+  const r = obj(raw);
+  const image = str(r.image_url ?? r.image ?? r.thumbnail_url);
+  return { status: "draft" as const, supplier: "Kole Imports",
+    sku: str(r.sku ?? r.item_number ?? r.id), name: str(r.name ?? r.title) ?? "Untitled Kole product",
+    imageUrls: image?.startsWith("https://") ? [image] : [],
+    stock: num(r.stock ?? r.inventory ?? r.quantity),
+    blockers: ["admin approval required", "shipping quote required before publish",
+      "35% margin check required", "tier pack minimum check required"] };
+}
+export async function koleImport(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!koleConfigured(env)) return json({ error: "KOLE_FEED_URL/KOLE_API_KEY not configured in Ploy env." }, 503);
+  if (!env.KOLE_FEED_URL) return json({ error: "KOLE_FEED_URL required for feed import; API docs endpoint confirm this." }, 503);
+  const res = await fetch(env.KOLE_FEED_URL, { headers: env.KOLE_API_KEY
+    ? { Authorization: `Bearer ${env.KOLE_API_KEY}` } : {} });
+  if (!res.ok) return json({ error: `Kole feed error: ${res.status}` }, 502);
+  const body = await res.json().catch(() => null);
+  const rows = Array.isArray(body) ? body : arr(obj(body).products ?? obj(body).data);
+  return json({ dryRun: true, written: 0, count: rows.length,
+    drafts: rows.slice(0, 100).map(normalizeKoleProduct), autoBuy: false });
 }
 export async function approveProduct(env: Env, req: Request) {
   const auth = await requireAdmin(env, req);
