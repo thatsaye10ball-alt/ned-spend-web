@@ -50,6 +50,7 @@ export const serviceConfigured = (env: Env) => Boolean(env.SUPABASE_URL && env.S
 export const cjConfigured = (env: Env) => Boolean(env.CJ_API_KEY?.trim());
 export const printfulConfigured = (env: Env) => Boolean(env.PRINTFUL_API_TOKEN?.trim());
 export const koleConfigured = (env: Env) => Boolean(env.KOLE_FEED_URL?.trim() || env.KOLE_API_KEY?.trim());
+export const eproloConfigured = (env: Env) => Boolean(env.EPROLO_API_KEY?.trim());
 
 /** Supabase PostgREST. key = publishable (RLS) or service-role (server only). */
 async function db(env: Env, path: string, init: { method?: string; body?: unknown; key?: string; token?: string; prefer?: string } = {}) {
