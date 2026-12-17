@@ -1,0 +1,8 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { AdminOrdersPage } from "@/components/pages/admin/orders";
+export const prerender = true;
+---
+<Layout title="Order operations | NED SPEND" description="NED SPEND admin order operations." noindex={true}>
+  <AdminOrdersPage client:load />
+</Layout>

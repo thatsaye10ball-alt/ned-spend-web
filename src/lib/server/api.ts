@@ -378,6 +378,82 @@ export async function stripeWebhook(env: Env, req: Request) {
   }
 }
 
+// ---------- Order lifecycle (customer timeline + admin operations) ----------
+// Separate payment / fulfillment / shipping statuses. A label is NOT shipped:
+// "shipped" requires carrier acceptance (in_transit/out_for_delivery/delivered).
+export interface TimelineStage { id: string; label: string; state: "completed" | "current" | "upcoming"; message: string }
+export function orderTimeline(order: Obj, shipment: Obj | null): TimelineStage[] {
+  const pay = str(order.payment_status) ?? "";
+  const fs = str(order.fulfillment_status) ?? "";
+  const ship = str(shipment?.status) ?? "";
+  const paid = pay === "paid" || pay === "partially_refunded" || pay === "refunded";
+  const preparing = ["approved", "supplier_ordered", "shipped", "delivered"].includes(fs);
+  const carrierAccepted = ["in_transit", "out_for_delivery", "delivered"].includes(ship) || fs === "delivered";
+  const inTransit = carrierAccepted;
+  const out = ship === "out_for_delivery" || ship === "delivered" || fs === "delivered";
+  const delivered = ship === "delivered" || fs === "delivered";
+  const queued = fs === "exception";
+  const raw: [string, string, boolean, string][] = [
+    ["placed", "Order placed", true, "Your order was successfully received."],
+    ["payment", "Payment confirmed", paid, paid ? "Your payment was successfully confirmed." : "Your payment is being verified."],
+    ["preparing", "Preparing your package", preparing || carrierAccepted,
+      queued ? "We're reviewing your order before it ships. No action needed."
+        : preparing ? "Your package is being prepared." : "We'll start preparing once payment is confirmed."],
+    ["shipped", "Package shipped", carrierAccepted, carrierAccepted ? "The carrier has received your package." : "Tracking is added once the carrier receives your package."],
+    ["in_transit", "In transit", inTransit, "Your package is traveling to you."],
+    ["out_for_delivery", "Out for delivery", out, "Your package is on its final delivery route."],
+    ["delivered", "Delivered", delivered, "Delivery confirmation received."],
+  ];
+  let currentAssigned = false;
+  return raw.map(([id, label, done, message]) => {
+    if (done) return { id, label, state: "completed" as const, message };
+    if (!currentAssigned) { currentAssigned = true; return { id, label, state: "current" as const, message }; }
+    return { id, label, state: "upcoming" as const, message };
+  });
+}
+
+/** Admin operations view: payment, supplier, shipping, exception, profit. */
+export async function adminOrders(env: Env, req: Request) {
+  const auth = await requireAdmin(env, req);
+  if (auth.error) return auth.error;
+  if (!serviceConfigured(env)) return json({ error: "Supabase service key missing." }, 503);
+  const [ordersRes, supplierRes, shipRes, excRes] = await Promise.all([
+    service(env, "orders?select=id,order_number,status,payment_status,fulfillment_status,total_cents,refunded_cents,created_at&order=created_at.desc&limit=100"),
+    service(env, "supplier_orders?select=order_id,status,supplier_order_reference,total_cost_cents,suppliers(name)&order=created_at.desc&limit=300"),
+    service(env, "shipments?select=order_id,carrier,tracking_number,status,updated_at&order=updated_at.desc&limit=300"),
+    service(env, "fulfillment_exceptions?select=order_id,reason,details,status&status=eq.open&limit=300"),
+  ]);
+  if (!ordersRes.ok) return json({ error: "Orders unavailable." }, 503);
+  const firstBy = (rows: Obj[]) => { const m = new Map<string, Obj>();
+    for (const r of rows) if (!m.has(String(r.order_id))) m.set(String(r.order_id), r); return m; };
+  const supplierBy = firstBy(arr(supplierRes.data));
+  const shipBy = firstBy(arr(shipRes.data));
+  const excBy = firstBy(arr(excRes.data));
+  const orders = arr(ordersRes.data).map((o) => {
+    const sup = supplierBy.get(String(o.id)) ?? null;
+    const ship = shipBy.get(String(o.id)) ?? null;
+    const exc = excBy.get(String(o.id)) ?? null;
+    const supplierCost = sup ? num(sup.total_cost_cents) : null;
+    return {
+      id: o.id, orderNumber: o.order_number, createdAt: o.created_at,
+      paymentStatus: o.payment_status ?? null,
+      fulfillmentStatus: o.fulfillment_status ?? null,
+      shippingStatus: ship?.status ?? null,
+      totalCents: o.total_cents, refundedCents: o.refunded_cents ?? 0,
+      supplier: sup ? { name: str(obj(sup.suppliers).name), status: sup.status,
+        reference: sup.supplier_order_reference ?? null, costCents: supplierCost } : null,
+      tracking: ship ? { carrier: ship.carrier ?? null, trackingNumber: ship.tracking_number ?? null } : null,
+      exception: exc ? { reason: exc.reason, details: exc.details } : null,
+      // Estimate only: before payment fees, ads, tax. Null until supplier cost known.
+      estimatedProfitCents: supplierCost === null ? null
+        : (num(o.total_cents) ?? 0) - supplierCost - (num(o.refunded_cents) ?? 0),
+      timeline: orderTimeline(o, ship),
+    };
+  });
+  return json({ count: orders.length, orders,
+    cashFlowRule: "Personal money/cards never fund supplier orders; insufficient settled funds queue the order." });
+}
+
 // ---------- Orders / returns (customer, RLS via bearer token) ----------
 export async function listOrders(env: Env, req: Request) {
   const user = await sessionUser(env, req);
@@ -402,6 +478,7 @@ export async function orderDetail(env: Env, req: Request, id: string) {
   const latest = ships[0] ?? null;
   return json({ order, items: arr(items.data), shipments: ships, events: arr(events.data),
     eventsAvailable: events.ok, returns: arr(returns.data), returnsAvailable: returns.ok,
+    timeline: orderTimeline(order, latest),
     tracking: { hasTracking: Boolean(latest?.tracking_number), carrier: latest?.carrier ?? null,
       trackingNumber: latest?.tracking_number ?? null, trackingUrl: latest?.tracking_url ?? null,
       shipmentStatus: latest?.status ?? null, updatedAt: latest?.updated_at ?? null } });

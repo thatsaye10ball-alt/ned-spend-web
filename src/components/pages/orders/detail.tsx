@@ -39,6 +39,13 @@ export function OrderDetailPage({ id }: { id: string }) {
           {detail.tracking?.hasTracking ? <p className="mt-3">{detail.tracking.carrier ?? "Carrier"} · {detail.tracking.trackingNumber} · {(detail.tracking.shipmentStatus ?? "").replaceAll("_", " ")}
             {detail.tracking.trackingUrl ? <> · <a className="font-bold text-ploy-accent-primary hover:underline" href={detail.tracking.trackingUrl} target="_blank" rel="noreferrer">Track package</a></> : null}</p>
           : <p className="mt-3 text-ploy-text-secondary">Tracking will show here as soon as the supplier hands your parcel to the carrier.</p>}
+          {detail.timeline?.length ? <ol className="mt-5 flex flex-col gap-4">{detail.timeline.map((stage) => (
+            <li key={stage.id} className="flex gap-3">
+              <span aria-hidden="true" className={`mt-1 h-3 w-3 shrink-0 rounded-full ${stage.state === "completed" ? "bg-ploy-accent-primary" : stage.state === "current" ? "border-2 border-ploy-accent-primary" : "bg-ploy-neutral-primary-s2"}`} />
+              <span><span className="font-bold">{stage.label}</span>
+              <span className="ml-2 text-xs font-semibold uppercase tracking-wide text-ploy-text-secondary">{stage.state === "current" ? "In progress" : stage.state}</span>
+              <span className="block text-sm text-ploy-text-secondary">{stage.message}</span></span>
+            </li>))}</ol> : null}
           {detail.events.length ? <ul className="mt-4 flex flex-col gap-2 text-sm">{detail.events.map((ev) => <li key={ev.id}>{new Date(ev.created_at).toLocaleString()} — {ev.message ?? ev.event_type.replaceAll("_", " ")}</li>)}</ul> : null}
         </section>
         <section className="mt-6 rounded-card bg-ploy-neutral-primary-s2 p-6">

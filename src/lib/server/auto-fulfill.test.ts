@@ -6,6 +6,7 @@ import { describe, test } from "node:test";
 import {
   autoBuyBlockers,
   cashFlowDecision,
+  orderTimeline,
   buildCjOrderPayload,
   buildPrintfulOrderPayload,
   supplierExternalRef,
@@ -148,5 +149,27 @@ describe("cashFlowDecision — never personal funds", () => {
   test("live allowed with settled funds or written supplier credit", () => {
     assert.equal(cashFlowDecision({ testMode: false, supplierTotalCents: 1200, availableCents: 1400, reserveCents: 200 }).allowed, true);
     assert.equal(cashFlowDecision({ testMode: false, supplierTotalCents: 1200, availableCents: 0, supplierCreditApproved: true }).allowed, true);
+  });
+});
+
+describe("orderTimeline — label is not shipped", () => {
+  const stage = (o: Record<string, unknown>, s: Record<string, unknown> | null, id: string) =>
+    orderTimeline(o as never, s as never).find((x) => x.id === id)!;
+  test("paid + supplier ordered = preparing current, shipped upcoming", () => {
+    const o = { payment_status: "paid", fulfillment_status: "supplier_ordered" };
+    assert.equal(stage(o, null, "payment").state, "completed");
+    assert.equal(stage(o, { status: "label_created" }, "shipped").state, "current");
+    assert.equal(stage(o, { status: "label_created" }, "delivered").state, "upcoming");
+  });
+  test("carrier acceptance marks shipped/in transit; delivered completes all", () => {
+    const o = { payment_status: "paid", fulfillment_status: "shipped" };
+    assert.equal(stage(o, { status: "in_transit" }, "shipped").state, "completed");
+    assert.equal(stage(o, { status: "out_for_delivery" }, "out_for_delivery").state, "completed");
+    assert.ok(orderTimeline({ payment_status: "paid", fulfillment_status: "delivered" } as never,
+      { status: "delivered" } as never).every((x) => x.state === "completed"));
+  });
+  test("queued exception shows honest preparing message", () => {
+    const r = stage({ payment_status: "paid", fulfillment_status: "exception" }, null, "preparing");
+    assert.ok(r.message.includes("reviewing"));
   });
 });

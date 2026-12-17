@@ -117,6 +117,7 @@ export interface OrderDetail {
   events: { id: string; event_type: string; message: string | null; created_at: string }[];
   returns: { id: string; reason: string; status: string; requested_at: string }[];
   tracking?: { hasTracking: boolean; carrier: string | null; trackingNumber: string | null; trackingUrl: string | null; shipmentStatus: string | null };
+  timeline?: TimelineStage[];
 }
 export async function fetchOrder(id: string): Promise<OrderDetail> {
   return api<OrderDetail>(`/api/orders/${encodeURIComponent(id)}`);
@@ -126,4 +127,19 @@ export async function requestReturn(orderId: string, reason: string, reasonDetai
     method: "POST",
     body: JSON.stringify({ orderId, reason, reasonDetail }),
   });
+}
+
+export interface TimelineStage { id: string; label: string; state: "completed" | "current" | "upcoming"; message: string }
+export interface AdminOrder {
+  id: string; orderNumber: string; createdAt: string;
+  paymentStatus: string | null; fulfillmentStatus: string | null; shippingStatus: string | null;
+  totalCents: number; refundedCents: number; estimatedProfitCents: number | null;
+  supplier: { name: string | null; status: string; reference: string | null; costCents: number | null } | null;
+  tracking: { carrier: string | null; trackingNumber: string | null } | null;
+  exception: { reason: string; details: string } | null;
+  timeline: TimelineStage[];
+}
+export async function fetchAdminOrders(): Promise<AdminOrder[]> {
+  const data = await api<{ orders: AdminOrder[] }>("/api/admin/orders");
+  return data.orders ?? [];
 }
