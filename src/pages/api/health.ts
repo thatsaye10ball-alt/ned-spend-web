@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { serverEnv, json, stripeStatus, supabaseConfigured, serviceConfigured, cjConfigured, printfulConfigured, autoBuyEnabled } from "@/lib/server/api";
+import { serverEnv, json, stripeStatus, supabaseConfigured, serviceConfigured, cjConfigured, printfulConfigured, koleConfigured, eproloConfigured, autoBuyEnabled } from "@/lib/server/api";
 export const prerender = false;
 export const GET: APIRoute = ({ locals }) => {
   const env = serverEnv(locals);
