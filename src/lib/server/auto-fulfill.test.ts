@@ -5,6 +5,7 @@ import { describe, test } from "node:test";
 
 import {
   autoBuyBlockers,
+  cashFlowDecision,
   buildCjOrderPayload,
   buildPrintfulOrderPayload,
   supplierExternalRef,
@@ -129,5 +130,23 @@ describe("autoBuyBlockers", () => {
       items: [{ productId: "p2", quantity: 1 }],
       offers: [{ ...pfOffer, supplier_sku: "not-numeric" }],
     }).blockers.some((b) => b.includes("sync_variant_id")));
+  });
+});
+
+describe("cashFlowDecision — never personal funds", () => {
+  test("test mode sandbox/draft allowed at $0 charge", () => {
+    assert.equal(cashFlowDecision({ testMode: true, supplierTotalCents: 1200, availableCents: null }).allowed, true);
+  });
+  test("live queues when settled funds are short, incl. reserve", () => {
+    const r = cashFlowDecision({ testMode: false, supplierTotalCents: 1200, availableCents: 1300, reserveCents: 200 });
+    assert.equal(r.allowed, false); assert.equal(r.queued, true); assert.equal(r.requiredCents, 1400);
+    assert.ok(r.blocker?.includes("personal funds never used"));
+  });
+  test("live queues when balance cannot be verified (pending does not count)", () => {
+    assert.equal(cashFlowDecision({ testMode: false, supplierTotalCents: 1200, availableCents: null }).queued, true);
+  });
+  test("live allowed with settled funds or written supplier credit", () => {
+    assert.equal(cashFlowDecision({ testMode: false, supplierTotalCents: 1200, availableCents: 1400, reserveCents: 200 }).allowed, true);
+    assert.equal(cashFlowDecision({ testMode: false, supplierTotalCents: 1200, availableCents: 0, supplierCreditApproved: true }).allowed, true);
   });
 });

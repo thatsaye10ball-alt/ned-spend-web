@@ -12,6 +12,12 @@
 // draft confirm=0 — no real charge/fulfillment in test mode). Any gate
 // failure records an exception for admin retry; it never guesses. Refunds
 // are never automatic.
+// Cash-flow rule (2026-12-17): NED SPEND never uses personal money or a
+// personal card to fund a supplier order. Live supplier orders require
+// settled available business funds covering supplier cost+shipping plus a
+// refund reserve, or written supplier credit terms. Otherwise the paid
+// order queues as an exception — it is never silently charged personally.
+// Test mode is exempt only because CJ sandbox / Printful draft charge $0.
 
 export type Env = Record<string, string | undefined>;
 export function serverEnv(locals: unknown): Env {
@@ -704,6 +710,39 @@ export async function approveProduct(env: Env, req: Request) {
 // fulfillment_status value, not an event_type.
 export const autoBuyEnabled = (env: Env) => env.AUTO_BUY_ENABLED === "true";
 
+/** Pure cash-flow decision. Personal funds are never an input. */
+export function cashFlowDecision(input: {
+  testMode: boolean; supplierTotalCents: number;
+  availableCents: number | null; reserveCents?: number;
+  supplierCreditApproved?: boolean;
+}): { allowed: boolean; queued: boolean; requiredCents: number; blocker: string | null } {
+  const reserve = Math.max(0, Math.round(input.reserveCents ?? 0));
+  const requiredCents = Math.max(0, Math.round(input.supplierTotalCents)) + reserve;
+  if (input.testMode) return { allowed: true, queued: false, requiredCents, blocker: null };
+  if (input.supplierCreditApproved) return { allowed: true, queued: false, requiredCents, blocker: null };
+  if (input.availableCents === null || !Number.isFinite(input.availableCents))
+    return { allowed: false, queued: true, requiredCents,
+      blocker: "available business balance could not be verified; order queued, personal funds never used" };
+  if (input.availableCents < requiredCents)
+    return { allowed: false, queued: true, requiredCents,
+      blocker: `insufficient settled available business funds (${input.availableCents} < ${requiredCents} cents incl. reserve); order queued until customer funds settle, personal funds never used` };
+  return { allowed: true, queued: false, requiredCents, blocker: null };
+}
+
+/** Settled available USD balance from Stripe (pending funds do not count). */
+export async function stripeAvailableCents(env: Env): Promise<number | null> {
+  if (!env.STRIPE_SECRET_KEY) return null;
+  try {
+    const res = await fetch("https://api.stripe.com/v1/balance", {
+      headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` },
+    });
+    if (!res.ok) return null;
+    const data = obj(await res.json().catch(() => ({})));
+    const usd = arr(data.available).find((b) => str(obj(b).currency)?.toLowerCase() === "usd");
+    return usd ? num(obj(usd).amount) : null;
+  } catch { return null; }
+}
+
 export interface ShippingInfo {
   name: string; address1: string; address2: string | null; city: string;
   state: string; postalCode: string; country: string; email: string | null;
@@ -945,6 +984,23 @@ export async function fulfillPaidOrder(
         fulfillmentStatus: fs === "cancelled" ? fs : "exception" };
     }
 
+    // Cash-flow controller: never fund a supplier order personally.
+    const supplierTotalCents = gate.lines.reduce(
+      (sum, l) => sum + (l.costCents + l.shippingCents) * l.quantity, 0);
+    const testMode = env.STRIPE_TEST_MODE === "true";
+    const cash = cashFlowDecision({
+      testMode, supplierTotalCents,
+      availableCents: testMode ? null : await stripeAvailableCents(env),
+      reserveCents: num(env.CASH_RESERVE_CENTS) ?? 0,
+      supplierCreditApproved: env.SUPPLIER_CREDIT_APPROVED === "true",
+    });
+    if (!cash.allowed) {
+      await recordException(env, orderId, "other",
+        `Cash-flow controller queued order (${source}): ${cash.blocker}`.slice(0, 1000));
+      await markException(env, orderId);
+      return { ...base, blockers: [cash.blocker!], fulfillmentStatus: "exception" };
+    }
+
     // Atomic claim: exactly one caller moves awaiting/exception -> approved.
     const claim = await service(env,
       `orders?id=eq.${orderId}&fulfillment_status=in.(awaiting_admin_approval,exception)`,
@@ -1108,7 +1164,7 @@ export const AUTOMATIONS = [
   { id: "stock_sync", mode: "manual_approval", blockedBy: "CJ_API_KEY + service role" },
   { id: "smart_pricing", mode: "manual_approval", blockedBy: "verified cost + real-time freight" },
   { id: "order_routing", mode: "manual_approval", blockedBy: "Stripe test order + admin approval" },
-  { id: "auto_buy", mode: "auto_when_enabled", blockedBy: "AUTO_BUY_ENABLED=true + Stripe test mode + approved fresh (<=24h) supplier offers with variant sku + CJ_LOGISTIC_NAME (CJ) + funded CJ balance / Printful payment method before live; live auto-buy blocked in this build" },
+  { id: "auto_buy", mode: "auto_when_enabled", blockedBy: "AUTO_BUY_ENABLED=true + approved fresh (<=24h) supplier offers with variant sku + CJ_LOGISTIC_NAME (CJ) + cash-flow controller: settled available business funds covering supplier total + CASH_RESERVE_CENTS, or written SUPPLIER_CREDIT_APPROVED terms; insufficient funds queue the order, personal money/cards never used; live auto-buy blocked in this build" },
   { id: "tracking_sync", mode: "manual_approval", blockedBy: "CJ tracking number on shipment + admin run" },
   { id: "returns", mode: "manual_approval", blockedBy: null },
   { id: "refunds", mode: "manual_approval", blockedBy: "Stripe test + admin approval" },
