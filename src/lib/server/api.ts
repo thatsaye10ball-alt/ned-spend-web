@@ -554,16 +554,39 @@ export async function cjImport(env: Env, req: Request) {
   if (auth.error) return auth.error;
   if (!cjConfigured(env)) return json({ error: "CJ_API_KEY not configured in Ploy env." }, 503);
   const body = obj(await req.json().catch(() => null));
-  const pids = arr(body.pids).filter((p): p is string => typeof p === "string" && p.length > 0).slice(0, 20);
-  if (!pids.length) return json({ error: "pids required (max 20)." }, 400);
+  let pids = arr(body.pids).filter((p): p is string => typeof p === "string" && p.length > 0).slice(0, 50);
+  // Discover top-selling: CJ listing count (listedNum) desc, US warehouse stock,
+  // Home/Kitchen + Pet + Car keywords, cost $5-$35, real photo required.
+  if (!pids.length && body.discover) {
+    const target = Math.min(150, Math.max(1, num(body.discover) ?? 150));
+    const keywords = ["kitchen organizer", "home storage", "pet grooming", "dog toy", "car organizer", "cleaning"];
+    const found = new Map<string, Obj>();
+    for (const kw of keywords) {
+      const data = obj(await cjCall(env,
+        `/product/listV2?keyWord=${encodeURIComponent(kw)}&page=1&size=100&countryCode=US&orderBy=1&sort=desc&startSellPrice=5&endSellPrice=35`));
+      const rows = arr(obj(arr(data.content)[0]).productList ?? data.list ?? data.content);
+      for (const r of rows) { const x = obj(r); const id = str(x.id ?? x.pid);
+        if (id && str(x.bigImage)?.startsWith("https://")) found.set(id, x); }
+    }
+    const ranked = [...found.values()].sort((a, b) => (num(b.listedNum) ?? 0) - (num(a.listedNum) ?? 0));
+    if (body.discoverOnly) return json({ discovered: ranked.length,
+      products: ranked.slice(0, target).map((x) => ({ pid: str(x.id ?? x.pid), name: str(x.nameEn),
+        listedNum: num(x.listedNum), sellPrice: x.sellPrice ?? x.nowPrice, image: str(x.bigImage),
+        category: str(x.threeCategoryName ?? x.oneCategoryName) })) });
+    pids = ranked.slice(0, target).map((x) => str(x.id ?? x.pid)!).filter(Boolean);
+  }
+  if (!pids.length) return json({ error: "pids or discover required." }, 400);
   const dryRun = body.dryRun !== false;
   const slugify = (s: string, pid: string) =>
     `${s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "cj-product"}-${pid.slice(-6).toLowerCase()}`;
-  const drafts = [];
-  for (const pid of pids) {
-    const product = normalizeCjProduct(await cjCall(env, `/product/query?pid=${encodeURIComponent(pid)}`));
-    const inv = normalizeCjInventory(await cjCall(env, `/product/stock/getInventoryByPid?pid=${encodeURIComponent(pid)}`));
-    drafts.push({ ...product, ...inv, suggestedRetailCents: null, slug: slugify(product.name, pid) });
+  const drafts: ReturnType<typeof normalizeCjProduct>[] & Obj[] = [];
+  for (let i = 0; i < pids.length; i += 5) {
+    const batch = await Promise.all(pids.slice(i, i + 5).map(async (pid) => {
+      const product = normalizeCjProduct(await cjCall(env, `/product/query?pid=${encodeURIComponent(pid)}&countryCode=US`));
+      const inv = normalizeCjInventory(await cjCall(env, `/product/stock/getInventoryByPid?pid=${encodeURIComponent(pid)}`));
+      return { ...product, ...inv, suggestedRetailCents: null, slug: slugify(product.name, pid) };
+    }));
+    drafts.push(...batch);
   }
   if (dryRun) return json({ dryRun: true, written: 0, drafts });
   if (!serviceConfigured(env)) return json({ error: "SUPABASE_SERVICE_ROLE_KEY missing; draft write blocked." }, 503);
