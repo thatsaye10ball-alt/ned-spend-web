@@ -93,7 +93,7 @@ export async function sessionUser(env: Env, req: Request): Promise<SessionUser |
   if (!res.ok) return null;
   const user = obj(await res.json().catch(() => ({})));
   if (!user.id) return null;
-  const prof = await db(env, `profiles?select=role&id=eq.${user.id}`, { token });
+  const prof = serviceConfigured(env) ? await service(env, `profiles?select=role&id=eq.${user.id}`) : await db(env, `profiles?select=role&id=eq.${user.id}`, { token });
   const role = str(arr(prof.data)[0]?.role) ?? "customer";
   return { id: String(user.id), email: str(user.email) ?? undefined, role, token };
 }

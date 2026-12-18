@@ -1,0 +1,8 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { AdminImportPage } from "@/components/pages/admin/import";
+export const prerender = true;
+---
+<Layout title="Import products | NED SPEND" description="NED SPEND admin product import." noindex={true}>
+  <AdminImportPage client:load />
+</Layout>

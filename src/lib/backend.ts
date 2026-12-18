@@ -143,3 +143,15 @@ export async function fetchAdminOrders(): Promise<AdminOrder[]> {
   const data = await api<{ orders: AdminOrder[] }>("/api/admin/orders");
   return data.orders ?? [];
 }
+export async function adminCjDiscover(target = 150) {
+  return api<{ discovered: number; products: { pid: string; name: string; listedNum: number; sellPrice: unknown; image: string; category: string }[] }>(
+    "/api/admin/suppliers/cj/import", { method: "POST", body: JSON.stringify({ discover: target, discoverOnly: true }) });
+}
+export async function adminCjImportPids(pids: string[], dryRun: boolean) {
+  return api<{ dryRun: boolean; written: number; drafts: { pid: string; name: string; imageUrls: string[]; usStock: number; costCents: number | null; listedNum: number | null; blockers: string[] }[] }>(
+    "/api/admin/suppliers/cj/import", { method: "POST", body: JSON.stringify({ pids, dryRun }) });
+}
+export async function adminPrintfulImport() {
+  return api<{ dryRun: boolean; drafts?: unknown[] }>("/api/admin/suppliers/printful/import",
+    { method: "POST", body: JSON.stringify({ dryRun: true }) });
+}
