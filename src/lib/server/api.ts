@@ -20,10 +20,15 @@
 // Test mode is exempt only because CJ sandbox / Printful draft charge $0.
 
 export type Env = Record<string, string | undefined>;
+// Astro 6 / Cloudflare: bindings come from cloudflare:workers, and
+// locals.runtime throws. Dynamic import keeps node tests working.
+let cfEnv: Env = {};
+try { cfEnv = ((await import("cloudflare:workers")) as { env?: Env }).env ?? {}; } catch { cfEnv = {}; }
 export function serverEnv(locals: unknown): Env {
-  const runtime = (locals as { runtime?: { env?: Env } } | null)?.runtime?.env ?? {};
+  let runtime: Env = {};
+  try { runtime = (locals as { runtime?: { env?: Env } } | null)?.runtime?.env ?? {}; } catch { runtime = {}; }
   const meta = (import.meta as unknown as { env?: Env }).env ?? {};
-  return { ...meta, ...runtime };
+  return { ...meta, ...runtime, ...cfEnv };
 }
 export const json = (data: unknown, status = 200) =>
   new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
