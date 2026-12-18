@@ -155,3 +155,21 @@ export async function adminPrintfulImport() {
   return api<{ dryRun: boolean; drafts?: unknown[] }>("/api/admin/suppliers/printful/import",
     { method: "POST", body: JSON.stringify({ dryRun: true }) });
 }
+
+/** Real Google login via Supabase Auth (provider enabled in Supabase dashboard). */
+export async function signInWithGoogle(): Promise<void> {
+  const cfg = await publicConfig();
+  const redirect = `${window.location.origin}/account`;
+  window.location.assign(`${cfg.supabaseUrl}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(redirect)}`);
+}
+/** Capture access_token from Google redirect hash, store session. Returns true if captured. */
+export function captureAuthRedirect(): boolean {
+  try {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const token = hash.get("access_token");
+    if (!token) return false;
+    setAccessToken(token);
+    window.history.replaceState(null, "", window.location.pathname);
+    return true;
+  } catch { return false; }
+}

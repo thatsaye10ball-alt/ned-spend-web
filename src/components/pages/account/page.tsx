@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Heart, LifeBuoy, MapPin, Package, Store, UserRound, type LucideIcon } from "lucide-react";
 import { getProduct, type Product } from "@/lib/catalog";
 import { useShopHydrated, useShopStore } from "@/lib/store/shop-store";
@@ -7,7 +7,7 @@ import { Container } from "@/components/ui/container";
 import { StoreShell } from "@/components/layout/store-shell";
 import { Breadcrumbs } from "@/components/commerce/breadcrumbs";
 import { ProductGrid } from "@/components/commerce/product-grid";
-import { isSignedIn, signIn, signOut, signUp, siteLinks } from "@/lib/backend";
+import { captureAuthRedirect, isSignedIn, signIn, signInWithGoogle, signOut, signUp, siteLinks } from "@/lib/backend";
 import { RecentlyViewed } from "@/components/commerce/recently-viewed";
 
 const SHORTCUTS: { icon: LucideIcon; title: string; body: string; href: string }[] = [
@@ -33,6 +33,7 @@ export function AccountPage() {
   const [notice, setNotice] = useState("");
   const [signedIn, setSignedIn] = useState(false);
   const [mode, setMode] = useState<"in" | "up">("in");
+  useEffect(() => { Promise.resolve().then(() => { if (captureAuthRedirect()) { setSignedIn(true); setNotice("Signed in with Google. Your orders and tracking are ready."); } }); }, []);
   const savedProducts = saved.map((slug) => getProduct(slug)).filter((product): product is Product => Boolean(product));
 
   return (
@@ -72,6 +73,7 @@ export function AccountPage() {
                 autoComplete={mode === "in" ? "current-password" : "new-password"} placeholder="Password"
                 className="h-12 rounded-input bg-ploy-neutral-primary-s0 px-5 text-ploy-text-primary placeholder:text-ploy-text-secondary" />
               <Button type="submit" variant="white" size="lg">{mode === "in" ? "Sign in" : "Create account"}</Button>
+              <Button type="button" size="lg" onClick={() => signInWithGoogle().catch(() => setNotice("Google sign-in unavailable right now."))}>Continue with Google</Button>
               <button type="button" className="text-sm font-semibold underline" onClick={() => setMode(mode === "in" ? "up" : "in")}>
                 {mode === "in" ? "New here? Create account" : "Already have an account? Sign in"}
               </button>

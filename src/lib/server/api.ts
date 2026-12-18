@@ -559,20 +559,29 @@ export async function cjImport(env: Env, req: Request) {
   // Home/Kitchen + Pet + Car keywords, cost $5-$35, real photo required.
   if (!pids.length && body.discover) {
     const target = Math.min(150, Math.max(1, num(body.discover) ?? 150));
-    const keywords = ["kitchen organizer", "home storage", "pet grooming", "dog toy", "car organizer", "cleaning"];
-    const found = new Map<string, Obj>();
-    for (const kw of keywords) {
-      const data = obj(await cjCall(env,
-        `/product/listV2?keyWord=${encodeURIComponent(kw)}&page=1&size=100&countryCode=US&orderBy=1&sort=desc&startSellPrice=5&endSellPrice=35`));
-      const rows = arr(obj(arr(data.content)[0]).productList ?? data.list ?? data.content);
-      for (const r of rows) { const x = obj(r); const id = str(x.id ?? x.pid);
-        if (id && str(x.bigImage)?.startsWith("https://")) found.set(id, x); }
+    const groups: [string, string[]][] = [
+      ["Pet Toys", ["dog toy", "cat toy", "pet toy"]],
+      ["Accessories", ["car accessories", "phone accessories", "travel accessories"]],
+      ["Kitchen", ["kitchen organizer", "kitchen gadget", "kitchen storage"]],
+    ];
+    const perGroup = Math.ceil(target / groups.length);
+    const ranked: Obj[] = []; const seen = new Set<string>();
+    for (const [group, keywords] of groups) {
+      const found = new Map<string, Obj>();
+      for (const kw of keywords) {
+        const data = obj(await cjCall(env,
+          `/product/listV2?keyWord=${encodeURIComponent(kw)}&page=1&size=100&countryCode=US&orderBy=1&sort=desc&startSellPrice=5&endSellPrice=35`));
+        const rows = arr(obj(arr(data.content)[0]).productList ?? data.list ?? data.content);
+        for (const r of rows) { const x = obj(r); const id = str(x.id ?? x.pid);
+          if (id && !seen.has(id) && str(x.bigImage)?.startsWith("https://")) found.set(id, { ...x, _group: group }); }
+      }
+      const top = [...found.values()].sort((a, b) => (num(b.listedNum) ?? 0) - (num(a.listedNum) ?? 0)).slice(0, perGroup);
+      for (const x of top) { seen.add(str(x.id ?? x.pid)!); ranked.push(x); }
     }
-    const ranked = [...found.values()].sort((a, b) => (num(b.listedNum) ?? 0) - (num(a.listedNum) ?? 0));
     if (body.discoverOnly) return json({ discovered: ranked.length,
       products: ranked.slice(0, target).map((x) => ({ pid: str(x.id ?? x.pid), name: str(x.nameEn),
         listedNum: num(x.listedNum), sellPrice: x.sellPrice ?? x.nowPrice, image: str(x.bigImage),
-        category: str(x.threeCategoryName ?? x.oneCategoryName) })) });
+        category: str(x.threeCategoryName ?? x.oneCategoryName), group: str(x._group) })) });
     pids = ranked.slice(0, target).map((x) => str(x.id ?? x.pid)!).filter(Boolean);
   }
   if (!pids.length) return json({ error: "pids or discover required." }, 400);
